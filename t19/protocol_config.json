@@ -1,0 +1,113 @@
+{
+  "_comment": "Machine-readable form of t19/PROTOCOL.md (DRAFT). Section numbers refer to that file. Values marked proposed in PROTOCOL.md are still awaiting team sign-off. Freeze = commit this file and tag protocol-m6-freeze.",
+  "protocol_version": "draft-1",
+
+  "model": {
+    "class": "EvolvingNeuroFuzzyUnimSafe",
+    "variants": {
+      "FULL": {"no_w": false},
+      "NO_W": {"no_w": true}
+    },
+    "reference_variant": "FULL",
+    "max_rules_reference": 5,
+    "hyperparameters": {
+      "alpha_add": 0.3,
+      "tau_merge": 0.62,
+      "e": 0.5,
+      "act_min_update": 0.3,
+      "dist_safe_factor": 3.0,
+      "forget_counts": 0.99,
+      "min_rules_for_merge": 5,
+      "min_support_for_merge": 10,
+      "buffer_size_separability": 200,
+      "random_state": 0
+    },
+    "inert_baseline_kwargs": {
+      "_comment": "Passed by the baseline but swallowed by **kwargs in the Safe model (no effect). Kept for parity.",
+      "safe_threshold": 0.07,
+      "min_firing_for_update": 0.05,
+      "drift_sensitivity": 0.35
+    }
+  },
+
+  "streams": {
+    "elec2": {
+      "n_observations": 10000,
+      "shuffle": false,
+      "runs": 1
+    },
+    "agrawal": {
+      "n_observations": 20000,
+      "main_seeds": [7, 17, 27, 37, 47],
+      "pilot_seed": 0,
+      "drift_stream_seed_offset": 1000,
+      "classification_function_before": 0,
+      "classification_function_after": 2,
+      "position": 2500,
+      "width": 1000,
+      "balance_classes": false,
+      "perturbation": 0.0,
+      "phases": {"pre_end_exclusive": 2000, "post_start_inclusive": 3000}
+    }
+  },
+
+  "preprocessing": {
+    "warmup": 200,
+    "scaling": "minmax_fit_on_warmup_only",
+    "clip_to_unit_interval": true,
+    "zero_range_replacement": 1.0,
+    "labels": "map False/True or 0/1 to integers 0/1"
+  },
+
+  "evaluation": {
+    "protocol": "prequential_predict_then_learn",
+    "block_size": 500,
+    "recent_window": 500,
+    "exclude_partial_final_block_from_block_analyses": true
+  },
+
+  "h1": {
+    "constant_count_definition": "count_after_every_step_identical_within_block",
+    "primary_event_types": ["create_discarded", "evict_prior", "merge_removal"],
+    "strict_event_types": ["evict_prior", "merge_removal"]
+  },
+
+  "h2": {
+    "pair_window_blocks": 1,
+    "min_activation_correlation": 0.90,
+    "max_class_distribution_tv_distance": 0.10,
+    "control_contribution_rel_tolerance": 0.20,
+    "min_joint_eligible_observations": 100,
+    "test": {"name": "wilcoxon_signed_rank_exact", "alternative": "less", "alpha": 0.05}
+  },
+
+  "h3": {
+    "strong_activation_min_normalized": 0.5,
+    "require_largest_activation": true,
+    "purity_bins": [0.7, 0.9],
+    "min_strong_events": 200,
+    "min_events_per_correctness_class": 30,
+    "bootstrap": {"block_length": 500, "resamples": 1000, "seed": 0, "ci": 0.95},
+    "test": {"name": "wilcoxon_signed_rank_exact", "alternative": "greater", "alpha": 0.05, "null_auc": 0.5}
+  },
+
+  "h4": {
+    "budgets": [3, 5, 10, 20, null],
+    "macro_f1_margin": 0.01,
+    "redundancy_increase_abs": 0.05,
+    "churn_increase_rel": 0.25,
+    "churn_increase_abs_per_1000": 1.0,
+    "min_seeds_below_margin": 4
+  },
+
+  "statistics": {
+    "unit_of_replication": "agrawal_seed",
+    "alpha": 0.05,
+    "multiple_testing_correction": "none",
+    "full_vs_no_w": "descriptive_only"
+  },
+
+  "outputs": {
+    "results_dir": "t19/results_protocol"
+  }
+}
