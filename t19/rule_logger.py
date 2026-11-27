@@ -34,6 +34,7 @@ from __future__ import annotations
 import csv
 import json
 import os
+import time
 from dataclasses import asdict, dataclass
 from typing import Any, Dict, List, Optional
 
@@ -87,6 +88,12 @@ class RuleObserver:
 
         self.events: List[RuleEvent] = []
         self.steps: List[StepRecord] = []
+
+        # Time spent in observer code, excluding the wrapped original calls (PROTOCOL.md
+        # section 5). Wrapper time is spent inside partial_fit, so the runner subtracts it
+        # from the partial_fit time to get model time; begin/end_step time is outside it.
+        self.overhead_wrappers_s = 0.0
+        self.overhead_steps_s = 0.0
 
         self._t: Optional[int] = None
         self._step_n_before = 0
@@ -147,11 +154,33 @@ class RuleObserver:
             self._step_removed += 1
             self.removed_at[ev.rule_id] = t
 
+    def _timed(self, inner, *args):
+        """Run inner(orig_elapsed_holder, *args) and add its time minus the original call to overhead."""
+        start = time.perf_counter()
+        holder = [0.0]
+        try:
+            inner(holder, *args)
+        finally:
+            self.overhead_wrappers_s += time.perf_counter() - start - holder[0]
+
+    def _call_orig(self, holder, fn, *args, **kw):
+        s = time.perf_counter()
+        try:
+            return fn(*args, **kw)
+        finally:
+            holder[0] += time.perf_counter() - s
+
     def _create_wrapper(self, x, y, sigma):
+        self._timed(self._create_inner, x, y, sigma)
+
+    def _merge_wrapper(self):
+        self._timed(self._merge_inner)
+
+    def _create_inner(self, holder, x, y, sigma):
         t = self._require_step()
         before = list(self.model.rules)
         before_addr = {id(o) for o in before}
-        self._orig_create(x, y, sigma=sigma)
+        self._call_orig(holder, self._orig_create, x, y, sigma=sigma)
         after = self.model.rules
         after_addr = {id(o) for o in after}
 
@@ -180,11 +209,11 @@ class RuleObserver:
             self._log(t=t, event="create_discarded", rule_id=nid, related_id=None,
                       support=1, age=0, n_before=n_b, n_after=n_a)
 
-    def _merge_wrapper(self):
+    def _merge_inner(self, holder):
         t = self._require_step()
         before = list(self.model.rules)
         support_before = {id(o): int(o.support) for o in before}
-        self._orig_merge()
+        self._call_orig(holder, self._orig_merge)
         after = self.model.rules
         after_addr = {id(o) for o in after}
         removed = [o for o in before if id(o) not in after_addr]
@@ -206,6 +235,24 @@ class RuleObserver:
     # ---------------------------------------------------------------- steps
 
     def begin_step(self, t: int) -> None:
+        start = time.perf_counter()
+        try:
+            self._begin_step(t)
+        finally:
+            self.overhead_steps_s += time.perf_counter() - start
+
+    def end_step(self) -> StepRecord:
+        start = time.perf_counter()
+        try:
+            return self._end_step()
+        finally:
+            self.overhead_steps_s += time.perf_counter() - start
+
+    @property
+    def overhead_s(self) -> float:
+        return self.overhead_wrappers_s + self.overhead_steps_s
+
+    def _begin_step(self, t: int) -> None:
         if self._t is not None:
             raise RuntimeError("begin_step() called twice without end_step()")
         self._t = int(t)
@@ -213,7 +260,7 @@ class RuleObserver:
         self._step_created = 0
         self._step_removed = 0
 
-    def end_step(self) -> StepRecord:
+    def _end_step(self) -> StepRecord:
         t = self._require_step()
         n_after = len(self.model.rules)
         # Pilot check 2: accounting identity at every step.
