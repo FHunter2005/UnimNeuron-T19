@@ -1,6 +1,6 @@
 {
-  "_comment": "Machine-readable form of t19/PROTOCOL.md (DRAFT). Section numbers refer to that file. Values marked proposed in PROTOCOL.md are still awaiting team sign-off. Freeze = commit this file and tag protocol-m6-freeze.",
-  "protocol_version": "draft-1",
+  "_comment": "Machine-readable form of t19/PROTOCOL.md (frozen 27 Nov 2026). Section numbers refer to that file. Frozen with tag protocol-m6-freeze; later changes are recorded in PROTOCOL.md section 13.",
+  "protocol_version": "m6-freeze",
 
   "model": {
     "class": "EvolvingNeuroFuzzyUnimSafe",

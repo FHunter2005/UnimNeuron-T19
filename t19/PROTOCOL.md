@@ -1,7 +1,7 @@
 # T19 Experimental Protocol
 
 Beyond Rule Count: a structural interpretability scorecard for evolving neuro-fuzzy classifiers.
-Draft for the M6 freeze, 20 November 2026. Once the team agrees, commit this file with `protocol_config.json` and tag the commit `protocol-m6-freeze`.
+Frozen 27 November 2026 (tag protocol-m6-freeze), before any main-evaluation run. Any later change is recorded in section 13.
 
 ## 1. Models
 
@@ -19,6 +19,8 @@ Draft for the M6 freeze, 20 November 2026. Once the team agrees, commit this fil
 - Agrawal: 20,000 observations, generated with seeds 7, 17, 27, 37 and 47. Class depends on function 0 at first and on function 2 later, with the change centred at observation 2,500 and a width of 1,000. Both generators use the same seed plus an offset of 1,000 for the second, and `balance_classes` and `perturbation` stay at their defaults. Both variants see identical data for a given seed.
 - Stream positions are 0-based. For reporting, Agrawal observations before 2,000 are "pre", 2,000 to 2,999 "transition", and 3,000 onward "post".
 - The pilot uses seed 0, which is not one of the five main seeds. Its results are never pooled with the main runs.
+- The ConceptDriftStream mixing seed (which generator each observation comes from) equals the run seed. It is recorded in each run's manifest.
+- river blends the two concepts with a sigmoid, so the "pre" phase is about 98% function 0 and "post" about 99.8% function 2. The label check compares each label with its own generator's function.
 
 ## 3. Preprocessing and evaluation loop
 
@@ -48,6 +50,7 @@ Every rule gets an integer ID when it is created and IDs are never reused. A mer
 - create_discarded: a new rule removed in the step it was created.
 - evict_prior: a previously retained rule removed because of the budget.
 - merge_removal: a rule absorbed into an older one.
+- merges are flagged absorbed_not_newest when the absorbed rule is not the most recently created one (possible after an eviction at budgets above 5).
 
 When a new rule is kept and an older one is evicted in the same step, that is a replacement and is logged as create_retained plus evict_prior.
 
@@ -56,6 +59,8 @@ A rule's lifetime runs from its creation to its removal. Rules still present at 
 ## 6. H1: hidden structural activity
 
 A block has a constant rule count if the retained count after every step in the block is the same. H1 holds if at least one full block with a constant count contains a create_discarded, evict_prior or merge_removal event. We also report how many blocks qualify when create_discarded is left out, to show whether support comes only from immediate discards. Event frequencies, lifetimes and survival are reported per stream and per seed. For Agrawal we report in how many of the 5 seeds H1 holds.
+
+From the pilot smoke run, we expect almost all events at budget 5 to be create_discarded, so the strict count may be zero. This is stated before the main evaluation.
 
 ## 7. H2: functional redundancy
 
