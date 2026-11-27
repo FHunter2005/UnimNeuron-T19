@@ -201,6 +201,9 @@ cython_debug/
 .cursorignore
 .cursorindexingignore
 
+# Generated H4 demo and analysis outputs (not baseline results)
+t19/h4_outputs/
+
 # Marimo
 marimo/_static/
 marimo/_lsp/
