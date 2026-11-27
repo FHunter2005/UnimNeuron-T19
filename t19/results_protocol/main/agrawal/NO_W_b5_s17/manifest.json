@@ -1,0 +1,49 @@
+{
+  "created_utc": "2026-11-27T16:20:19+00:00",
+  "protocol_version": "m6-freeze",
+  "config_sha256": "1b65aeb95920854df1df7637715cde53286f982c1ac5c5ace71b03a45f2b5ef7",
+  "git_commit": "d89a355e253ee1312b9acf3245e7c14050192e54",
+  "git_tags_at_head": "protocol-m6-freeze",
+  "python": "3.11.4",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "packages": {
+    "numpy": "2.2.6",
+    "river": "0.27.0",
+    "scipy": "1.17.1"
+  },
+  "run": {
+    "stream": "agrawal",
+    "seed": 17,
+    "variant": "NO_W",
+    "budget": 5,
+    "limit": null
+  },
+  "stream_meta": {
+    "stream": "agrawal",
+    "n": 20000,
+    "seed": 17,
+    "drift_stream_seed": 1017,
+    "mixing_seed": 17,
+    "function_before": 0,
+    "function_after": 2,
+    "position": 2500,
+    "width": 1000,
+    "balance_classes": false,
+    "perturbation": 0.0
+  },
+  "feature_names": [
+    "salary",
+    "commission",
+    "age",
+    "elevel",
+    "car",
+    "zipcode",
+    "hvalue",
+    "hyears",
+    "loan"
+  ],
+  "warmup": 200,
+  "block_size": 500,
+  "recent_window": 500,
+  "is_protocol_run": true
+}

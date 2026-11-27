@@ -1,0 +1,54 @@
+{
+  "stream": "elec2",
+  "seed": null,
+  "variant": "FULL",
+  "budget": 5,
+  "n_observations": 10000,
+  "n_scored": 9800,
+  "final": {
+    "acc_cum": 0.59,
+    "f1_cum": 0.5791151211917231,
+    "acc_recent": 0.522,
+    "f1_recent": 0.4341614936242548,
+    "n_rules": 5
+  },
+  "confusion_cum": [
+    [
+      3679,
+      1887
+    ],
+    [
+      2131,
+      2103
+    ]
+  ],
+  "timing_s": {
+    "model_predict": 1.6597343999583245,
+    "model_learn": 2.1181661999935386,
+    "observer": 0.2912622999774612,
+    "diagnostics": 1.8171920000295358,
+    "wall": 6.321992500000306
+  },
+  "diagnostics": [
+    "H3Recorder"
+  ],
+  "clipping": {
+    "share_values_clipped": 0.17881377551020408,
+    "share_by_feature": {
+      "date": 0.9959183673469387,
+      "day": 0.2857142857142857,
+      "period": 0.0,
+      "nswprice": 0.01693877551020408,
+      "nswdemand": 0.13193877551020408,
+      "vicprice": 0.0,
+      "vicdemand": 0.0,
+      "transfer": 0.0
+    },
+    "zero_range_features": [
+      "vicprice",
+      "vicdemand",
+      "transfer"
+    ]
+  },
+  "label_check": null
+}

@@ -1,0 +1,60 @@
+{
+  "stream": "agrawal",
+  "seed": 0,
+  "variant": "FULL",
+  "budget": 5,
+  "n_observations": 20000,
+  "n_scored": 19800,
+  "final": {
+    "acc_cum": 0.5374747474747474,
+    "f1_cum": 0.44019150614616676,
+    "acc_recent": 0.488,
+    "f1_recent": 0.48661179830261025,
+    "n_rules": 5
+  },
+  "confusion_cum": [
+    [
+      1194,
+      7754
+    ],
+    [
+      1404,
+      9448
+    ]
+  ],
+  "timing_s": {
+    "model_predict": 2.7473042999417885,
+    "model_learn": 3.5831420000686194,
+    "observer": 0.42681419986365654,
+    "diagnostics": 2.9951509999664268,
+    "wall": 10.523806399999557
+  },
+  "diagnostics": [
+    "H3Recorder"
+  ],
+  "clipping": {
+    "share_values_clipped": 0.003473625140291807,
+    "share_by_feature": {
+      "salary": 0.010656565656565656,
+      "commission": 0.0019191919191919192,
+      "age": 0.0,
+      "elevel": 0.0,
+      "car": 0.0,
+      "zipcode": 0.0,
+      "hvalue": 0.01,
+      "hyears": 0.0,
+      "loan": 0.008686868686868687
+    },
+    "zero_range_features": []
+  },
+  "label_check": {
+    "label_matches_source_fn": 1.0,
+    "n_mismatches": 0,
+    "share_from_new_concept": {
+      "pre": 0.018,
+      "transition": 0.498,
+      "post": 0.9988823529411764
+    },
+    "functions_disagree_share": 0.53305
+  }
+}
