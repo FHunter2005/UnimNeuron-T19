@@ -1,0 +1,259 @@
+{
+  "mode": "main",
+  "reduced": false,
+  "stream": "agrawal",
+  "variant": "NO_W",
+  "seed": 47,
+  "budget": 5,
+  "n_observations": 20000,
+  "config_sha256": "3db186ab1bd3a83fdf0f5205c42c498ead6d30c96119a2b53bb41c308819da81",
+  "code_sha256": "db4544b75d6f49d322892aa7ce6953d2e7c0228b66f265de54f47aa8db3a0d98",
+  "predictive": {
+    "accuracy": 0.5366161616161617,
+    "macro_f1": 0.4479006367387956
+  },
+  "h2": {
+    "status": "ok",
+    "n_scored": 19800,
+    "n_full_blocks": 39,
+    "n_eligible_comparisons": 66,
+    "n_joint_diagnostic_rows": 33000,
+    "n_targets_without_following_block": 0,
+    "counts": {
+      "pairs_eligible": 390,
+      "redundant_pairs": 34,
+      "eligible": 66,
+      "partial_evaluation_block": 2
+    },
+    "aggregation": "equal_weight_mean_over_eligible_target_block_comparisons",
+    "target_l1": 0.000457717557962699,
+    "control_l1": 0.0004692312239893003,
+    "l1_effect": -1.151366602660118e-05,
+    "target_disagreement": 0.0022727272727272726,
+    "control_disagreement": 0.0012727272727272726,
+    "disagreement_effect": 0.001,
+    "target_accuracy_delta": -0.00021212121212121148,
+    "control_accuracy_delta": -0.0003030303030303033,
+    "accuracy_effect": 9.090909090909183e-05,
+    "target_macro_f1_delta": -0.0006870858433565048,
+    "control_macro_f1_delta": -0.00029394797797450083,
+    "macro_f1_effect": -0.0003931378653820039
+  },
+  "model_seconds": 8.078297000873135,
+  "observer_diagnostic_seconds": 16.070099700649735,
+  "pilot_parity_seconds": 0.0,
+  "pilot_parity_passed": null,
+  "reproducibility": {
+    "mode": "main",
+    "reduced": false,
+    "stream": "agrawal",
+    "variant": "NO_W",
+    "seed": 47,
+    "n_observations": 20000,
+    "feature_names": [
+      "salary",
+      "commission",
+      "age",
+      "elevel",
+      "car",
+      "zipcode",
+      "hvalue",
+      "hyears",
+      "loan"
+    ],
+    "git_commit": "7375079f1e90debd46141299e0a36b983d7c1827",
+    "code_files_sha256": {
+      "ENF_UnimNeuron_Safe.py": "3b20101af54bbc345cbbb930d2eeacfdefc46c67e6129f4bf7b6d041930da16f",
+      "t19\\run_h2.py": "7025aa444a9a6122cae43af00345edf75311ebfd4b9f3d71d2eb12af0b62faa3",
+      "t19\\h2_redundancy.py": "ab55d50bfb6401dd8d98bce5b26042085ef619f89dbe6599a99b4e3275f57468",
+      "t19\\h2_analysis.py": "c5f0de1b94d19a548801b13837518f72c5229af05ea9676a6cb556c783a37d65",
+      "t19\\rule_logger.py": "5d439adcd6a964945eaf9c70a1cfd90f4c54f9009cdb6bf97b3cf4f455ded9a1"
+    },
+    "code_sha256": "db4544b75d6f49d322892aa7ce6953d2e7c0228b66f265de54f47aa8db3a0d98",
+    "config_sha256": "3db186ab1bd3a83fdf0f5205c42c498ead6d30c96119a2b53bb41c308819da81",
+    "stream_sha256": "153a37432bac17187899705e959278b01619e9197efd5ed9974b877bcc214cfd",
+    "python": "3.11.4",
+    "package_versions": {
+      "numpy": "2.3.4",
+      "river": "0.27.0",
+      "scipy": "1.15.2",
+      "pandas": "2.3.3"
+    },
+    "configuration": {
+      "_comment": "Machine-readable form of t19/PROTOCOL.md (DRAFT). Section numbers refer to that file. Values marked proposed in PROTOCOL.md are still awaiting team sign-off. Freeze = commit this file and tag protocol-m6-freeze.",
+      "protocol_version": "draft-1",
+      "model": {
+        "class": "EvolvingNeuroFuzzyUnimSafe",
+        "variants": {
+          "FULL": {
+            "no_w": false
+          },
+          "NO_W": {
+            "no_w": true
+          }
+        },
+        "reference_variant": "FULL",
+        "max_rules_reference": 5,
+        "hyperparameters": {
+          "alpha_add": 0.3,
+          "tau_merge": 0.62,
+          "e": 0.5,
+          "act_min_update": 0.3,
+          "dist_safe_factor": 3.0,
+          "forget_counts": 0.99,
+          "min_rules_for_merge": 5,
+          "min_support_for_merge": 10,
+          "buffer_size_separability": 200,
+          "random_state": 0
+        },
+        "inert_baseline_kwargs": {
+          "_comment": "Passed by the baseline but swallowed by **kwargs in the Safe model (no effect). Kept for parity.",
+          "safe_threshold": 0.07,
+          "min_firing_for_update": 0.05,
+          "drift_sensitivity": 0.35
+        }
+      },
+      "streams": {
+        "elec2": {
+          "n_observations": 10000,
+          "shuffle": false,
+          "runs": 1
+        },
+        "agrawal": {
+          "n_observations": 20000,
+          "main_seeds": [
+            7,
+            17,
+            27,
+            37,
+            47
+          ],
+          "pilot_seed": 0,
+          "drift_stream_seed_offset": 1000,
+          "classification_function_before": 0,
+          "classification_function_after": 2,
+          "position": 2500,
+          "width": 1000,
+          "balance_classes": false,
+          "perturbation": 0.0,
+          "phases": {
+            "pre_end_exclusive": 2000,
+            "post_start_inclusive": 3000
+          }
+        }
+      },
+      "preprocessing": {
+        "warmup": 200,
+        "scaling": "minmax_fit_on_warmup_only",
+        "clip_to_unit_interval": true,
+        "zero_range_replacement": 1.0,
+        "labels": "map False/True or 0/1 to integers 0/1"
+      },
+      "evaluation": {
+        "protocol": "prequential_predict_then_learn",
+        "block_size": 500,
+        "recent_window": 500,
+        "exclude_partial_final_block_from_block_analyses": true
+      },
+      "h1": {
+        "constant_count_definition": "count_after_every_step_identical_within_block",
+        "primary_event_types": [
+          "create_discarded",
+          "evict_prior",
+          "merge_removal"
+        ],
+        "strict_event_types": [
+          "evict_prior",
+          "merge_removal"
+        ]
+      },
+      "h2": {
+        "pair_window_blocks": 1,
+        "min_activation_correlation": 0.9,
+        "max_class_distribution_tv_distance": 0.1,
+        "control_contribution_rel_tolerance": 0.2,
+        "min_joint_eligible_observations": 100,
+        "test": {
+          "name": "wilcoxon_signed_rank_exact",
+          "alternative": "less",
+          "alpha": 0.05
+        }
+      },
+      "h3": {
+        "strong_activation_min_normalized": 0.5,
+        "require_largest_activation": true,
+        "purity_bins": [
+          0.7,
+          0.9
+        ],
+        "min_strong_events": 200,
+        "min_events_per_correctness_class": 30,
+        "bootstrap": {
+          "block_length": 500,
+          "resamples": 1000,
+          "seed": 0,
+          "ci": 0.95
+        },
+        "test": {
+          "name": "wilcoxon_signed_rank_exact",
+          "alternative": "greater",
+          "alpha": 0.05,
+          "null_auc": 0.5
+        }
+      },
+      "h4": {
+        "budgets": [
+          3,
+          5,
+          10,
+          20,
+          null
+        ],
+        "macro_f1_margin": 0.01,
+        "redundancy_increase_abs": 0.05,
+        "churn_increase_rel": 0.25,
+        "churn_increase_abs_per_1000": 1.0,
+        "min_seeds_below_margin": 4
+      },
+      "statistics": {
+        "unit_of_replication": "agrawal_seed",
+        "alpha": 0.05,
+        "multiple_testing_correction": "none",
+        "full_vs_no_w": "descriptive_only"
+      },
+      "outputs": {
+        "results_dir": "t19/results_protocol"
+      }
+    },
+    "scaling": {
+      "minimum": [
+        21111.63468581149,
+        0.0,
+        20.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        225.94873840126039
+      ],
+      "scale_range": [
+        128260.22586213144,
+        78940.30078760025,
+        60.0,
+        4.0,
+        19.0,
+        8.0,
+        1037156.6161018368,
+        29.0,
+        498877.12481207313
+      ],
+      "fit_observations": 200,
+      "scored_feature_value_clip_fraction": 0.008024691358024692,
+      "scored_observation_clip_fraction": 0.07015151515151515,
+      "clipping_enabled": true
+    },
+    "timing_note": "Model predict/update excludes observer/diagnostics; pilot parity checks timed separately."
+  },
+  "output_mode": "compact"
+}

@@ -1,0 +1,2 @@
+stream,variant,mode,seed,budget,reduced,accuracy,macro_f1,h2_status,n_redundant_pairs,n_eligible_comparisons,target_l1,control_l1,l1_effect,disagreement_effect,accuracy_effect,macro_f1_effect
+agrawal,FULL,pilot,0,5,False,0.5374747474747474,0.44019150614616676,ok,9,18,9.407060313243527e-05,0.00012117113404446353,-2.710053091202825e-05,0.0,0.0,0.0
