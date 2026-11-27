@@ -1,0 +1,49 @@
+{
+  "created_utc": "2026-11-27T05:22:31+00:00",
+  "config_sha256": "127efd81f6d3de5a5cb289091062c5b2b67cdb5550be660cce965da03ff142a3",
+  "git_commit": "faba7387605b96aaf7b31da47263e08e84a68e46",
+  "run": {
+    "stream": "agrawal",
+    "seed": 0,
+    "variant": "FULL",
+    "budget": 5,
+    "limit": null
+  },
+  "copies": [
+    "plain",
+    "observed",
+    "diagnosed"
+  ],
+  "passed": true,
+  "checks": {
+    "lockstep_identical": true,
+    "runner_loop_matches": true,
+    "baseline_source_unchanged": true
+  },
+  "failure": null,
+  "n_steps": 20000,
+  "n_state_comparisons": 39801,
+  "n_predictions_compared": 19800,
+  "n_events_logged": 19492,
+  "baseline_source": {
+    "ok": true,
+    "tag": "baseline-original"
+  },
+  "compared_fields": [
+    "rule.center",
+    "rule.sigma",
+    "rule.support",
+    "rule.w",
+    "rule.class_counts",
+    "n_rules",
+    "global_mean",
+    "global_X2",
+    "K",
+    "current_feature_weights",
+    "sep_buffer_X",
+    "sep_buffer_y",
+    "rng_state",
+    "prediction"
+  ],
+  "elapsed_s": 39.0802005000005
+}
