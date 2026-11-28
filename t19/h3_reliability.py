@@ -3,6 +3,9 @@ H3: pre-label rule purity and reliability (t19/PROTOCOL.md, section 8).
 
 Call record(t, x, y) for every scored observation AFTER model.predict and
 BEFORE model.partial_fit. It only reads the model and never changes its state.
+
+In run_protocol.prequential, pass the recorder as a hook (hooks=[h3]); the runner
+calls it at exactly that point with (t, x_row, y_true, y_pred, model, obs).
 """
 import csv
 import os
@@ -67,6 +70,10 @@ class H3Recorder:
                         float(purity[k]), int(pref[k]), bool(int(pref[k]) == int(y)))
         self.step_rows.append(row)
         return row
+
+    def __call__(self, t, x_row, y_true, y_pred, model, obs):
+        """Hook for run_protocol.prequential: called after predict, before learning."""
+        self.record(t, x_row, y_true)
 
     def write(self, outdir, prefix=""):
         os.makedirs(outdir, exist_ok=True)
