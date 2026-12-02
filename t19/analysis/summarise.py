@@ -399,6 +399,97 @@ def km_figure(runs, cfg, path_base: str) -> None:
     plt.close(fig)
 
 
+# Ordinal blue ramp (dataviz reference palette steps 250/400/500/600/700, validated
+# light-mode --ordinal): light = small budget, dark = large budget.
+BUDGET_COLOURS = ["#84b9f3", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"]
+
+
+def budget_figure(runs, cfg, path_base: str, window: int = 500) -> None:
+    """Accuracy (last 500) over time and churn per 500-observation block, one line per budget (FULL).
+
+    Agrawal curves are means over seeds; Elec2 is a single run. The grey dashed line is the
+    majority-class accuracy over the same recent window. Churn uses a symmetric-log axis so
+    the unbounded budget (a few events per 1,000) stays visible next to ~2,000.
+    """
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    by: Dict[Tuple[str, Any], List[Dict[str, Any]]] = {}
+    for r in runs:
+        mr = r["manifest"]["run"]
+        if mr["variant"] == "FULL":
+            by.setdefault((mr["stream"], mr["budget"]), []).append(r)
+    streams = [s for s in ("agrawal", "elec2") if any(k[0] == s for k in by)]
+    budgets = sorted({k[1] for k in by}, key=budget_order)
+    if not streams or len(budgets) < 2:
+        return
+    colour = {b: BUDGET_COLOURS[min(i, len(BUDGET_COLOURS) - 1)] for i, b in enumerate(budgets)}
+    ph = cfg["streams"]["agrawal"]["phases"]
+
+    plt.rcParams.update({"axes.spines.top": False, "axes.spines.right": False,
+                         "axes.edgecolor": "#9a9a9a", "axes.labelcolor": "#333333",
+                         "xtick.color": "#555555", "ytick.color": "#555555"})
+    fig, axes = plt.subplots(2, len(streams), figsize=(5.4 * len(streams), 5.6), sharex="col", squeeze=False)
+    for j, st in enumerate(streams):
+        ax_acc, ax_ch = axes[0][j], axes[1][j]
+        maj_ref = None
+        for b in budgets:
+            rs = by.get((st, b), [])
+            if not rs:
+                continue
+            t = np.array([int(x["t"]) for x in rs[0]["metrics"]])
+            acc = np.mean([[float(x["acc_recent"]) for x in r["metrics"]] for r in rs], axis=0)
+            full = t >= t[0] + window - 1          # plot only once the recent window is full
+            ax_acc.plot(t[full], acc[full], color=colour[b], lw=1.5, label=f"budget {budget_label(b)}")
+            if maj_ref is None:     # labels do not depend on the budget: same reference for all
+                mats = []
+                for r in rs:
+                    y = np.array([int(x["y"]) for x in r["metrics"]], float)
+                    c = np.cumsum(np.insert(y, 0, 0.0))
+                    n = np.minimum(np.arange(1, y.size + 1), window)
+                    share1 = (c[1:] - c[np.arange(1, y.size + 1) - n]) / n
+                    mats.append(np.maximum(share1, 1 - share1))
+                full = t >= t[0] + window - 1
+                maj_ref = (t[full], np.mean(mats, axis=0)[full])
+            blocks = [[x for x in r["churn"]["blocks"] if not x["partial"]] for r in rs]
+            k = min(len(bl) for bl in blocks)
+            xb = np.array([blocks[0][i]["t_start"] + blocks[0][i]["n_obs"] - 1 for i in range(k)])
+            yb = np.mean([[bl[i]["churn_per_1000"] for i in range(k)] for bl in blocks], axis=0)
+            ax_ch.plot(xb, yb, color=colour[b], lw=1.5, marker="o", ms=2.5)
+        if maj_ref is not None:
+            ax_acc.plot(*maj_ref, color="#8a8a8a", lw=1.2, ls="--", label="majority class", zorder=0)
+        ax_acc.set_ylim(0.4, 0.8)
+        ax_ch.set_yscale("symlog", linthresh=10)
+        ax_ch.set_ylim(0, 3000)
+        ax_ch.set_yticks([0, 10, 100, 1000])
+        ax_ch.set_yticklabels(["0", "10", "100", "1,000"])
+        for ax in (ax_acc, ax_ch):
+            ax.grid(axis="y", color="#e6e6e6", lw=0.8)
+            ax.set_axisbelow(True)
+            if st == "agrawal":
+                ax.axvspan(int(ph["pre_end_exclusive"]), int(ph["post_start_inclusive"]), color="#9a9a9a",
+                           alpha=0.15, lw=0)
+        if st == "agrawal":
+            ax_acc.text((int(ph["pre_end_exclusive"]) + int(ph["post_start_inclusive"])) / 2, 0.79, "drift",
+                        ha="center", va="top", fontsize=8, color="#555555")
+        n_seeds = len(by.get((st, budgets[0]), []))
+        ax_acc.set_title(f"{stream_label(st)}" + (f" (mean over {n_seeds} seeds)" if st == "agrawal" else ""),
+                         fontsize=10, color="#222222")
+        ax_ch.set_xlabel("Stream position t")
+        if j == 0:
+            ax_acc.set_ylabel(f"Accuracy, last {window}")
+            ax_ch.set_ylabel("Churn per 1,000 (500-obs. blocks)")
+    handles, labels = axes[0][0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="upper center", ncol=len(labels), frameon=False, fontsize=8.5,
+               bbox_to_anchor=(0.5, 1.0))
+    fig.tight_layout(rect=(0, 0, 1, 0.95))
+    for ext in ("png", "pdf"):
+        fig.savefig(f"{path_base}.{ext}", dpi=200)
+    plt.close(fig)
+    plt.rcdefaults()
+
+
 # ------------------------------------------------------------------- main
 
 def main(argv=None) -> None:
@@ -491,6 +582,7 @@ def main(argv=None) -> None:
              "(not reached = more than half survive to the end). Checkpoint survival: share of rules present at one "
              "checkpoint (end of warm-up, then every 500 scored observations) still present at the next.")
     km_figure(runs, cfg, os.path.join(outdir, "survival_km"))
+    budget_figure(runs, cfg, os.path.join(outdir, "budgets_timeline"))
 
     headline = dict(
         phase=args.phase, n_runs=len(rows),
