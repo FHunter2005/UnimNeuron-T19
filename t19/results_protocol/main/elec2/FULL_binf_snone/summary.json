@@ -1,0 +1,67 @@
+{
+  "stream": "elec2",
+  "seed": null,
+  "variant": "FULL",
+  "budget": null,
+  "n_observations": 10000,
+  "n_scored": 9800,
+  "final": {
+    "acc_cum": 0.6,
+    "f1_cum": 0.5728195829039586,
+    "acc_recent": 0.544,
+    "f1_recent": 0.5373376623376623,
+    "n_rules": 61
+  },
+  "confusion_cum": [
+    [
+      4176,
+      1390
+    ],
+    [
+      2530,
+      1704
+    ]
+  ],
+  "timing_s": {
+    "model_predict": 10.817802200326696,
+    "model_learn": 10.581071800552309,
+    "observer": 0.1985194022709038,
+    "diagnostics": 11.320829299569596,
+    "wall": 33.31580180002493
+  },
+  "diagnostics": [
+    "H3Recorder"
+  ],
+  "clipping": {
+    "share_values_clipped": 0.17881377551020408,
+    "share_by_feature": {
+      "date": 0.9959183673469387,
+      "day": 0.2857142857142857,
+      "period": 0.0,
+      "nswprice": 0.01693877551020408,
+      "nswdemand": 0.13193877551020408,
+      "vicprice": 0.0,
+      "vicdemand": 0.0,
+      "transfer": 0.0
+    },
+    "zero_range_features": [
+      "vicprice",
+      "vicdemand",
+      "transfer"
+    ]
+  },
+  "label_check": null,
+  "survival": {
+    "n_rules_created": 61,
+    "n_rules_created_scored": 38,
+    "n_discarded_scored": 0,
+    "n_ever_retained": 61,
+    "n_ever_retained_born_scored": 38,
+    "n_censored": 61,
+    "km_median_lifetime_retained": null,
+    "mean_lifetime_removed_retained": null,
+    "checkpoint_survival_mean": 1.0,
+    "checkpoint_survival_min": 1.0,
+    "n_checkpoints": 20
+  }
+}

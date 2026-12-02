@@ -1,22 +1,62 @@
 {
   "phase": "main",
-  "n_runs": 12,
-  "all_runs_frozen_tag": true,
+  "n_runs": 36,
+  "all_runs_frozen_tag": false,
   "h1": {
+    "agrawal_FULL_b3": {
+      "primary": "5/5",
+      "strict": "0/5",
+      "constant_blocks": "195/195"
+    },
     "agrawal_FULL_b5": {
       "primary": "5/5",
       "strict": "0/5",
       "constant_blocks": "195/195"
+    },
+    "agrawal_FULL_b10": {
+      "primary": "5/5",
+      "strict": "4/5",
+      "constant_blocks": "180/195"
+    },
+    "agrawal_FULL_b20": {
+      "primary": "5/5",
+      "strict": "3/5",
+      "constant_blocks": "154/195"
+    },
+    "agrawal_FULL_b\u221e": {
+      "primary": "0/5",
+      "strict": "0/5",
+      "constant_blocks": "23/195"
     },
     "agrawal_NO_W_b5": {
       "primary": "5/5",
       "strict": "0/5",
       "constant_blocks": "195/195"
     },
+    "elec2_FULL_b3": {
+      "primary": "1/1",
+      "strict": "0/1",
+      "constant_blocks": "19/19"
+    },
     "elec2_FULL_b5": {
       "primary": "1/1",
       "strict": "0/1",
       "constant_blocks": "19/19"
+    },
+    "elec2_FULL_b10": {
+      "primary": "1/1",
+      "strict": "0/1",
+      "constant_blocks": "18/19"
+    },
+    "elec2_FULL_b20": {
+      "primary": "1/1",
+      "strict": "0/1",
+      "constant_blocks": "3/19"
+    },
+    "elec2_FULL_b\u221e": {
+      "primary": "0/1",
+      "strict": "0/1",
+      "constant_blocks": "7/19"
     },
     "elec2_NO_W_b5": {
       "primary": "1/1",
@@ -26,11 +66,34 @@
   },
   "last_membership_change_t": [
     8,
+    9,
+    12,
+    13,
+    17,
+    26,
     42,
     43,
     45,
     65,
-    120
+    120,
+    625,
+    3224,
+    9530,
+    9581,
+    9868,
+    10010,
+    13548,
+    14373,
+    17353,
+    18580,
+    18673,
+    18985,
+    19634,
+    19847,
+    19862,
+    19955,
+    19968,
+    19986
   ],
   "full_vs_no_w": [
     {

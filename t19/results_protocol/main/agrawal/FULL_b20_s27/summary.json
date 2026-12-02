@@ -1,0 +1,73 @@
+{
+  "stream": "agrawal",
+  "seed": 27,
+  "variant": "FULL",
+  "budget": 20,
+  "n_observations": 20000,
+  "n_scored": 19800,
+  "final": {
+    "acc_cum": 0.5432828282828283,
+    "f1_cum": 0.413967269530946,
+    "acc_recent": 0.49,
+    "f1_recent": 0.4604567709501462,
+    "n_rules": 20
+  },
+  "confusion_cum": [
+    [
+      728,
+      8139
+    ],
+    [
+      904,
+      10029
+    ]
+  ],
+  "timing_s": {
+    "model_predict": 46.37456299838959,
+    "model_learn": 56.66718159633456,
+    "observer": 3.411877001344692,
+    "diagnostics": 49.06829170155106,
+    "wall": 160.0743833000015
+  },
+  "diagnostics": [
+    "H3Recorder"
+  ],
+  "clipping": {
+    "share_values_clipped": 0.0017059483726150392,
+    "share_by_feature": {
+      "salary": 0.00196969696969697,
+      "commission": 0.0012626262626262627,
+      "age": 0.0,
+      "elevel": 0.0,
+      "car": 0.0,
+      "zipcode": 0.0,
+      "hvalue": 0.0069696969696969695,
+      "hyears": 0.0,
+      "loan": 0.005151515151515152
+    },
+    "zero_range_features": []
+  },
+  "label_check": {
+    "label_matches_source_fn": 1.0,
+    "n_mismatches": 0,
+    "share_from_new_concept": {
+      "pre": 0.0165,
+      "transition": 0.486,
+      "post": 0.9981176470588236
+    },
+    "functions_disagree_share": 0.53155
+  },
+  "survival": {
+    "n_rules_created": 13986,
+    "n_rules_created_scored": 13972,
+    "n_discarded_scored": 13931,
+    "n_ever_retained": 55,
+    "n_ever_retained_born_scored": 41,
+    "n_censored": 20,
+    "km_median_lifetime_retained": 58.0,
+    "mean_lifetime_removed_retained": 478.9142857142857,
+    "checkpoint_survival_mean": 0.98974358974359,
+    "checkpoint_survival_min": 0.95,
+    "n_checkpoints": 40
+  }
+}
