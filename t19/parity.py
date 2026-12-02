@@ -104,6 +104,7 @@ def lockstep(cfg: Dict[str, Any], X: np.ndarray, y: np.ndarray, *, variant: str,
     state change is caught).
     """
     warmup = int(cfg["preprocessing"]["warmup"])
+    block_size = int(cfg["evaluation"]["block_size"])
     no_w = bool(cfg["model"]["variants"][variant]["no_w"])
 
     copies: List[Dict[str, Any]] = []
@@ -162,6 +163,8 @@ def lockstep(cfg: Dict[str, Any], X: np.ndarray, y: np.ndarray, *, variant: str,
                 rp.enforce_no_w(c["model"])
             if c["obs"]:
                 c["obs"].end_step()          # also runs pilot check 2 (accounting)
+                if rp.is_checkpoint(t, warmup, block_size):
+                    c["obs"].checkpoint(t)   # snapshots must not change the model either
         if not compare(t, "after learning"):
             break
 

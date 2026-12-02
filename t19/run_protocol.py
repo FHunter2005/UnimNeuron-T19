@@ -41,6 +41,7 @@ sys.path.insert(0, HERE)
 
 from ENF_UnimNeuron_Safe import EvolvingNeuroFuzzyUnimSafe  # noqa: E402  (baseline, unchanged)
 from rule_logger import RuleObserver  # noqa: E402
+import survival  # noqa: E402
 
 CONFIG_PATH = os.path.join(HERE, "protocol_config.json")
 
@@ -192,8 +193,16 @@ def enforce_no_w(model) -> None:
 StepHook = Callable[[int, np.ndarray, int, int, Any, RuleObserver], None]
 
 
+def is_checkpoint(t: int, warmup: int, every: Optional[int]) -> bool:
+    """End of the warm-up, then the end of every full block of `every` scored observations."""
+    if not every:
+        return False
+    return t == warmup - 1 or (t >= warmup and (t - warmup + 1) % every == 0)
+
+
 def prequential(model, obs: RuleObserver, X: np.ndarray, y: np.ndarray, *, warmup: int, recent: int,
-                no_w: bool, hooks: Sequence[StepHook] = ()) -> Dict[str, Any]:
+                no_w: bool, hooks: Sequence[StepHook] = (),
+                checkpoint_every: Optional[int] = None) -> Dict[str, Any]:
     """Warm-up (learn only), then predict-then-learn. Returns per-step metrics and timing.
 
     hooks are called on every scored step after the prediction and before learning, with
@@ -231,6 +240,8 @@ def prequential(model, obs: RuleObserver, X: np.ndarray, y: np.ndarray, *, warmu
             enforce_no_w(model)
         t_learn += time.perf_counter() - s
         obs.end_step()
+        if is_checkpoint(t, warmup, checkpoint_every):
+            obs.checkpoint(t)
 
         if t >= warmup:
             n_cum, n_rec = cm_cum.sum(), cm_recent.sum()
@@ -297,7 +308,8 @@ def run_one(cfg: Dict[str, Any], cfg_hash: str, *, stream: str, seed: Optional[i
 
     wall = time.perf_counter()
     res = prequential(model, obs, X, y, warmup=warmup, recent=int(ev["recent_window"]),
-                      no_w=bool(cfg["model"]["variants"][variant]["no_w"]), hooks=all_hooks)
+                      no_w=bool(cfg["model"]["variants"][variant]["no_w"]), hooks=all_hooks,
+                      checkpoint_every=int(ev["block_size"]))
     wall = time.perf_counter() - wall
 
     os.makedirs(outdir, exist_ok=True)
@@ -326,6 +338,7 @@ def run_one(cfg: Dict[str, Any], cfg_hash: str, *, stream: str, seed: Optional[i
                       share_by_feature=dict(zip(names, map(float, clip_post.mean(axis=0)))),
                       zero_range_features=[n for n, z in zip(names, scaler.zero_range) if z]),
         label_check=meta.get("label_check"),
+        survival=survival.run_survival_summary(obs.events, obs.steps, warmup, int(ev["block_size"])),
     )
     with open(os.path.join(outdir, "summary.json"), "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2)

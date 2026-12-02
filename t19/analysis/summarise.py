@@ -27,7 +27,7 @@ import json
 import os
 import statistics
 import sys
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 T19 = os.path.dirname(HERE)
@@ -35,6 +35,7 @@ ROOT = os.path.dirname(T19)
 sys.path.insert(0, T19)
 
 from run_protocol import macro_f1, load_config  # noqa: E402
+import survival as sv  # noqa: E402
 
 import numpy as np  # noqa: E402
 
@@ -141,6 +142,7 @@ def run_row(run: Dict[str, Any], cfg: Dict[str, Any]) -> Dict[str, Any]:
         model_time_s=summ["timing_s"]["model_predict"] + summ["timing_s"]["model_learn"],
         observer_time_s=summ["timing_s"]["observer"],
         git_tag=man.get("git_tags_at_head"), protocol_version=man.get("protocol_version"),
+        **sv.run_survival_summary(run["events"], run["steps"], warmup, block),
     )
     if row["stream"] == "agrawal":
         ph = cfg["streams"]["agrawal"]["phases"]
@@ -169,14 +171,53 @@ TABLE_COLS = [
 ]
 
 
+def budget_label(b) -> str:
+    return "∞" if b is None else str(b)
+
+
+def budget_order(b) -> float:
+    return float("inf") if b is None else float(b)
+
+
+def groups(rows):
+    """(stream, variant, budget) groups in a fixed order: stream, variant, budget ascending."""
+    keys = sorted({(r["stream"], r["variant"], r["budget"]) for r in rows},
+                  key=lambda k: (["agrawal", "elec2"].index(k[0]), ["FULL", "NO_W"].index(k[1]), budget_order(k[2])))
+    for k in keys:
+        yield k, [r for r in rows if (r["stream"], r["variant"], r["budget"]) == k]
+
+
+def stream_label(s: str) -> str:
+    return "Agrawal" if s == "agrawal" else "Elec2"
+
+
+SURV_COLS = [
+    ("Rules created", "n_rules_created_scored"), ("Discarded", "n_discarded_scored"),
+    ("Retained new rules", "n_ever_retained_born_scored"), ("Censored", "n_censored"),
+    ("KM median lifetime", "km_median_lifetime_retained"),
+    ("Checkpoint survival", "checkpoint_survival_mean"), ("Min. checkpoint survival", "checkpoint_survival_min"),
+]
+
+
+def aggregate_survival(rows) -> List[Dict[str, str]]:
+    out = []
+    for (stream, variant, budget), grp in groups(rows):
+        rec = {"Stream": stream_label(stream), "Variant": variant, "Budget": budget_label(budget), "Runs": str(len(grp))}
+        for label, key in SURV_COLS:
+            vals = [r[key] for r in grp]
+            if key == "km_median_lifetime_retained" and any(v is None for v in vals):
+                rec[label] = f"not reached ({sum(v is None for v in vals)}/{len(vals)})" if all(v is None for v in vals) \
+                    else mean_sd([v for v in vals if v is not None], 1) + f" ({sum(v is None for v in vals)} not reached)"
+            else:
+                rec[label] = mean_sd(vals, 1 if key.startswith(("n_", "km_")) else 3)
+        out.append(rec)
+    return out
+
+
 def aggregate(rows) -> List[Dict[str, str]]:
     out = []
-    for stream in ("agrawal", "elec2"):
-        for variant in ("FULL", "NO_W"):
-            grp = [r for r in rows if r["stream"] == stream and r["variant"] == variant]
-            if not grp:
-                continue
-            rec = {"Stream": "Agrawal" if stream == "agrawal" else "Elec2", "Variant": variant,
+    for (stream, variant, budget), grp in groups(rows):
+            rec = {"Stream": stream_label(stream), "Variant": variant, "Budget": budget_label(budget),
                    "Runs": str(len(grp))}
             for label, key in TABLE_COLS:
                 if key == "n_rules_final":
@@ -269,6 +310,46 @@ def timeline_figure(runs: Dict[str, Dict[str, Any]], cfg, path_base: str, bin_si
     plt.close(fig)
 
 
+def km_figure(runs, cfg, path_base: str) -> None:
+    """Kaplan–Meier survival of ever-retained rules, FULL, one curve per budget, pooled over seeds."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    curves: Dict[Tuple[str, Any], List[Dict[str, Any]]] = {}
+    for r in runs:
+        mr = r["manifest"]["run"]
+        if mr["variant"] != "FULL":
+            continue
+        life = sv.lifetimes(r["events"], len(r["steps"]), int(r["manifest"]["warmup"]))
+        curves.setdefault((mr["stream"], mr["budget"]), []).extend(
+            x for x in life if x["end_reason"] != "create_discarded")
+    streams = [s for s in ("agrawal", "elec2") if any(k[0] == s for k in curves)]
+    if not streams:
+        return
+    fig, axes = plt.subplots(1, len(streams), figsize=(5.2 * len(streams), 3.4), squeeze=False)
+    for j, st in enumerate(streams):
+        ax = axes[0][j]
+        for (s2, b), life in sorted(curves.items(), key=lambda kv: budget_order(kv[0][1])):
+            if s2 != st or not life:
+                continue
+            n_end = max(x["born_t"] + x["lifetime"] for x in life)
+            t, s = sv.kaplan_meier([x["lifetime"] for x in life], [not x["censored"] for x in life])
+            xs = np.concatenate([[0], t, [n_end]])
+            ys = np.concatenate([[1.0], s, [s[-1] if s.size else 1.0]])
+            ax.step(xs, ys, where="post", lw=1.5, label=f"budget {budget_label(b)} (n={len(life)})")
+        ax.set_ylim(0, 1.02)
+        ax.set_xlabel("Lifetime (steps retained)")
+        if j == 0:
+            ax.set_ylabel("Share of rules still retained")
+        ax.set_title(f"{stream_label(st)} – Safe FULL" + (" (pooled over seeds)" if st == "agrawal" else ""), fontsize=10)
+        ax.legend(fontsize=8, frameon=False)
+    fig.tight_layout()
+    for ext in ("png", "pdf"):
+        fig.savefig(f"{path_base}.{ext}", dpi=200)
+    plt.close(fig)
+
+
 # ------------------------------------------------------------------- main
 
 def main(argv=None) -> None:
@@ -288,7 +369,7 @@ def main(argv=None) -> None:
 
     runs = [load_run(f) for f in folders]
     rows = [run_row(r, cfg) for r in runs]
-    rows.sort(key=lambda r: (r["stream"], r["variant"], r["seed"] if r["seed"] is not None else -1))
+    rows.sort(key=lambda r: (r["stream"], r["variant"], budget_order(r["budget"]), r["seed"] if r["seed"] is not None else -1))
 
     with open(os.path.join(outdir, "runs.csv"), "w", newline="", encoding="utf-8") as f:
         keys = list(dict.fromkeys(k for r in rows for k in r))
@@ -298,14 +379,15 @@ def main(argv=None) -> None:
 
     agg = aggregate(rows)
     note = ("Agrawal: mean ± sd over seeds " + ", ".join(map(str, sorted({r['seed'] for r in rows if r['stream'] == 'agrawal'})))
-            + "; Elec2: one run. Safe model, budget 5. Creations and churn per 1,000 scored observations. "
+            + "; Elec2: one run. Safe model. Creations and churn per 1,000 scored observations. "
               "H1: runs with at least one constant-count block of 500 containing a primary (any removal) / "
               "strict (evict_prior or merge_removal) event.")
     write_md(agg, os.path.join(outdir, "table.md"), "Preliminary results (frozen protocol)", note)
     write_tex(agg, os.path.join(outdir, "table.tex"),
-              "Preliminary predictive and structural results (Safe, budget 5). " + note.split(". ", 1)[1])
+              "Preliminary predictive and structural results (Safe). " + note.split(". ", 1)[1])
 
-    ag = [r for r in rows if r["stream"] == "agrawal"]
+    ref = int(cfg["model"]["max_rules_reference"])
+    ag = [r for r in rows if r["stream"] == "agrawal" and r["budget"] == ref]
     if ag and "acc_pre" in ag[0]:
         prow = []
         for v in ("FULL", "NO_W"):
@@ -338,19 +420,27 @@ def main(argv=None) -> None:
         else (seeds[0] if seeds else None))
     for r in runs:
         mr = r["manifest"]["run"]
-        if mr["variant"] == "FULL" and (mr["stream"] == "elec2" or mr["seed"] == want):
+        if mr["variant"] == "FULL" and mr["budget"] == ref and (mr["stream"] == "elec2" or mr["seed"] == want):
             fig_runs[mr["stream"]] = r
     if fig_runs:
         timeline_figure(fig_runs, cfg, os.path.join(outdir, "timeline"))
 
+    surv = aggregate_survival(rows)
+    write_md(surv, os.path.join(outdir, "survival.md"), "Rule lifetimes and survival",
+             "Counts are per run (mean ± sd over Agrawal seeds). Rules created / discarded: in scored steps. "
+             "Retained new rules: created in scored steps and not discarded at once. Censored: alive at stream end. "
+             "KM median lifetime: Kaplan–Meier median, in steps, over all rules that were ever retained "
+             "(not reached = more than half survive to the end). Checkpoint survival: share of rules present at one "
+             "checkpoint (end of warm-up, then every 500 scored observations) still present at the next.")
+    km_figure(runs, cfg, os.path.join(outdir, "survival_km"))
+
     headline = dict(
         phase=args.phase, n_runs=len(rows),
         all_runs_frozen_tag=all(r["git_tag"] == "protocol-m6-freeze" for r in rows),
-        h1=dict({f"{st}_{v}": dict(primary=f"{sum(r['h1_primary'] for r in g)}/{len(g)}",
+        h1=dict({f"{st}_{v}_b{budget_label(b)}": dict(primary=f"{sum(r['h1_primary'] for r in g)}/{len(g)}",
                                    strict=f"{sum(r['h1_strict'] for r in g)}/{len(g)}",
                                    constant_blocks=f"{sum(r['n_constant_blocks'] for r in g)}/{sum(r['n_full_blocks'] for r in g)}")
-                 for st in ("agrawal", "elec2") for v in ("FULL", "NO_W")
-                 for g in [[r for r in rows if r["stream"] == st and r["variant"] == v]] if g}),
+                 for (st, v, b), g in groups(rows)}),
         last_membership_change_t=sorted({r["last_membership_change_t"] for r in rows if r["last_membership_change_t"] is not None}),
         full_vs_no_w=pairs,
     )

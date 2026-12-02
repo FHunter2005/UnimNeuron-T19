@@ -3,22 +3,22 @@
   "n_runs": 12,
   "all_runs_frozen_tag": true,
   "h1": {
-    "agrawal_FULL": {
+    "agrawal_FULL_b5": {
       "primary": "5/5",
       "strict": "0/5",
       "constant_blocks": "195/195"
     },
-    "agrawal_NO_W": {
+    "agrawal_NO_W_b5": {
       "primary": "5/5",
       "strict": "0/5",
       "constant_blocks": "195/195"
     },
-    "elec2_FULL": {
+    "elec2_FULL_b5": {
       "primary": "1/1",
       "strict": "0/1",
       "constant_blocks": "19/19"
     },
-    "elec2_NO_W": {
+    "elec2_NO_W_b5": {
       "primary": "1/1",
       "strict": "0/1",
       "constant_blocks": "19/19"

@@ -127,4 +127,4 @@ The pilot checks mechanics only. A failed check may lead to a bug fix, but never
 
 | Date | Change | Reason | Results seen? |
 |---|---|---|---|
-| none yet | | | |
+| 2 Dec 2026 | Added rule snapshots at each checkpoint (`checkpoints.csv`) and per-rule lifetimes (`lifetimes.csv`) to the logger and runner; added `survival.py` for Kaplan–Meier and checkpoint survival. No definition, threshold or model setting changed. | §5 already specifies feature weights at every checkpoint, rule lifetimes with censoring, and checkpoint survival, but these were not yet implemented when the main runs were made. | Yes (main runs) |

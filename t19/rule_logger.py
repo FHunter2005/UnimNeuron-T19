@@ -38,6 +38,14 @@ import time
 from dataclasses import asdict, dataclass
 from typing import Any, Dict, List, Optional
 
+import numpy as np
+
+# Imported both as a top-level module (t19/ on sys.path) and as t19.rule_logger (run_h2.py).
+if __package__:
+    from . import survival
+else:
+    import survival
+
 EVENT_TYPES = ("create_retained", "create_discarded", "evict_prior", "merge_removal")
 # A create_discarded event is one creation and one removal (PROTOCOL.md section 5).
 CREATION_TYPES = frozenset({"create_retained", "create_discarded"})
@@ -88,6 +96,7 @@ class RuleObserver:
 
         self.events: List[RuleEvent] = []
         self.steps: List[StepRecord] = []
+        self.checkpoint_rows: List[Dict[str, Any]] = []
 
         # Time spent in observer code, excluding the wrapped original calls (PROTOCOL.md
         # section 5). Wrapper time is spent inside partial_fit, so the runner subtracts it
@@ -329,4 +338,46 @@ class RuleObserver:
                     w.writerow(asdict(r))
         with open(paths["churn_summary.json"], "w", encoding="utf-8") as f:
             json.dump(self.churn_summary(block_size), f, indent=2)
+
+        # Lifetimes (one row per rule ever created), from the same events.
+        paths["lifetimes.csv"] = os.path.join(outdir, f"{prefix}lifetimes.csv")
+        life = survival.lifetimes(self.events, len(self.steps), self.warmup)
+        with open(paths["lifetimes.csv"], "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=["rule_id", "born_t", "end_t", "end_reason",
+                                              "lifetime", "censored", "born_scored"])
+            w.writeheader()
+            w.writerows(life)
+
+        if self.checkpoint_rows:
+            paths["checkpoints.csv"] = os.path.join(outdir, f"{prefix}checkpoints.csv")
+            with open(paths["checkpoints.csv"], "w", newline="", encoding="utf-8") as f:
+                w = csv.DictWriter(f, fieldnames=list(self.checkpoint_rows[0]))
+                w.writeheader()
+                w.writerows(self.checkpoint_rows)
         return paths
+
+    # ----------------------------------------------------------- checkpoints
+
+    def checkpoint(self, t: int) -> int:
+        """Snapshot every retained rule (PROTOCOL.md section 5: feature weights at checkpoints).
+
+        Call between steps (after end_step). Reads the rules only; never changes them.
+        Returns the number of rules recorded.
+        """
+        if self._t is not None:
+            raise RuntimeError("checkpoint() inside an open step")
+        start = time.perf_counter()
+        try:
+            ids = self.ids_in_order()
+            for rid, r in zip(ids, self.model.rules):
+                probs = np.asarray(r.class_probs(), float)
+                row = dict(t=int(t), scored=int(t) >= self.warmup, rule_id=rid,
+                           age=int(t) - self.born[rid], support=int(r.support), sigma=float(r.sigma),
+                           purity=float(probs.max()), preferred_class=int(probs.argmax()),
+                           class_counts=";".join(f"{v:.6g}" for v in np.asarray(r.class_counts, float)),
+                           w=";".join(f"{v:.6g}" for v in np.asarray(r.w, float)),
+                           center=";".join(f"{v:.6g}" for v in np.asarray(r.center, float)))
+                self.checkpoint_rows.append(row)
+            return len(ids)
+        finally:
+            self.overhead_steps_s += time.perf_counter() - start
