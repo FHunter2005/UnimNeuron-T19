@@ -149,7 +149,56 @@ def run_row(run: Dict[str, Any], cfg: Dict[str, Any]) -> Dict[str, Any]:
         pm = phase_metrics(run["metrics"], int(ph["pre_end_exclusive"]), int(ph["post_start_inclusive"]))
         for p, v in pm.items():
             row[f"acc_{p}"], row[f"f1_{p}"] = v["acc"], v["f1"]
+        ps = phase_structure(run["events"], run["steps"], blocks,
+                             int(ph["pre_end_exclusive"]), int(ph["post_start_inclusive"]))
+        for p, v in ps.items():
+            for k, val in v.items():
+                row[f"{k}_{p}"] = val
     return row
+
+
+PHASES = ("pre", "transition", "post")
+
+
+def phase_of(t: int, pre_end: int, post_start: int) -> str:
+    return "pre" if t < pre_end else ("transition" if t < post_start else "post")
+
+
+def phase_structure(events, steps, blocks, pre_end: int, post_start: int) -> Dict[str, Dict[str, Any]]:
+    """Structural activity per Agrawal phase (scored steps only).
+
+    Rates are per 1,000 scored observations in that phase. "Replacements" are removals of
+    previously retained rules (evict_prior + merge_removal), i.e. what the strict H1 counts.
+    Blocks are assigned to the phase that contains their midpoint, since the phase
+    boundaries (2,000 and 3,000) do not coincide with block boundaries.
+    """
+    n = {p: 0 for p in PHASES}
+    for s in steps:
+        if s["scored"] == "True":
+            n[phase_of(int(s["t"]), pre_end, post_start)] += 1
+    cnt = {p: dict(create_retained=0, create_discarded=0, evict_prior=0, merge_removal=0) for p in PHASES}
+    for e in events:
+        if e["scored"] == "True":
+            cnt[phase_of(int(e["t"]), pre_end, post_start)][e["event"]] += 1
+    blk = {p: dict(n=0, constant=0, primary=0, strict=0) for p in PHASES}
+    for b in blocks:
+        p = phase_of((b["t_start"] + b["t_end"]) // 2, pre_end, post_start)
+        blk[p]["n"] += 1
+        blk[p]["constant"] += b["constant"]
+        blk[p]["primary"] += b["primary"]
+        blk[p]["strict"] += b["strict"]
+    out = {}
+    for p in PHASES:
+        c, k = cnt[p], n[p]
+        creations = c["create_retained"] + c["create_discarded"]
+        removals = c["create_discarded"] + c["evict_prior"] + c["merge_removal"]
+        per = (lambda x: 1000.0 * x / k) if k else (lambda x: None)
+        out[p] = dict(n_obs=k, churn=per(creations + removals),
+                      retained_creations=per(c["create_retained"]),
+                      replacements=per(c["evict_prior"] + c["merge_removal"]),
+                      blocks=blk[p]["n"], constant_blocks=blk[p]["constant"],
+                      h1_primary_blocks=blk[p]["primary"], h1_strict_blocks=blk[p]["strict"])
+    return out
 
 
 # -------------------------------------------------------------- aggregate
@@ -388,16 +437,25 @@ def main(argv=None) -> None:
 
     ref = int(cfg["model"]["max_rules_reference"])
     ag = [r for r in rows if r["stream"] == "agrawal" and r["budget"] == ref]
-    if ag and "acc_pre" in ag[0]:
-        prow = []
-        for v in ("FULL", "NO_W"):
-            g = [r for r in ag if r["variant"] == v]
-            if g:
-                prow.append({"Variant": v, **{f"{lbl} {p}": mean_sd([r[f'{k}_{p}'] for r in g])
-                                             for p in ("pre", "transition", "post")
-                                             for lbl, k in (("Acc", "acc"), ("F1", "f1"))}})
-        write_md(prow, os.path.join(outdir, "phases.md"), "Agrawal by phase (mean ± sd over seeds)",
-                 "pre: t < 2000, transition: 2000 ≤ t < 3000, post: t ≥ 3000 (scored observations only).")
+    ag_all = [r for r in rows if r["stream"] == "agrawal" and "acc_pre" in r]
+    if ag_all:
+        phase_note = ("pre: t < 2000, transition: 2000 ≤ t < 3000, post: t ≥ 3000 (scored observations only; "
+                      "1,800 / 1,000 / 17,000 observations). Mean ± sd over seeds.")
+        prow, srow = [], []
+        for (st, v, b), g in groups(ag_all):
+            head = {"Variant": v, "Budget": budget_label(b)}
+            prow.append({**head, **{f"{lbl} {p}": mean_sd([r[f'{k}_{p}'] for r in g])
+                                    for lbl, k in (("Acc", "acc"), ("F1", "f1")) for p in PHASES}})
+            srow.append({**head,
+                         **{f"Churn/1000 {p}": mean_sd([r[f'churn_{p}'] for r in g], 1) for p in PHASES},
+                         **{f"Replacements/1000 {p}": mean_sd([r[f'replacements_{p}'] for r in g], 2) for p in PHASES},
+                         **{f"Strict H1 blocks {p}": f"{sum(r[f'h1_strict_blocks_{p}'] for r in g)}/"
+                                                     f"{sum(r[f'constant_blocks_{p}'] for r in g)}" for p in PHASES}})
+        write_md(prow, os.path.join(outdir, "phases.md"), "Agrawal accuracy and Macro-F1 by phase", phase_note)
+        write_md(srow, os.path.join(outdir, "phases_structure.md"), "Agrawal structural activity by phase",
+                 phase_note + " Replacements: removals of previously retained rules (evict_prior + merge_removal). "
+                 "Strict H1 blocks: constant-count blocks containing a replacement / all constant-count blocks, summed "
+                 "over seeds; a block belongs to the phase containing its midpoint.")
 
     pairs = []
     for s in sorted({r["seed"] for r in ag}):
