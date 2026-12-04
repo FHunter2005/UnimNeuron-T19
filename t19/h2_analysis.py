@@ -73,6 +73,7 @@ def analyze_runs(root, config, detailed=False):
         code_versions = {r["code_sha256"] for r in selected}
         effects = [{"seed": s, "effect": rs[0]["h2"]["l1_effect"]} for s, rs in grouped.items() if len(rs) == 1]
         result = dict(variant=variant, primary_outcome="l1_effect", alternative="less",
+                      budget=config["model"]["max_rules_reference"],
                       expected_seeds=expected, per_seed=effects, missing_seeds=missing,
                       duplicate_seeds=duplicates, insufficient_seeds=insufficient,
                       alpha=config["h2"]["test"]["alpha"], h2_supported=None, p_value=None)
@@ -113,19 +114,54 @@ def analyze_runs(root, config, detailed=False):
         w.writeheader()
         w.writerows(table)
     lines = ["# H2 results", "", "These results were produced by the H2 runner. Pilot and reduced runs are diagnostic only.", "",
-             "| Stream | Variant | Mode | Seed | Accuracy | Macro-F1 | Redundant pairs across blocks | Eligible comparisons | L1 effect |",
-             "|---|---|---|---:|---:|---:|---:|---:|---:|"]
+             "Budgets are shown separately. The planned seed test uses only the configured reference budget; other budgets are descriptive here.", "",
+             "| Stream | Variant | Mode | Seed | Budget | Accuracy | Macro-F1 | Redundant pairs across blocks | Eligible comparisons | L1 effect |",
+             "|---|---|---|---:|---:|---:|---:|---:|---:|---:|"]
     for r in table:
         effect = "unavailable" if r["l1_effect"] is None else f'{r["l1_effect"]:.6f}'
-        lines.append(f'| {r["stream"]} | {r["variant"]} | {r["mode"]} | {r["seed"]} | {r["accuracy"]:.4f} | '
+        budget = "unbounded" if r["budget"] is None else str(r["budget"])
+        lines.append(f'| {r["stream"]} | {r["variant"]} | {r["mode"]} | {r["seed"]} | {budget} | {r["accuracy"]:.4f} | '
                      f'{r["macro_f1"]:.4f} | {r["n_redundant_pairs"]} | {r["n_eligible_comparisons"]} | {effect} |')
     lines += ["", "Negative L1 effects favour H2. Accuracy and Macro-F1 effects are signed changes, not assumed losses.", ""]
     for t in tests:
-        lines.append(f'- {t["variant"]}: {t["status"]}; p={t["p_value"]}; H2 supported={t["h2_supported"]}.')
+        lines.append(f'- {t["variant"]}, reference budget {t["budget"]}: {t["status"]}; p={t["p_value"]}; H2 supported={t["h2_supported"]}.')
         effects = ", ".join(f'seed {e["seed"]}: {e["effect"]}' for e in t["per_seed"])
         lines.append(f'  Seed effects: {effects or "no main runs"}.')
         lines.append(f'  Missing seeds: {t["missing_seeds"]}; insufficient contrast: {t["insufficient_seeds"]}; '
                      f'duplicates: {t["duplicate_seeds"]}; significance level: {t["alpha"]}.')
+    lines += ["", "## Exploratory activation and eligibility diagnostics", "",
+              "These diagnostics do not change H2 selection thresholds or establish H2 support. "
+              "Only complete scored blocks contribute. Activations are measured before learning; "
+              "future information is not used to construct current inputs or selections.", "",
+              "R is the actual rule count at prediction time, not the configured budget. "
+              "Normalized contributions sum to one: their uniform baseline is 1/R. "
+              "A lower normalized contribution alone does not demonstrate weaker raw activation. "
+              "Concentration is the sum of squared normalized contributions (uniform: 1/R; single contributor: 1).", ""]
+    def fmt(value):
+        return "unavailable" if value is None else f"{value:.6g}"
+    for r in runs:
+        budget = "unbounded" if r["budget"] is None else str(r["budget"])
+        lines += [f'### {r["stream"]} / {r["variant"]} / {r["mode"]} / seed {r["seed"]} / budget {budget}', "",
+                  f'Run directory: `{r["run_directory"]}`', ""]
+        diagnostic = r["h2"].get("exploratory")
+        if diagnostic is None:
+            lines += ["Activation and eligibility diagnostics were not recorded by this older run. "
+                      "They cannot be reconstructed from its summary alone.", ""]
+            continue
+        lines += ["| Actual R | Observations | Defined normalized observations | Mean raw activation | Mean maximum raw activation | Mean maximum contribution | Mean concentration | Uniform 1/R |",
+                  "|---:|---:|---:|---:|---:|---:|---:|---:|"]
+        for a in diagnostic["activation_by_rule_count"]:
+            lines.append(f'| {a["n_rules"]} | {a["n_observations"]} | {a["n_normalized"]} | '
+                         + " | ".join(fmt(a[k]) for k in (
+                             "mean_raw_activation", "mean_max_raw_activation", "mean_max_normalized_contribution",
+                             "mean_normalized_concentration", "uniform_contribution")) + " |")
+        lines += ["", "| Eligibility stage or exclusion reason | Count |", "|---|---:|"]
+        for key, count in diagnostic["eligibility"].items():
+            lines.append(f'| {key.replace("_", " ")} | {count} |')
+        lines += ["", "Pair counts are pair-block occurrences. Target counts and comparison counts have different units: "
+                  "a pair can supply two targets. Observation counts may repeat across comparisons. "
+                  "Discovery counts include the last complete block, whose selections may have no following evaluation block. "
+                  "Partial evaluation blocks are reported separately and excluded from H2 effects.", ""]
     (root / "H2_RESULTS.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return summary
 

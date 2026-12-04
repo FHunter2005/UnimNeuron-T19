@@ -131,7 +131,7 @@ def binary_metrics(y, predictions):
     return {"accuracy": float(np.mean(y == predictions)), "macro_f1": float(np.mean(f1s))}
 
 
-def select_pairs(history, live_ids, class_probs, h2_config):
+def select_pairs(history, live_ids, class_probs, h2_config, *, match_controls=True):
     """Select using only a completed discovery block and its end state.
 
     Rules need finite activation shares throughout the discovery block and
@@ -141,6 +141,8 @@ def select_pairs(history, live_ids, class_probs, h2_config):
     correlation, then lowest TV, then lowest stable ID. Controls require the
     same full-block history and no redundant partner, including partners other
     than the selected one. Relative tolerance is measured against the target.
+    H4 can set match_controls=False to use identical pair criteria without
+    selecting exclusion controls. Existing H2 calls keep the default True.
     """
     live_ids = list(live_ids)
     complete = {}
@@ -169,11 +171,14 @@ def select_pairs(history, live_ids, class_probs, h2_config):
                                      and tv <= h2_config["max_class_distribution_tv_distance"])
                     row.update(correlation=correlation, tv_distance=tv,
                                redundant=redundant, status="eligible")
-                    if redundant:
+                    if redundant and match_controls:
                         partners[a].append((b, correlation, tv))
                         partners[b].append((a, correlation, tv))
         pairs.append(row)
+    # H4 uses this same pair definition without the H2 exclusion experiment.
     controls = []
+    if not match_controls:
+        return pairs, controls
     for target in sorted(rid for rid in live_ids if partners[rid]):
         partner = min(partners[target], key=lambda p: (-p[1], p[2], p[0]))[0]
         share = contributions[target]
@@ -241,6 +246,9 @@ class H2Recorder:
         self.blocks = []
         self.pending_without_next = []
         self.counts = Counter()
+        # Descriptive only: summaries use actual pre-learning rule count, not budget.
+        self._block_activation = {}
+        self._activation_by_rules = {}
         self._last_t = self.warmup - 1
         self._finished = False
         self._writers, self._files, self.rows = {}, {}, {}
@@ -281,9 +289,22 @@ class H2Recorder:
             raise ValueError("Use a finite, already-scaled one-dimensional observation")
         acts, _ = self.model._compute_rule_activations_and_dists(x)
         acts = np.asarray(acts, dtype=float)
+        if acts.shape != (len(ids),):
+            raise ValueError("Activations must align with stable rule IDs")
         if not np.isfinite(acts).all() or np.any(acts < 0):
             raise ValueError("Invalid activations")
         total = float(acts.sum())
+        stats = self._block_activation.setdefault(len(ids), Counter())
+        stats["n_observations"] += 1
+        if len(ids):
+            stats["n_nonempty"] += 1
+            stats["raw_mean_sum"] += float(acts.mean())
+            stats["raw_max_sum"] += float(acts.max())
+        if total > 0:
+            shares = acts / total
+            stats["n_normalized"] += 1
+            stats["max_share_sum"] += float(shares.max())
+            stats["concentration_sum"] += float(np.square(shares).sum())
         hist = {}
         for rid, act in zip(ids, acts):
             norm = float(act / total) if total > 0 else None
@@ -360,8 +381,23 @@ class H2Recorder:
         live_ids = list(self.ids())
         pairs, controls = [], []
         if not partial:
+            for n_rules, stats in self._block_activation.items():
+                self._activation_by_rules.setdefault(n_rules, Counter()).update(stats)
             probs = {rid: rule.class_probs().copy() for rid, rule in zip(live_ids, self.model.rules)}
             pairs, controls = select_pairs(self.history, live_ids, probs, self.h2)
+            self.counts["discovery_pairs_total"] += len(pairs)
+            for row in pairs:
+                if row["status"] != "insufficient_history":
+                    self.counts["discovery_pairs_complete_history"] += 1
+                if row["status"] == "eligible":
+                    self.counts["discovery_pairs_defined_correlation"] += 1
+                    if row["correlation"] >= self.h2["min_activation_correlation"]:
+                        self.counts["discovery_pairs_pass_correlation"] += 1
+                        if row["redundant"]:
+                            self.counts["discovery_pairs_pass_both"] += 1
+            self.counts["discovery_redundant_targets"] += len(controls)
+            self.counts["discovery_targets_with_control"] += sum(c["control_id"] is not None for c in controls)
+            self.counts["discovery_targets_without_control"] += sum(c["control_id"] is None for c in controls)
             selection_t = self.warmup + (self.block + 1) * self.block_size
             for row in pairs:
                 self._emit("h2_pairs.csv", dict(discovery_block=self.block, selection_t=selection_t, **row))
@@ -389,6 +425,48 @@ class H2Recorder:
         self.counts["redundant_pairs"] += redundant
         self.block += 1
         self.history = []
+        self._block_activation = {}
+
+    def _diagnostics(self):
+        """Full-block, pre-learning summaries; labels never enter these measures."""
+        by_rules = []
+        for n_rules, stats in sorted(self._activation_by_rules.items()):
+            def mean(key, denominator):
+                n = stats[denominator]
+                return float(stats[key] / n) if n else None
+            by_rules.append(dict(
+                n_rules=n_rules, n_observations=stats["n_observations"],
+                n_nonempty=stats["n_nonempty"], n_normalized=stats["n_normalized"],
+                mean_raw_activation=mean("raw_mean_sum", "n_nonempty"),
+                mean_max_raw_activation=mean("raw_max_sum", "n_nonempty"),
+                mean_max_normalized_contribution=mean("max_share_sum", "n_normalized"),
+                mean_normalized_concentration=mean("concentration_sum", "n_normalized"),
+                uniform_contribution=1.0 / n_rules if n_rules else None))
+        keys = ("discovery_pairs_total", "discovery_pairs_complete_history",
+                "discovery_pairs_defined_correlation", "discovery_pairs_pass_correlation",
+                "discovery_pairs_pass_both", "discovery_redundant_targets",
+                "discovery_targets_with_control", "discovery_targets_without_control")
+        funnel = {key: self.counts[key] for key in keys}
+        evaluated = [r for r in self.comparisons if r["control_id"] is not None
+                     and r["status"] != "partial_evaluation_block"]
+        funnel.update(
+            full_block_matched_comparisons=len(evaluated),
+            eligible_comparisons=sum(r["eligible"] for r in evaluated),
+            insufficient_joint_observations=sum(not r["eligible"] for r in evaluated),
+            missing_survival_observations=sum(r["n_missing_survival"] for r in evaluated),
+            undefined_exclusion_observations=sum(r["n_undefined"] for r in evaluated),
+            matched_targets_without_following_block=sum(
+                r["control_id"] is not None for r in self.pending_without_next),
+            partial_block_comparisons=sum(r["status"] == "partial_evaluation_block" for r in self.comparisons))
+        return dict(
+            activation_by_rule_count=by_rules, eligibility=funnel,
+            scope="Exploratory; scored observations in complete blocks only; pre-learning actual rule count.",
+            definitions=dict(
+                mean_raw_activation="Observation mean across existing rules, then mean across observations at this R.",
+                mean_normalized_concentration="Mean sum of squared normalized contributions; uniform baseline is 1/R.",
+                counts="Pairs are pair-block occurrences; targets and comparisons are target-block occurrences. Observation counts may repeat across comparisons.",
+                missing="Empty rule bases have no raw mean; zero total activation has no normalized summaries. Undefined means are null.",
+                timing="No future inputs or labels construct current activations or discovery selections. The final discovery block can lack a following evaluation block."))
 
     def finish(self):
         if not self._finished:
@@ -407,5 +485,6 @@ class H2Recorder:
                     n_joint_diagnostic_rows=sum(r["n_valid"] for r in eligible),
                     n_targets_without_following_block=len(self.pending_without_next),
                     counts=dict(self.counts),
+                    exploratory=self._diagnostics(),
                     aggregation="equal_weight_mean_over_eligible_target_block_comparisons",
                     **{key: float(np.mean([r[key] for r in eligible])) if eligible else None for key in outcomes})

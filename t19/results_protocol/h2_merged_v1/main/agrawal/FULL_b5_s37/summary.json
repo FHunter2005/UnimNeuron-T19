@@ -1,0 +1,149 @@
+{
+  "stream": "agrawal",
+  "seed": 37,
+  "variant": "FULL",
+  "budget": 5,
+  "n_observations": 20000,
+  "n_scored": 19800,
+  "final": {
+    "acc_cum": 0.5312626262626262,
+    "f1_cum": 0.4614465086461208,
+    "acc_recent": 0.516,
+    "f1_recent": 0.4923133727175081,
+    "n_rules": 5
+  },
+  "confusion_cum": [
+    [
+      1695,
+      7313
+    ],
+    [
+      1968,
+      8824
+    ]
+  ],
+  "timing_s": {
+    "model_predict": 3.33965209996677,
+    "model_learn": 4.485840698427637,
+    "observer": 0.4695378024916863,
+    "diagnostics": 9.882097599489498,
+    "wall": 19.06381490000058
+  },
+  "diagnostics": [
+    "H3Recorder",
+    "H2Recorder"
+  ],
+  "h2": {
+    "status": "ok",
+    "n_scored": 19800,
+    "n_full_blocks": 39,
+    "n_eligible_comparisons": 12,
+    "n_joint_diagnostic_rows": 6000,
+    "n_targets_without_following_block": 0,
+    "counts": {
+      "discovery_pairs_total": 390,
+      "discovery_pairs_complete_history": 390,
+      "discovery_pairs_defined_correlation": 390,
+      "discovery_redundant_targets": 14,
+      "discovery_targets_with_control": 14,
+      "discovery_targets_without_control": 0,
+      "pairs_eligible": 390,
+      "redundant_pairs": 7,
+      "discovery_pairs_pass_correlation": 7,
+      "discovery_pairs_pass_both": 7,
+      "eligible": 12,
+      "partial_evaluation_block": 2
+    },
+    "exploratory": {
+      "activation_by_rule_count": [
+        {
+          "n_rules": 5,
+          "n_observations": 19500,
+          "n_nonempty": 19500,
+          "n_normalized": 19500,
+          "mean_raw_activation": 0.5526633361238958,
+          "mean_max_raw_activation": 0.5554878360693706,
+          "mean_max_normalized_contribution": 0.20103260799093764,
+          "mean_normalized_concentration": 0.2000162816207481,
+          "uniform_contribution": 0.2
+        }
+      ],
+      "eligibility": {
+        "discovery_pairs_total": 390,
+        "discovery_pairs_complete_history": 390,
+        "discovery_pairs_defined_correlation": 390,
+        "discovery_pairs_pass_correlation": 7,
+        "discovery_pairs_pass_both": 7,
+        "discovery_redundant_targets": 14,
+        "discovery_targets_with_control": 14,
+        "discovery_targets_without_control": 0,
+        "full_block_matched_comparisons": 12,
+        "eligible_comparisons": 12,
+        "insufficient_joint_observations": 0,
+        "missing_survival_observations": 0,
+        "undefined_exclusion_observations": 0,
+        "matched_targets_without_following_block": 0,
+        "partial_block_comparisons": 2
+      },
+      "scope": "Exploratory; scored observations in complete blocks only; pre-learning actual rule count.",
+      "definitions": {
+        "mean_raw_activation": "Observation mean across existing rules, then mean across observations at this R.",
+        "mean_normalized_concentration": "Mean sum of squared normalized contributions; uniform baseline is 1/R.",
+        "counts": "Pairs are pair-block occurrences; targets and comparisons are target-block occurrences. Observation counts may repeat across comparisons.",
+        "missing": "Empty rule bases have no raw mean; zero total activation has no normalized summaries. Undefined means are null.",
+        "timing": "No future inputs or labels construct current activations or discovery selections. The final discovery block can lack a following evaluation block."
+      }
+    },
+    "aggregation": "equal_weight_mean_over_eligible_target_block_comparisons",
+    "target_l1": 0.00010075732333922933,
+    "control_l1": 0.00011968904149926912,
+    "l1_effect": -1.893171816003981e-05,
+    "target_disagreement": 0.00016666666666666666,
+    "control_disagreement": 0.0,
+    "disagreement_effect": 0.00016666666666666666,
+    "target_accuracy_delta": -0.00016666666666666682,
+    "control_accuracy_delta": 0.0,
+    "accuracy_effect": -0.00016666666666666682,
+    "target_macro_f1_delta": -0.00012962139279218873,
+    "control_macro_f1_delta": 0.0,
+    "macro_f1_effect": -0.00012962139279218873
+  },
+  "clipping": {
+    "share_values_clipped": 0.003973063973063973,
+    "share_by_feature": {
+      "salary": 0.011414141414141415,
+      "commission": 0.00792929292929293,
+      "age": 0.0,
+      "elevel": 0.0,
+      "car": 0.0,
+      "zipcode": 0.0,
+      "hvalue": 0.007575757575757576,
+      "hyears": 0.0,
+      "loan": 0.008838383838383838
+    },
+    "zero_range_features": []
+  },
+  "label_check": {
+    "label_matches_source_fn": 1.0,
+    "n_mismatches": 0,
+    "share_from_new_concept": {
+      "pre": 0.01,
+      "transition": 0.485,
+      "post": 0.9981764705882353
+    },
+    "functions_disagree_share": 0.5335
+  },
+  "survival": {
+    "n_rules_created": 19299,
+    "n_rules_created_scored": 19217,
+    "n_discarded_scored": 19217,
+    "n_ever_retained": 13,
+    "n_ever_retained_born_scored": 0,
+    "n_censored": 5,
+    "km_median_lifetime_retained": 12.0,
+    "mean_lifetime_removed_retained": 8.125,
+    "checkpoint_survival_mean": 1.0,
+    "checkpoint_survival_min": 1.0,
+    "n_checkpoints": 40
+  }
+}

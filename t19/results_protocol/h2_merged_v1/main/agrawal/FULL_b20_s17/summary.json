@@ -1,0 +1,228 @@
+{
+  "stream": "agrawal",
+  "seed": 17,
+  "variant": "FULL",
+  "budget": 20,
+  "n_observations": 20000,
+  "n_scored": 19800,
+  "final": {
+    "acc_cum": 0.5431313131313131,
+    "f1_cum": 0.43628979566658566,
+    "acc_recent": 0.512,
+    "f1_recent": 0.5119297178793747,
+    "n_rules": 20
+  },
+  "confusion_cum": [
+    [
+      1067,
+      7834
+    ],
+    [
+      1212,
+      9687
+    ]
+  ],
+  "timing_s": {
+    "model_predict": 11.164523798724986,
+    "model_learn": 13.236064300494036,
+    "observer": 0.7432922986627091,
+    "diagnostics": 113.00477310099814,
+    "wall": 139.2352036999946
+  },
+  "diagnostics": [
+    "H3Recorder",
+    "H2Recorder"
+  ],
+  "h2": {
+    "status": "ok",
+    "n_scored": 19800,
+    "n_full_blocks": 39,
+    "n_eligible_comparisons": 169,
+    "n_joint_diagnostic_rows": 84500,
+    "n_targets_without_following_block": 0,
+    "counts": {
+      "discovery_pairs_total": 7200,
+      "discovery_pairs_complete_history": 6974,
+      "discovery_pairs_defined_correlation": 6974,
+      "discovery_redundant_targets": 174,
+      "discovery_targets_with_control": 174,
+      "discovery_targets_without_control": 0,
+      "pairs_eligible": 6974,
+      "pairs_insufficient_history": 226,
+      "redundant_pairs": 103,
+      "discovery_pairs_pass_correlation": 103,
+      "discovery_pairs_pass_both": 103,
+      "eligible": 169,
+      "insufficient_joint_observations": 1,
+      "partial_evaluation_block": 4
+    },
+    "exploratory": {
+      "activation_by_rule_count": [
+        {
+          "n_rules": 13,
+          "n_observations": 13,
+          "n_nonempty": 13,
+          "n_normalized": 13,
+          "mean_raw_activation": 0.6370636636514472,
+          "mean_max_raw_activation": 0.9013869897022909,
+          "mean_max_normalized_contribution": 0.10837271602159364,
+          "mean_normalized_concentration": 0.08045102593181719,
+          "uniform_contribution": 0.07692307692307693
+        },
+        {
+          "n_rules": 14,
+          "n_observations": 15,
+          "n_nonempty": 15,
+          "n_normalized": 15,
+          "mean_raw_activation": 0.6249257145811371,
+          "mean_max_raw_activation": 0.8832687628671354,
+          "mean_max_normalized_contribution": 0.10081744892637187,
+          "mean_normalized_concentration": 0.07405587431951258,
+          "uniform_contribution": 0.07142857142857142
+        },
+        {
+          "n_rules": 15,
+          "n_observations": 1,
+          "n_nonempty": 1,
+          "n_normalized": 1,
+          "mean_raw_activation": 0.7207875290083484,
+          "mean_max_raw_activation": 0.9980089469227931,
+          "mean_max_normalized_contribution": 0.09230727102949397,
+          "mean_normalized_concentration": 0.07224357443890458,
+          "uniform_contribution": 0.06666666666666667
+        },
+        {
+          "n_rules": 16,
+          "n_observations": 1669,
+          "n_nonempty": 1669,
+          "n_normalized": 1669,
+          "mean_raw_activation": 0.6626793069142314,
+          "mean_max_raw_activation": 0.9631936899002536,
+          "mean_max_normalized_contribution": 0.09105852890403018,
+          "mean_normalized_concentration": 0.06577352474324338,
+          "uniform_contribution": 0.0625
+        },
+        {
+          "n_rules": 17,
+          "n_observations": 95,
+          "n_nonempty": 95,
+          "n_normalized": 95,
+          "mean_raw_activation": 0.6821481009086532,
+          "mean_max_raw_activation": 0.9731121044951215,
+          "mean_max_normalized_contribution": 0.08427322591877344,
+          "mean_normalized_concentration": 0.061889973943166546,
+          "uniform_contribution": 0.058823529411764705
+        },
+        {
+          "n_rules": 18,
+          "n_observations": 54,
+          "n_nonempty": 54,
+          "n_normalized": 54,
+          "mean_raw_activation": 0.680849769867729,
+          "mean_max_raw_activation": 0.9667888923004304,
+          "mean_max_normalized_contribution": 0.07905385978495692,
+          "mean_normalized_concentration": 0.058252395974176405,
+          "uniform_contribution": 0.05555555555555555
+        },
+        {
+          "n_rules": 19,
+          "n_observations": 103,
+          "n_nonempty": 103,
+          "n_normalized": 103,
+          "mean_raw_activation": 0.6932670213118588,
+          "mean_max_raw_activation": 0.9696325946622678,
+          "mean_max_normalized_contribution": 0.0738655793824235,
+          "mean_normalized_concentration": 0.055284349405833697,
+          "uniform_contribution": 0.05263157894736842
+        },
+        {
+          "n_rules": 20,
+          "n_observations": 17550,
+          "n_nonempty": 17550,
+          "n_normalized": 17550,
+          "mean_raw_activation": 0.7241487164480757,
+          "mean_max_raw_activation": 0.9885296504065096,
+          "mean_max_normalized_contribution": 0.06849220466704088,
+          "mean_normalized_concentration": 0.052806816056085046,
+          "uniform_contribution": 0.05
+        }
+      ],
+      "eligibility": {
+        "discovery_pairs_total": 7200,
+        "discovery_pairs_complete_history": 6974,
+        "discovery_pairs_defined_correlation": 6974,
+        "discovery_pairs_pass_correlation": 103,
+        "discovery_pairs_pass_both": 103,
+        "discovery_redundant_targets": 174,
+        "discovery_targets_with_control": 174,
+        "discovery_targets_without_control": 0,
+        "full_block_matched_comparisons": 170,
+        "eligible_comparisons": 169,
+        "insufficient_joint_observations": 1,
+        "missing_survival_observations": 413,
+        "undefined_exclusion_observations": 0,
+        "matched_targets_without_following_block": 0,
+        "partial_block_comparisons": 4
+      },
+      "scope": "Exploratory; scored observations in complete blocks only; pre-learning actual rule count.",
+      "definitions": {
+        "mean_raw_activation": "Observation mean across existing rules, then mean across observations at this R.",
+        "mean_normalized_concentration": "Mean sum of squared normalized contributions; uniform baseline is 1/R.",
+        "counts": "Pairs are pair-block occurrences; targets and comparisons are target-block occurrences. Observation counts may repeat across comparisons.",
+        "missing": "Empty rule bases have no raw mean; zero total activation has no normalized summaries. Undefined means are null.",
+        "timing": "No future inputs or labels construct current activations or discovery selections. The final discovery block can lack a following evaluation block."
+      }
+    },
+    "aggregation": "equal_weight_mean_over_eligible_target_block_comparisons",
+    "target_l1": 0.0004922227243549832,
+    "control_l1": 0.0005295865258694888,
+    "l1_effect": -3.736380151450564e-05,
+    "target_disagreement": 0.0015502958579881657,
+    "control_disagreement": 0.0015384615384615385,
+    "disagreement_effect": 1.1834319526627188e-05,
+    "target_accuracy_delta": 0.0002485207100591718,
+    "control_accuracy_delta": 0.00026035502958579907,
+    "accuracy_effect": -1.1834319526627229e-05,
+    "target_macro_f1_delta": -4.8748888660898484e-05,
+    "control_macro_f1_delta": 0.00027947084600144764,
+    "macro_f1_effect": -0.00032821973466234613
+  },
+  "clipping": {
+    "share_values_clipped": 0.004427609427609428,
+    "share_by_feature": {
+      "salary": 0.00803030303030303,
+      "commission": 0.012777777777777779,
+      "age": 0.0,
+      "elevel": 0.0,
+      "car": 0.0,
+      "zipcode": 0.0,
+      "hvalue": 0.0036363636363636364,
+      "hyears": 0.0,
+      "loan": 0.015404040404040404
+    },
+    "zero_range_features": []
+  },
+  "label_check": {
+    "label_matches_source_fn": 1.0,
+    "n_mismatches": 0,
+    "share_from_new_concept": {
+      "pre": 0.0105,
+      "transition": 0.491,
+      "post": 0.9983529411764706
+    },
+    "functions_disagree_share": 0.5295
+  },
+  "survival": {
+    "n_rules_created": 10636,
+    "n_rules_created_scored": 10623,
+    "n_discarded_scored": 10586,
+    "n_ever_retained": 50,
+    "n_ever_retained_born_scored": 37,
+    "n_censored": 20,
+    "km_median_lifetime_retained": 1403.0,
+    "mean_lifetime_removed_retained": 550.8,
+    "checkpoint_survival_mean": 0.9923076923076923,
+    "checkpoint_survival_min": 0.95,
+    "n_checkpoints": 40
+  }
+}
