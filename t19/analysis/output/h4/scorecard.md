@@ -16,3 +16,5 @@
 | Elec2 | NO_W | 5 | 0.570 | 5 | 2000.0 | 1000.0 | 0.0 | 1.000 | 0.00 | 1.183 |
 
 Agrawal uses five seeds and Elec2 is one descriptive replay. Macro-F1 is mean and sample SD where applicable. Churn, immediate discards and retained removals are per 1,000 scored observations. An immediate discard counts once in the discard column and twice in churn. Survival is mean checkpoint survival. Redundancy is the mean block share of assessable pairs flagged as redundant. Top/uniform is the median of run-level medians of the top activation divided by the uniform reference.
+
+[What each indicator measures](scorecard_indicators.md)

@@ -107,6 +107,26 @@ NOTE = ("Agrawal uses five seeds and Elec2 is one descriptive replay. Macro-F1 i
         "survival. Redundancy is the mean block share of assessable pairs flagged as redundant. Top/uniform is "
         "the median of run-level medians of the top activation divided by the uniform reference.")
 
+INDICATOR_GUIDE = """# Reading the T19 structural scorecard
+
+Use this guide with the [scorecard values](scorecard.md). The structural indicators describe
+model behaviour on the evaluated streams. They do not measure human understanding.
+
+| Indicator | What it measures | What it adds beyond rule count | Use |
+|---|---|---|---|
+| Final rules | Retained rules at the end of the run | Reference measure of the size of the rule base | H1, H4 |
+| Churn | Rule creations plus removals per 1,000 scored observations | Detects structural activity at a constant rule count. An immediate discard contributes two events. | H1, H4 |
+| Immediate discards | New rules removed in their creation step per 1,000 observations | Identifies creation attempts that leave the retained rule set unchanged. | H1 |
+| Retained creations | New rules that survive the creation call per 1,000 observations | Identifies rules that joined the retained set. Any later merge is recorded separately. Available in the CSV. | H1 |
+| Retained removals | Evictions and merge removals per 1,000 observations | Identifies rules lost from the retained set. The logger links an eviction to the new rule that replaced it. | H1 |
+| Survival | Mean fraction of rules present at a checkpoint that are still present at the next | Shows whether the same rule IDs persist. Survival can be high while the rule base grows. | H1 |
+| Redundancy (%) | Mean block share of assessable pairs flagged by activation correlation and class-histogram similarity | Estimates potential overlap among rules. The H2 exclusion test separately measures whether the overlap corresponds to a smaller predictive contribution. | H2, H4 |
+| Top/uniform | Top normalized activation divided by the equal-share reference for the same number of rules, summarised by medians | Shows how concentrated the activations are relative to the rule count. A ratio near one indicates nearly equal activations. | Exploratory H3 |
+| Strong-event count and maximum top activation | Number of recorded strong events and largest top normalized activation. Available in the CSV. | Shows how often the fixed strong-activation criterion yields observations for H3. Eligibility also depends on the counts in each correctness group. | H3 |
+| Accuracy | Share of correct predictions. Available in the CSV. | Quantifies predictive performance for comparison with the majority-class reference. | Predictive context |
+| Macro-F1 | Mean of the two class F1 scores | Gives both classes equal weight when comparing predictive performance across budgets. | H4 |
+"""
+
 
 def display_cells(row):
     def fmt(field, digits):
@@ -131,8 +151,9 @@ def render_tables(output, groups):
     md = ["# T19 structural scorecard", "", "| " + " | ".join(HEADERS) + " |",
           "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
     md += ["| " + " | ".join(row) + " |" for row in cells]
-    md += ["", NOTE, ""]
+    md += ["", NOTE, "", "[What each indicator measures](scorecard_indicators.md)", ""]
     (output / "scorecard.md").write_text("\n".join(md), encoding="utf-8")
+    (output / "scorecard_indicators.md").write_text(INDICATOR_GUIDE, encoding="utf-8")
 
     def tex_cell(value):
         if "±" in value:

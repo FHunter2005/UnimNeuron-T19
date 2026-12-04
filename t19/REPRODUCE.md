@@ -50,7 +50,7 @@ Elec2. The scorecard contains 36 runs in 12 groups. Published inputs and results
 | H1 and predictive results | [Per-run metrics](analysis/output/main/runs.csv), [survival](analysis/output/main/survival.md) |
 | H2 | [Main-run analysis](results_protocol/h2/main_simple/H2_RESULTS.md) |
 | H3 | [Activation by budget](analysis/output/h3/h3_dominance_by_budget.csv), [per-run activation](analysis/output/h3/h3_dominance_per_run.csv) |
-| H4 and final scorecard | [Paired budget comparisons](analysis/output/h4/budget_comparisons.csv), [scorecard](analysis/output/h4/scorecard.md), [figure](analysis/output/h4/activity_by_budget.pdf) |
+| H4 and final scorecard | [Paired budget comparisons](analysis/output/h4/budget_comparisons.csv), [scorecard](analysis/output/h4/scorecard.md), [indicator guide](analysis/output/h4/scorecard_indicators.md), [figure](analysis/output/h4/activity_by_budget.pdf) |
 
 ## Rerun the streams
 

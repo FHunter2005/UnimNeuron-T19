@@ -98,6 +98,7 @@ We compare consecutive budgets in the order 3, 5, 10, 20, unbounded, with everyt
 
 - The unit of replication is the Agrawal seed, and seeds are the pairing key.
 - The tests for H2, H3 and H4 are exact one-sided Wilcoxon signed-rank tests across the 5 seeds at 0.05, with no multiple-testing correction. They are three separate questions stated in advance.
+- See the H4 implementation decision in §13. The final H4 assessment uses the practical rule in §9.
 - FULL versus NO_W is descriptive only: per-seed paired differences and effect sizes, with no p-values.
 - With 5 seeds the tests have little power, so per-seed values are always shown next to any test.
 - Elec2 is a single run, so we make no inference from it.
@@ -120,7 +121,7 @@ The pilot checks mechanics only. A failed check may lead to a bug fix, but never
 
 ## 13. Reproducibility and changes
 
-- The environment is pinned in `requirements-lock.txt`. Each run writes a manifest with package versions, git commit, config hash and seeds.
+- The T19 reproduction environment is pinned in [`requirements-reproduction.txt`](requirements-reproduction.txt). The [reproduction guide](REPRODUCE.md) explains how it relates to the original `requirements-lock.txt`. The protocol runner saves package versions, git commit, config hash and seeds in each run manifest.
 - All thresholds live in `protocol_config.json`, so the runner has no hard-coded constants.
 - Outputs go to `t19/results_protocol/`, separate from every baseline folder.
 - Any change after the freeze tag is recorded below with its date, reason, and whether main results had been seen. Results produced after a change are labelled as such.
@@ -128,3 +129,5 @@ The pilot checks mechanics only. A failed check may lead to a bug fix, but never
 | Date | Change | Reason | Results seen? |
 |---|---|---|---|
 | 2 Dec 2026 | Added rule snapshots at each checkpoint (`checkpoints.csv`) and per-rule lifetimes (`lifetimes.csv`) to the logger and runner; added `survival.py` for Kaplan–Meier and checkpoint survival. No definition, threshold or model setting changed. | §5 already specifies feature weights at every checkpoint, rule lifetimes with censoring, and checkpoint survival, but these were not yet implemented when the main runs were made. | Yes (main runs) |
+| 2 Dec 2026 | Added an exploratory H3 analysis of top normalized activation relative to the uniform share `1 / n_rules` across rule budgets (`95c1237`). The threshold and eligibility criteria in §8 were retained. | The main results had insufficient contrast to evaluate the prespecified association. The new analysis describes how concentrated rule activation is for each budget. | Yes (main runs) |
+| 4 Dec 2026 | Applied the practical H4 decision rule in §9 and reported no H4 p-value (`ccc7baf`). The frozen wording of §10 is retained above for the record. | §10 mentions Wilcoxon without specifying the H4 endpoint, null hypothesis or budget contrast. The margins and budget comparisons in §9 were retained. | Yes (main and budget runs) |

@@ -13,17 +13,25 @@ Usage (from the repo root):
 """
 import argparse
 import glob
+import json
 import os
+from pathlib import Path
 import re
 
-import numpy as np
 import pandas as pd
 
 RUN_RE = re.compile(r"^(?P<variant>FULL|NO_W)_b(?P<budget>inf|\d+)_s(?P<seed>none|\d+)$")
 BUDGET_ORDER = {"3": 0, "5": 1, "10": 2, "20": 3, "inf": 4}
 
 
-def summarise_run(path, threshold=0.5):
+def protocol_threshold():
+    config = json.loads(Path(__file__).with_name("protocol_config.json").read_text(encoding="utf-8"))
+    return float(config["h3"]["strong_activation_min_normalized"])
+
+
+def summarise_run(path, threshold=None):
+    if threshold is None:
+        threshold = protocol_threshold()
     d = pd.read_csv(path)
     dom = d["top_norm_act"] * d["n_rules"]
     return dict(
@@ -42,7 +50,9 @@ def summarise_run(path, threshold=0.5):
     )
 
 
-def collect(results_dir, threshold=0.5):
+def collect(results_dir, threshold=None):
+    if threshold is None:
+        threshold = protocol_threshold()
     rows = []
     for path in sorted(glob.glob(os.path.join(results_dir, "*", "*", "h3_steps.csv"))):
         run = os.path.basename(os.path.dirname(path))
@@ -75,7 +85,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--results", required=True, help="folder with <stream>/<run>/h3_steps.csv")
     ap.add_argument("--out", default=os.path.join("t19", "analysis", "output", "h3"))
-    ap.add_argument("--threshold", type=float, default=0.5)
+    ap.add_argument("--threshold", type=float, default=protocol_threshold(),
+                    help="Cutoff for n_above_threshold. Recorded strong flags keep their original criteria.")
     args = ap.parse_args(argv)
 
     per_run = collect(args.results, args.threshold)
@@ -86,7 +97,8 @@ def main(argv=None):
 
     pd.set_option("display.width", 200)
     print(f"runs: {len(per_run)} | scored observations: {per_run.n_scored.sum():,} | "
-          f"strong events (>= {args.threshold}): {per_run.n_strong.sum()}")
+          f"recorded strong events: {per_run.n_strong.sum()} | "
+          f"top activation >= {args.threshold:g}: {per_run.n_above_threshold.sum()}")
     print(summary.round(3).to_string(index=False))
 
 

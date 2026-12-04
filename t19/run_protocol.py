@@ -280,8 +280,7 @@ def h3_recorder_factory(cfg: Dict[str, Any]):
     def make(model, obs: RuleObserver, warmup: int):
         rec = H3Recorder(model, obs.ids_in_order, warmup=warmup,
                          strong_min=float(cfg["h3"]["strong_activation_min_normalized"]))
-        hook = lambda t, x, yt, y_hat, m, o: rec.record(t, x, yt)  # noqa: E731
-        return rec, hook
+        return rec, rec
     return make
 
 

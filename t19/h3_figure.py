@@ -17,6 +17,11 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 
+if __package__:
+    from .h3_exploratory import protocol_threshold
+else:
+    from h3_exploratory import protocol_threshold
+
 BUDGETS = ["3", "5", "10", "20", "inf"]
 LABELS = ["3", "5", "10", "20", "unbounded"]
 STREAMS = {  # fixed categorical order: slot 1 blue, slot 2 orange
@@ -30,7 +35,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--table", default=os.path.join("t19", "analysis", "output", "h3",
                                                     "h3_dominance_by_budget.csv"))
-    ap.add_argument("--threshold", type=float, default=0.5)
+    ap.add_argument("--threshold", type=float, default=protocol_threshold())
     args = ap.parse_args(argv)
 
     df = pd.read_csv(args.table, dtype={"budget": str})
@@ -41,13 +46,13 @@ def main(argv=None):
                          "xtick.color": INK_2, "ytick.color": INK_2})
     fig, ax = plt.subplots(figsize=(6.0, 3.4))
 
-    # Dominance needed for the top rule to reach the threshold: 0.5 * n_rules,
+    # Dominance needed for the top rule to reach the threshold: threshold * n_rules,
     # per stream (the unbounded runs end with different rule counts).
     for stream, ls in (("agrawal", "--"), ("elec2", ":")):
         d = df[df["stream"] == stream].set_index("budget").loc[BUDGETS]
         need = args.threshold * d["n_rules_median"].to_numpy()
         ax.plot(x, need, ls=ls, lw=1.2, color=INK_2, zorder=1)
-        ax.annotate(f"needed for 0.5 ({STREAMS[stream]['name'].split(' ')[0]})",
+        ax.annotate(f"needed for {args.threshold:g} ({STREAMS[stream]['name'].split(' ')[0]})",
                     (x[-1], need[-1]), xytext=(6, 0), textcoords="offset points",
                     va="center", fontsize=8, color=INK_2)
 
