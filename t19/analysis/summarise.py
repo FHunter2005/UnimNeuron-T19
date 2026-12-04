@@ -495,16 +495,18 @@ def budget_figure(runs, cfg, path_base: str, window: int = 500) -> None:
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--phase", default="main", choices=["main", "pilot", "smoke"])
+    ap.add_argument("--results", help="Input phase directory, containing <stream>/<run>/manifest.json.")
+    ap.add_argument("--out", help="Directory for the generated tables and figures.")
     ap.add_argument("--figure-seed", type=int, default=None,
                     help="Agrawal seed for the timeline (default: first main seed)")
     args = ap.parse_args(argv)
 
     cfg, _ = load_config()
-    src = os.path.join(ROOT, cfg["outputs"]["results_dir"], args.phase)
+    src = args.results or os.path.join(ROOT, cfg["outputs"]["results_dir"], args.phase)
     folders = sorted(os.path.dirname(p) for p in glob.glob(os.path.join(src, "*", "*", "manifest.json")))
     if not folders:
         sys.exit(f"no runs found under {src}")
-    outdir = os.path.join(HERE, "output", args.phase)
+    outdir = args.out or os.path.join(HERE, "output", args.phase)
     os.makedirs(outdir, exist_ok=True)
 
     runs = [load_run(f) for f in folders]
@@ -598,7 +600,7 @@ def main(argv=None) -> None:
         json.dump(headline, f, indent=2, default=str)
 
     print(open(os.path.join(outdir, "table.md"), encoding="utf-8").read())
-    print(f"\nwritten to {os.path.relpath(outdir, ROOT)}")
+    print(f"\nwritten to {outdir}")
 
 
 if __name__ == "__main__":

@@ -111,9 +111,8 @@ Generated files under `t19/h4_outputs/` are ignored by Git.
 
 ## Reproduce the final analysis
 
-Use the versions in the published sweep manifests for the replay (NumPy 2.2.6
-and River 0.27.0). The River version in the original `requirements-lock.txt`
-differs. Use separate output directories and add Matplotlib for figures.
+Install the T19 environment using [the reproduction guide](REPRODUCE.md).
+Use separate output directories for each replay.
 
 ```powershell
 python t19/measure_h4_redundancy.py --workers 4 --output t19/h4_outputs/replay

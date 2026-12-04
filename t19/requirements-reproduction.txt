@@ -1,0 +1,6 @@
+# T19 final experiment and analysis environment (Python 3.11).
+numpy==2.2.6
+river==0.27.0
+scipy==1.17.1
+pandas==2.3.3
+matplotlib==3.11.2

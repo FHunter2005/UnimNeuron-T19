@@ -10,6 +10,12 @@ rule-based reasoning in **non-stationary data streams**.
 
 ---
 
+## T19 project reproduction
+
+For the T19 report, start with the [reproduction guide](t19/REPRODUCE.md) and
+the [T19 dependency versions](t19/requirements-reproduction.txt). The original
+UnimNeuron instructions follow below.
+
 ## 🔹 Quick Start
 
 ```bash

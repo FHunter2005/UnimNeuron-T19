@@ -9,7 +9,8 @@ Usage (from the project root, inside the project venv):
     python t19/run_protocol.py --phase sweep              # FULL budgets 3, 10, 20, unbounded (24 runs; budget 5 reused from main)
     python t19/run_protocol.py --phase pilot --limit 1000 # quick smoke test, written to smoke/, never mixed with real runs
 
-Options: --streams agrawal elec2, --seeds 7 17, --overwrite (re-run finished runs).
+Options: --streams agrawal elec2, --seeds 7 17, --output-dir for a separate results root,
+--overwrite (re-run finished runs).
 
 Each run writes to t19/results_protocol/<phase dir>/<stream>/<variant>_b<budget>_s<seed>/:
     metrics.csv          one row per scored step: label, prediction, cumulative and recent accuracy / Macro-F1, rule count
@@ -403,6 +404,7 @@ def main(argv=None) -> None:
     ap.add_argument("--streams", nargs="*", choices=["agrawal", "elec2"])
     ap.add_argument("--seeds", nargs="*", type=int)
     ap.add_argument("--limit", type=int, help="first N observations only (smoke test; written to smoke/)")
+    ap.add_argument("--output-dir", help="Separate results root. The runner adds pilot/, main/ or smoke/.")
     ap.add_argument("--overwrite", action="store_true")
     ap.add_argument("--no-h3", action="store_true", help="do not attach the H3 recorder")
     args = ap.parse_args(argv)
@@ -414,7 +416,7 @@ def main(argv=None) -> None:
         factories.append(h3)
     elif not args.no_h3:
         print("note: t19/h3_reliability.py not found, running without the H3 recorder")
-    base = os.path.join(ROOT, cfg["outputs"]["results_dir"])
+    base = args.output_dir or os.path.join(ROOT, cfg["outputs"]["results_dir"])
     # Sweep runs sit next to the main runs, so the budget-5 runs are reused, not duplicated.
     phase_dir = "smoke" if args.limit else ("pilot" if args.phase == "pilot" else "main")
 
@@ -435,7 +437,7 @@ def main(argv=None) -> None:
             churn = json.load(f)
         print(f"{tag}: acc={s['final']['acc_cum']:.3f} f1={s['final']['f1_cum']:.3f} "
               f"rules={s['final']['n_rules']} churn/1000={churn['churn_per_1000']:.1f} "
-              f"time={s['timing_s']['wall']:.1f}s -> {os.path.relpath(outdir, ROOT)}")
+              f"time={s['timing_s']['wall']:.1f}s -> {outdir}")
 
 
 if __name__ == "__main__":
