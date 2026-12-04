@@ -1,0 +1,45 @@
+% Place each block in the indicated section of the manuscript.
+% Copy reference_rule_profiles.tex from the generated reference_profiles directory.
+% Add the cited entries from m10_references.bib to the manuscript bibliography as needed.
+
+% Baseline Model
+The Safe UnimNeuron implementation~\cite{souza2026unimneuron} computes a Gaussian
+membership $a_{rj}$ for feature $j$ in rule $r$. Its stored relevance weight
+$w_{rj}$ pulls the feature contribution toward the neutral element $e$ according
+to $h_{rj}=e+w_{rj}(a_{rj}-e)$. The aggregation uses the minimum when all
+contributions are at or below $e$ and at least one is below it, and the maximum
+when they are all at or above $e$ and at least one is above it. The other cases
+use the mean. Normalized rule activations weight their class distributions in
+the prediction. The scorecard tracks retained rules and their contributions.
+Connective switching is outside the scope of the scorecard.
+
+% Experimental Setup (stream sources)
+We use River 0.27.0~\cite{montiel2021river} for both streams. Elec2 contains
+half-hour records from the Australian electricity market~\cite{gama2004drift}.
+We use the first 10,000 rows of the normalized River file in its original
+order, matching the complete Elec2 run length of the baseline. This evaluation
+covers a single prefix of the benchmark. Each synthetic Agrawal stream has
+20,000 observations and transitions from function 0 to function 2 at position
+2,500 with width 1,000. The five main seeds are 7, 17, 27, 37 and 47. We reserve
+the first 200 observations of each stream for model initialization and scaler
+fitting. The scored period uses fixed min-max parameters and clipping to
+$[0,1]$.
+
+% Exploratory Results (reference-budget retained-rule profiles)
+Table~\ref{tab:t19-reference-profiles} compares the five-rule runs. Across the
+five Agrawal seeds, all five retained centers and class histograms changed at
+some observed checkpoint in both variants. In Elec2, none of the five retained
+centers changed and two class histograms changed in each variant. The stored
+weights of the retained rules stayed fixed at the observed checkpoints in all
+12 runs. In particular, the stored weights for \texttt{age} and \texttt{elevel}
+stayed fixed across the Agrawal transition.
+
+\input{reference_rule_profiles}
+
+The median top-to-uniform ratio was 1.029 for Elec2 FULL and 1.183 for
+\texttt{NO\_W}. In this replay, the FULL rules all used a common weight of
+$1/8$ on every feature. Consequently, the raw activations are a positive affine
+transformation of those in \texttt{NO\_W}, with a common offset toward $e$.
+This offset pulls the normalized shares toward uniform. The direction was
+seed-dependent in Agrawal. Both variants were close to uniform for seeds 17,
+27 and 37, while FULL showed larger top-to-uniform ratios for seeds 7 and 47.

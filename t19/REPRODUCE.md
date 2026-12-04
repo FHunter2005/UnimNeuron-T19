@@ -3,7 +3,8 @@
 The protocol and settings are recorded in [PROTOCOL.md](PROTOCOL.md) and
 [protocol_config.json](protocol_config.json). The tag `protocol-m6-freeze` marks
 the locked configuration. Use the repository checkout containing the final
-analysis and the published output folders listed below.
+analysis and the published output folders listed below. The
+[data provenance](data/README.md) documents the two input streams.
 
 ## Environment
 
@@ -51,6 +52,7 @@ Elec2. The scorecard contains 36 runs in 12 groups. Published inputs and results
 | H2 | [Reference-budget report with exclusion results and exploratory diagnostics](results_protocol/h2/main_simple/H2_RESULTS.md) |
 | H3 | [Activation by budget](analysis/output/h3/h3_dominance_by_budget.csv), [per-run activation](analysis/output/h3/h3_dominance_per_run.csv) |
 | H4 and final scorecard | [Paired budget comparisons](analysis/output/h4/budget_comparisons.csv), [scorecard](analysis/output/h4/scorecard.md), [indicator guide](analysis/output/h4/scorecard_indicators.md), [figure](analysis/output/h4/activity_by_budget.pdf) |
+| Reference-budget profiles | [Rule changes and activation dominance](analysis/output/main/reference_profiles/reference_rule_profiles.csv), [feature weights](analysis/output/main/reference_profiles/reference_feature_weights.csv), [LaTeX table](analysis/output/main/reference_profiles/reference_rule_profiles.tex) |
 
 The [integrated H2 replay archive](results_protocol/h2_merged_v1/README.md) contains
 32 matching main and budget runs plus the pilot. Use the reference-budget H2
@@ -76,7 +78,13 @@ $out = 't19/h4_outputs/m10-rerun'
 & $t19Python t19/run_h2.py --mode main --output-dir "$out/h2"
 & $t19Python t19/h3_exploratory.py --results "$out/runs/main" --out "$out/h3"
 & $t19Python t19/h3_figure.py --table "$out/h3/h3_dominance_by_budget.csv"
+& $t19Python t19/analysis/reference_rule_profiles.py --results "$out/runs/main" --out "$out/profiles"
 ```
+
+The reference-profile script uses the end of warm-up and each complete scored
+checkpoint in the 12 five-rule runs. Counts record retained IDs whose centers,
+histograms or weights differ from their warm-up values at an observed checkpoint.
+Activation dominance uses all scored observations in each of those runs.
 
 To regenerate the H4 redundancy measurements, run the replay below. It checks
 against the published confusion matrices, final rule counts and block churn.

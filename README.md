@@ -13,8 +13,17 @@ rule-based reasoning in **non-stationary data streams**.
 ## T19 project reproduction
 
 For the T19 report, start with the [reproduction guide](t19/REPRODUCE.md) and
-the [T19 dependency versions](t19/requirements-reproduction.txt). The original
-UnimNeuron instructions follow below.
+the [T19 dependency versions](t19/requirements-reproduction.txt). The
+[data provenance](t19/data/README.md) records the stream sources and settings.
+
+### T19 AI-use statement
+
+ChatGPT and Codex supported methodological discussions, implementation,
+debugging, reproducibility checks and drafting. Claude and Gemini provided
+feedback on project materials. The group is responsible for the submitted
+code, results, references and interpretation.
+
+The original UnimNeuron instructions follow below.
 
 ## 🔹 Quick Start
 
