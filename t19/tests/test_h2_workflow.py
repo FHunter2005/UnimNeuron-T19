@@ -14,7 +14,8 @@ sys.path.insert(0, str(ROOT))
 from ENF_UnimNeuron_Safe import ENFRuleSafe
 from t19.h2_redundancy import H2Recorder, binary_metrics, select_pairs
 from t19.h2_analysis import analyze_runs, exact_signed_rank_less
-from t19.run_h2 import fit_warmup_scaler, run_one
+from t19.run_h2 import fit_warmup_scaler, load_stream, run_one
+from t19.run_protocol import WarmupMinMax, build_stream, load_config
 
 
 def config():
@@ -241,6 +242,22 @@ class TestH2Workflow(unittest.TestCase):
         self.assertEqual(info["minimum"], [0., 1.])
         self.assertEqual(info["scale_range"], [1., 1.])
         np.testing.assert_array_equal(scaled[2], [1., 0.])
+
+    def test_agrawal_inputs_match_protocol_runner(self):
+        cfg, _ = load_config()
+        seed = cfg["streams"]["agrawal"]["main_seeds"][0]
+        features, labels, names = load_stream("agrawal", seed, cfg)
+        ref_features, ref_labels, ref_names, _ = build_stream("agrawal", seed, cfg)
+        self.assertEqual(names, ref_names)
+        np.testing.assert_array_equal(features, ref_features)
+        np.testing.assert_array_equal(labels, ref_labels)
+
+        preprocessing = cfg["preprocessing"]
+        warmup = preprocessing["warmup"]
+        scaler = WarmupMinMax(ref_features[:warmup], preprocessing["zero_range_replacement"])
+        expected, _ = scaler.transform(ref_features)
+        actual, _ = fit_warmup_scaler(features, cfg)
+        np.testing.assert_array_equal(actual, expected)
 
 
 class TestH2ExploratoryDiagnostics(unittest.TestCase):
