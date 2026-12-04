@@ -9,14 +9,15 @@ Usage (from the project root, inside the project venv):
     python t19/run_protocol.py --phase sweep              # FULL budgets 3, 10, 20, unbounded (24 runs; budget 5 reused from main)
     python t19/run_protocol.py --phase pilot --limit 1000 # quick smoke test, written to smoke/, never mixed with real runs
 
-Options: --streams agrawal elec2, --seeds 7 17, --output-dir for a separate results root,
---overwrite (re-run finished runs).
+Options: --streams agrawal elec2, --seeds 7 17, --output-dir NEW_ROOT,
+--no-h2, --overwrite (re-run finished runs).
 
 Each run writes to t19/results_protocol/<phase dir>/<stream>/<variant>_b<budget>_s<seed>/:
     metrics.csv          one row per scored step: label, prediction, cumulative and recent accuracy / Macro-F1, rule count
     events.csv, steps.csv, churn_summary.json   from the rule logger
     summary.json         final metrics, timing, clipping, label check
     manifest.json        versions, git commit, config hash, seeds, settings
+    h2_comparisons.csv   matched H2 exclusion comparisons; summary.json also includes H2 diagnostics
 """
 from __future__ import annotations
 
@@ -42,6 +43,7 @@ sys.path.insert(0, HERE)
 
 from ENF_UnimNeuron_Safe import EvolvingNeuroFuzzyUnimSafe  # noqa: E402  (baseline, unchanged)
 from rule_logger import RuleObserver  # noqa: E402
+from h2_redundancy import H2Recorder  # noqa: E402
 import survival  # noqa: E402
 
 CONFIG_PATH = os.path.join(HERE, "protocol_config.json")
@@ -287,9 +289,11 @@ def h3_recorder_factory(cfg: Dict[str, Any]):
 def run_one(cfg: Dict[str, Any], cfg_hash: str, *, stream: str, seed: Optional[int], variant: str,
             budget: Optional[int], outdir: str, limit: Optional[int] = None,
             hooks: Sequence[StepHook] = (), recorder_factories: Sequence = (),
+            h2_enabled: bool = True,
             stream_builder=build_stream) -> Dict[str, Any]:
     """One run. recorder_factories: callables (model, obs, warmup) -> (recorder, hook);
-    each recorder's write(outdir) is called at the end."""
+    each recorder's write(outdir) is called at the end. H2 is attached by default
+    and finalized separately, since H2Recorder uses finish() rather than write()."""
     pre = cfg["preprocessing"]
     ev = cfg["evaluation"]
     warmup = int(pre["warmup"])
@@ -306,10 +310,24 @@ def run_one(cfg: Dict[str, Any], cfg_hash: str, *, stream: str, seed: Optional[i
         recorders.append(rec)
         all_hooks.append(hook)
 
+    h2_recorder = (H2Recorder(model, obs.ids_in_order, cfg, outdir=outdir)
+                   if h2_enabled else None)
+    if h2_recorder is not None:
+        # prequential supplies a (1, n_features) row; H2 requires a flat vector.
+        all_hooks.append(lambda t, x, yt, y_hat, m, o: h2_recorder.record(t, x[0], yt))
+
     wall = time.perf_counter()
-    res = prequential(model, obs, X, y, warmup=warmup, recent=int(ev["recent_window"]),
-                      no_w=bool(cfg["model"]["variants"][variant]["no_w"]), hooks=all_hooks,
-                      checkpoint_every=int(ev["block_size"]))
+    h2_summary = None
+    h2_finalize_s = 0.0
+    try:
+        res = prequential(model, obs, X, y, warmup=warmup, recent=int(ev["recent_window"]),
+                          no_w=bool(cfg["model"]["variants"][variant]["no_w"]), hooks=all_hooks,
+                          checkpoint_every=int(ev["block_size"]))
+    finally:
+        if h2_recorder is not None:
+            started = time.perf_counter()
+            h2_summary = h2_recorder.finish()
+            h2_finalize_s = time.perf_counter() - started
     wall = time.perf_counter() - wall
 
     os.makedirs(outdir, exist_ok=True)
@@ -332,8 +350,10 @@ def run_one(cfg: Dict[str, Any], cfg_hash: str, *, stream: str, seed: Optional[i
         timing_s=dict(model_predict=res["t_predict"],
                       model_learn=res["t_learn_incl_wrappers"] - res["observer_wrappers_s"],
                       observer=res["observer_wrappers_s"] + res["observer_steps_s"],
-                      diagnostics=res["t_hooks"], wall=wall),
-        diagnostics=[type(r).__name__ for r in recorders],
+                      diagnostics=res["t_hooks"] + h2_finalize_s, wall=wall),
+        diagnostics=[type(r).__name__ for r in recorders]
+                    + (["H2Recorder"] if h2_recorder is not None else []),
+        h2=h2_summary,
         clipping=dict(share_values_clipped=float(clip_post.mean()) if clip_post.size else 0.0,
                       share_by_feature=dict(zip(names, map(float, clip_post.mean(axis=0)))),
                       zero_range_features=[n for n, z in zip(names, scaler.zero_range) if z]),
@@ -354,6 +374,7 @@ def run_one(cfg: Dict[str, Any], cfg_hash: str, *, stream: str, seed: Optional[i
         feature_names=names, warmup=warmup, block_size=int(ev["block_size"]),
         recent_window=int(ev["recent_window"]),
         is_protocol_run=limit is None,
+        h2_enabled=h2_enabled,
     )
     with open(os.path.join(outdir, "manifest.json"), "w", encoding="utf-8") as f:
         json.dump(manifest, f, indent=2)
@@ -406,6 +427,7 @@ def main(argv=None) -> None:
     ap.add_argument("--output-dir", help="Separate results root. The runner adds pilot/, main/ or smoke/.")
     ap.add_argument("--overwrite", action="store_true")
     ap.add_argument("--no-h3", action="store_true", help="do not attach the H3 recorder")
+    ap.add_argument("--no-h2", action="store_true", help="do not attach H2 (enabled by default)")
     args = ap.parse_args(argv)
 
     cfg, cfg_hash = load_config()
@@ -431,7 +453,8 @@ def main(argv=None) -> None:
         if os.path.exists(os.path.join(outdir, "manifest.json")) and not args.overwrite:
             print(f"{tag}: already done, skipping (use --overwrite to re-run)")
             continue
-        s = run_one(cfg, cfg_hash, outdir=outdir, limit=args.limit, recorder_factories=factories, **r)
+        s = run_one(cfg, cfg_hash, outdir=outdir, limit=args.limit, recorder_factories=factories,
+                    h2_enabled=not args.no_h2, **r)
         with open(os.path.join(outdir, "churn_summary.json"), encoding="utf-8") as f:
             churn = json.load(f)
         print(f"{tag}: acc={s['final']['acc_cum']:.3f} f1={s['final']['f1_cum']:.3f} "

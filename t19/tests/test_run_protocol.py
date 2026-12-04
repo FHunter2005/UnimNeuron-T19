@@ -138,7 +138,7 @@ class TestRunOne(unittest.TestCase):
                                  recorder_factories=[make])
             self.assertTrue(os.path.getsize(os.path.join(d, "b", "h3_steps.csv")) > 0)
             self.assertEqual(plain["final"], with_h3["final"])     # diagnostics do not change the run
-            self.assertEqual(with_h3["diagnostics"], ["H3Recorder"])
+            self.assertIn("H3Recorder", with_h3["diagnostics"])
 
 
 class TestDriftReplay(unittest.TestCase):

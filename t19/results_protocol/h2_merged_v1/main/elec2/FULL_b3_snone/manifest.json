@@ -1,0 +1,41 @@
+{
+  "created_utc": "2026-12-04T17:51:20+00:00",
+  "protocol_version": "m6-freeze",
+  "config_sha256": "1b65aeb95920854df1df7637715cde53286f982c1ac5c5ace71b03a45f2b5ef7",
+  "git_commit": "a0dfde7dfaeab78635a70dae17cc6fb2c02b00a1",
+  "git_tags_at_head": null,
+  "python": "3.12.14",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "numpy": "2.5.2",
+    "river": "0.26.1",
+    "scipy": "1.18.1"
+  },
+  "run": {
+    "stream": "elec2",
+    "seed": null,
+    "variant": "FULL",
+    "budget": 3,
+    "limit": null
+  },
+  "stream_meta": {
+    "stream": "elec2",
+    "n": 10000,
+    "seed": null
+  },
+  "feature_names": [
+    "date",
+    "day",
+    "period",
+    "nswprice",
+    "nswdemand",
+    "vicprice",
+    "vicdemand",
+    "transfer"
+  ],
+  "warmup": 200,
+  "block_size": 500,
+  "recent_window": 500,
+  "is_protocol_run": true,
+  "h2_enabled": true
+}

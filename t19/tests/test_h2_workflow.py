@@ -1,6 +1,7 @@
 import copy
 import csv
 import json
+import pickle
 from pathlib import Path
 import sys
 import tempfile
@@ -136,6 +137,30 @@ class TestH2Workflow(unittest.TestCase):
         self.assertEqual(pairs[0]["correlation"], 1.0)
         self.assertFalse(pairs[0]["redundant"])
 
+    def test_h4_pair_only_mode_keeps_pair_decisions_without_controls(self):
+        history = [{10: (a, .33), 20: (a, .33), 30: (1-a, .34)}
+                   for a in [.4, .6, .4, .6]]
+        probs = {10: np.array([.9, .1]), 20: np.array([.9, .1]),
+                 30: np.array([.1, .9])}
+        args = (history, [10, 20, 30], probs, config()["h2"])
+        pairs, controls = select_pairs(*args)
+        self.assertEqual(select_pairs(*args, match_controls=True), (pairs, controls))
+        self.assertEqual(select_pairs(*args, match_controls=False), (pairs, []))
+        self.assertEqual(sum(r["redundant"] for r in pairs), 1)
+        self.assertEqual(len(controls), 2)
+
+    def test_h4_pair_only_mode_keeps_undefined_and_missing_history(self):
+        history = [{10: (.5, .5), **({20: (.5, .5)} if i else {})}
+                   for i in range(4)]
+        probs = {10: np.array([.9, .1]), 20: np.array([.9, .1])}
+        args = (history, [10, 20], probs, config()["h2"])
+        self.assertEqual(select_pairs(*args, match_controls=False)[0], select_pairs(*args)[0])
+        self.assertEqual(select_pairs(*args, match_controls=False)[0][0]["status"], "insufficient_history")
+        history[0][20] = (.5, .5)
+        pairs, controls = select_pairs(*args, match_controls=False)
+        self.assertEqual(pairs[0]["status"], "undefined_correlation")
+        self.assertEqual(controls, [])
+
     def test_relative_tolerance_and_closest_control(self):
         history = []
         for a in [.2, .8, .2, .8]:
@@ -216,6 +241,131 @@ class TestH2Workflow(unittest.TestCase):
         self.assertEqual(info["minimum"], [0., 1.])
         self.assertEqual(info["scale_range"], [1., 1.])
         np.testing.assert_array_equal(scaled[2], [1., 0.])
+
+
+class TestH2ExploratoryDiagnostics(unittest.TestCase):
+    def test_hand_calculated_activation_and_selection_funnel(self):
+        m = FakeModel()
+        before = pickle.dumps(m)
+        rec = H2Recorder(m, lambda: m.live_ids, config())
+        feed(rec, 0, 8)
+        summary = rec.finish()
+        self.assertEqual(before, pickle.dumps(m))
+        diagnostic = summary["exploratory"]
+        a, = diagnostic["activation_by_rule_count"]
+        self.assertEqual((a["n_rules"], a["n_observations"], a["n_normalized"]), (3, 8, 8))
+        self.assertAlmostEqual(a["mean_raw_activation"], .5)
+        self.assertAlmostEqual(a["mean_max_raw_activation"], .6)
+        self.assertAlmostEqual(a["mean_max_normalized_contribution"], (.6/1.4 + .6/1.6)/2)
+        self.assertAlmostEqual(a["mean_normalized_concentration"],
+                               ((2*.4**2+.6**2)/1.4**2 + (2*.6**2+.4**2)/1.6**2)/2)
+        f = diagnostic["eligibility"]
+        self.assertEqual([f[k] for k in ("discovery_pairs_total", "discovery_pairs_complete_history",
+                         "discovery_pairs_defined_correlation", "discovery_pairs_pass_correlation",
+                         "discovery_pairs_pass_both")], [6, 6, 6, 2, 2])
+        self.assertEqual(f["discovery_targets_with_control"], 4)
+        self.assertEqual(f["eligible_comparisons"], 2)
+        self.assertEqual(f["matched_targets_without_following_block"], 2)
+
+    def test_partial_blocks_excluded_from_activation_means(self):
+        m = FakeModel()
+        rec = H2Recorder(m, lambda: m.live_ids, config())
+        feed(rec, 0, 4)
+        for t in range(4, 7):
+            rec.record(t, np.array([.99]), 0)
+        d = rec.finish()["exploratory"]
+        self.assertEqual(d["activation_by_rule_count"][0]["n_observations"], 4)
+        self.assertAlmostEqual(d["activation_by_rule_count"][0]["mean_raw_activation"], .5)
+        self.assertEqual(d["eligibility"]["partial_block_comparisons"], 2)
+        self.assertEqual(d["eligibility"]["full_block_matched_comparisons"], 0)
+
+    def test_actual_rule_count_changes_within_block(self):
+        m = FakeModel()
+        rec = H2Recorder(m, lambda: m.live_ids, config())
+        feed(rec, 0, 2)
+        m.remove(30)
+        feed(rec, 2, 4)
+        d = rec.finish()["exploratory"]["activation_by_rule_count"]
+        self.assertEqual([(a["n_rules"], a["n_observations"]) for a in d], [(2, 2), (3, 2)])
+
+    def test_empty_and_zero_activation_are_undefined_not_zero_means(self):
+        for empty in (False, True):
+            m = FakeModel()
+            if empty:
+                for rid in list(m.live_ids):
+                    m.remove(rid)
+            else:
+                m._compute_rule_activations_and_dists = lambda x: (np.zeros(3), np.zeros(3))
+            rec = H2Recorder(m, lambda: m.live_ids, config())
+            feed(rec, 0, 4)
+            a, = rec.finish()["exploratory"]["activation_by_rule_count"]
+            self.assertEqual(a["n_normalized"], 0)
+            self.assertIsNone(a["mean_normalized_concentration"])
+            self.assertIsNone(a["mean_max_normalized_contribution"])
+            if empty:
+                self.assertIsNone(a["mean_raw_activation"])
+            else:
+                self.assertEqual(a["mean_raw_activation"], 0.)
+
+    def test_uniform_normalization_changes_without_raw_weakening(self):
+        for n_rules in (2, 3):
+            m = FakeModel()
+            if n_rules == 2:
+                m.remove(30)
+            m._compute_rule_activations_and_dists = lambda x: (np.full(n_rules, .7), np.zeros(n_rules))
+            rec = H2Recorder(m, lambda: m.live_ids, config())
+            feed(rec, 0, 4)
+            a, = rec.finish()["exploratory"]["activation_by_rule_count"]
+            self.assertAlmostEqual(a["mean_raw_activation"], .7)
+            self.assertAlmostEqual(a["mean_max_normalized_contribution"], 1/n_rules)
+            self.assertAlmostEqual(a["mean_normalized_concentration"], 1/n_rules)
+
+    def test_correlation_pass_and_tv_failure_counted_separately(self):
+        m = FakeModel()
+        m.rules[1].class_counts = np.array([5., 5.])
+        rec = H2Recorder(m, lambda: m.live_ids, config())
+        feed(rec, 0, 4)
+        f = rec.finish()["exploratory"]["eligibility"]
+        self.assertEqual(f["discovery_pairs_pass_correlation"], 1)
+        self.assertEqual(f["discovery_pairs_pass_both"], 0)
+
+    def test_removal_and_no_control_reasons(self):
+        m = FakeModel()
+        rec = H2Recorder(m, lambda: m.live_ids, config())
+        feed(rec, 0, 5)
+        m.remove(30)
+        feed(rec, 5, 8)
+        f = rec.finish()["exploratory"]["eligibility"]
+        self.assertEqual(f["missing_survival_observations"], 6)
+        self.assertEqual(f["insufficient_joint_observations"], 2)
+        self.assertEqual(f["discovery_targets_without_control"], 2)
+
+    def test_budget_rows_remain_separate_and_reference_test_unchanged(self):
+        c = config()
+        with tempfile.TemporaryDirectory() as d:
+            for budget in (3, 5, None):
+                for seed in c["streams"]["agrawal"]["main_seeds"]:
+                    folder = Path(d)/f"budget_{budget}_seed_{seed}"
+                    folder.mkdir()
+                    m = FakeModel()
+                    rec = H2Recorder(m, lambda: m.live_ids, c)
+                    feed(rec, 0, 8)
+                    summary = dict(mode="main", reduced=False, stream="agrawal", seed=seed,
+                                   variant="FULL", budget=budget, config_sha256=str(budget), code_sha256="same",
+                                   predictive={"accuracy":.5,"macro_f1":.5}, h2=rec.finish())
+                    # Nonreference rows must not enter the seed test.
+                    summary["h2"]["l1_effect"] = -.1 if budget == 5 else .1
+                    (folder/"run_summary.json").write_text(json.dumps(summary, allow_nan=False))
+            result = analyze_runs(d, c)
+            self.assertEqual(result["tests"][0]["p_value"], 1/32)
+            self.assertEqual(result["tests"][0]["budget"], 5)
+            report = (Path(d)/"H2_RESULTS.md").read_text()
+            self.assertIn("budget unbounded", report)
+            self.assertIn("budget 3", report)
+            self.assertIn("Mean raw activation", report)
+            self.assertIn("discovery pairs pass both", report)
+            with (Path(d)/"h2_run_table.csv").open() as f:
+                self.assertEqual(len(list(csv.DictReader(f))), 15)
 
 
 class TestH2SeedStatistics(unittest.TestCase):
