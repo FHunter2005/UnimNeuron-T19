@@ -3,6 +3,15 @@
 Use this guide with the [scorecard values](scorecard.md). The structural indicators describe
 model behaviour on the evaluated streams. They do not measure human understanding.
 
+FULL and NO_W see the same ordered labelled observations at the five-rule limit.
+Safe uses distances, geometric similarity and support to decide when rules are
+created, evicted or merged. The stored feature weights affect activation and class
+histogram updates. The paired variants therefore have the same rule IDs and structural
+event sequence by design. Predictive scores, redundancy and activation dominance
+can differ between the variants. Pearson correlation is unchanged by a positive
+affine rescaling of the raw activations. Thresholded redundancy can therefore stay
+the same despite changes in the underlying activations or class histograms.
+
 | Indicator | What it measures | What it adds beyond rule count | Use |
 |---|---|---|---|
 | Final rules | Retained rules at the end of the run | Reference measure of the size of the rule base | H1, H4 |
