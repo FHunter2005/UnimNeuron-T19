@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
@@ -246,8 +247,23 @@ class TestH2Workflow(unittest.TestCase):
     def test_agrawal_inputs_match_protocol_runner(self):
         cfg, _ = load_config()
         seed = cfg["streams"]["agrawal"]["main_seeds"][0]
-        features, labels, names = load_stream("agrawal", seed, cfg)
-        ref_features, ref_labels, ref_names, _ = build_stream("agrawal", seed, cfg)
+        self.assert_protocol_inputs_match("agrawal", seed, cfg)
+
+    def test_elec2_inputs_match_protocol_runner(self):
+        cfg, _ = load_config()
+        rows = [({"price": 2.0, "demand": 3.0}, False),
+                ({"demand": 3.0, "price": 4.0}, True),
+                ({"price": 6.0, "demand": 3.0}, False),
+                ({"price": 1.0, "demand": 2.0}, True)]
+        cfg["preprocessing"]["warmup"] = 2
+        cfg["streams"]["elec2"]["n_observations"] = len(rows)
+        # Exercise both Elec2 loading paths without requiring a dataset download.
+        with patch("river.datasets.Elec2", side_effect=lambda: iter(rows)):
+            self.assert_protocol_inputs_match("elec2", None, cfg)
+
+    def assert_protocol_inputs_match(self, stream, seed, cfg):
+        features, labels, names = load_stream(stream, seed, cfg)
+        ref_features, ref_labels, ref_names, _ = build_stream(stream, seed, cfg)
         self.assertEqual(names, ref_names)
         np.testing.assert_array_equal(features, ref_features)
         np.testing.assert_array_equal(labels, ref_labels)

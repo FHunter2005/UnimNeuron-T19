@@ -56,7 +56,7 @@ def analyze_runs(root, config, detailed=False):
     runs = []
     for p in sorted(root.rglob("run_summary.json")):
         row = json.loads(p.read_text(encoding="utf-8"))
-        row["run_directory"] = str(p.parent)
+        row["run_directory"] = p.parent.relative_to(root).as_posix()
         runs.append(row)
     expected = config["streams"]["agrawal"]["main_seeds"]
     reference = config["model"]["reference_variant"]
@@ -113,16 +113,22 @@ def analyze_runs(root, config, detailed=False):
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
         w.writerows(table)
+
+    def fmt(value):
+        return "unavailable" if value is None else f"{value:.6g}"
+
     lines = ["# H2 results", "", "These results were produced by the H2 runner. Pilot and reduced runs are diagnostic only.", "",
              "Budgets are shown separately. The planned seed test uses only the configured reference budget; other budgets are descriptive here.", "",
-             "| Stream | Variant | Mode | Seed | Budget | Accuracy | Macro-F1 | Redundant pairs across blocks | Eligible comparisons | L1 effect |",
-             "|---|---|---|---:|---:|---:|---:|---:|---:|---:|"]
+             "| Stream | Variant | Mode | Seed | Budget | Accuracy | Macro-F1 | Redundant pairs across blocks | Eligible comparisons | Target L1 | Control L1 | L1 effect |",
+             "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for r in table:
-        effect = "unavailable" if r["l1_effect"] is None else f'{r["l1_effect"]:.6f}'
         budget = "unbounded" if r["budget"] is None else str(r["budget"])
         lines.append(f'| {r["stream"]} | {r["variant"]} | {r["mode"]} | {r["seed"]} | {budget} | {r["accuracy"]:.4f} | '
-                     f'{r["macro_f1"]:.4f} | {r["n_redundant_pairs"]} | {r["n_eligible_comparisons"]} | {effect} |')
-    lines += ["", "Negative L1 effects favour H2. Accuracy and Macro-F1 effects are signed changes, not assumed losses.", ""]
+                     f'{r["macro_f1"]:.4f} | {r["n_redundant_pairs"]} | {r["n_eligible_comparisons"]} | '
+                     f'{fmt(r["target_l1"])} | {fmt(r["control_l1"])} | {fmt(r["l1_effect"])} |')
+    lines += ["", "Target L1 and control L1 give the mean score changes for the two exclusions. Each eligible "
+              "target–block comparison receives equal weight. The L1 effect is target L1 minus control L1. "
+              "Negative effects favour H2. Accuracy and Macro-F1 effects are signed changes.", ""]
     for t in tests:
         lines.append(f'- {t["variant"]}, reference budget {t["budget"]}: {t["status"]}; p={t["p_value"]}; H2 supported={t["h2_supported"]}.')
         effects = ", ".join(f'seed {e["seed"]}: {e["effect"]}' for e in t["per_seed"])
@@ -136,13 +142,15 @@ def analyze_runs(root, config, detailed=False):
               "R is the actual rule count at prediction time, not the configured budget. "
               "Normalized contributions sum to one: their uniform baseline is 1/R. "
               "A lower normalized contribution alone does not demonstrate weaker raw activation. "
-              "Concentration is the sum of squared normalized contributions (uniform: 1/R; single contributor: 1).", ""]
-    def fmt(value):
-        return "unavailable" if value is None else f"{value:.6g}"
+              "Concentration is the sum of squared normalized contributions (uniform: 1/R; single contributor: 1).", "",
+              "Pair counts are pair–block occurrences. A pair can supply two targets, and observations may recur "
+              "across comparisons. Discovery counts include the last complete block, whose selections may have "
+              "no following evaluation block. Partial evaluation blocks are reported separately and excluded "
+              "from H2 effects.", ""]
     for r in runs:
         budget = "unbounded" if r["budget"] is None else str(r["budget"])
         lines += [f'### {r["stream"]} / {r["variant"]} / {r["mode"]} / seed {r["seed"]} / budget {budget}', "",
-                  f'Run directory: `{r["run_directory"]}`', ""]
+                  f'[Run summary]({r["run_directory"]}/run_summary.json)', ""]
         diagnostic = r["h2"].get("exploratory")
         if diagnostic is None:
             lines += ["Activation and eligibility diagnostics were not recorded by this older run. "
@@ -158,11 +166,8 @@ def analyze_runs(root, config, detailed=False):
         lines += ["", "| Eligibility stage or exclusion reason | Count |", "|---|---:|"]
         for key, count in diagnostic["eligibility"].items():
             lines.append(f'| {key.replace("_", " ")} | {count} |')
-        lines += ["", "Pair counts are pair-block occurrences. Target counts and comparison counts have different units: "
-                  "a pair can supply two targets. Observation counts may repeat across comparisons. "
-                  "Discovery counts include the last complete block, whose selections may have no following evaluation block. "
-                  "Partial evaluation blocks are reported separately and excluded from H2 effects.", ""]
-    (root / "H2_RESULTS.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+        lines.append("")
+    (root / "H2_RESULTS.md").write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
     return summary
 
 

@@ -6,8 +6,8 @@
   "seed": null,
   "budget": 5,
   "n_observations": 10000,
-  "config_sha256": "3db186ab1bd3a83fdf0f5205c42c498ead6d30c96119a2b53bb41c308819da81",
-  "code_sha256": "db4544b75d6f49d322892aa7ce6953d2e7c0228b66f265de54f47aa8db3a0d98",
+  "config_sha256": "a122558f623e013b7f660a52455cee925a3f3c4ed69b77b7f2fc572e811633dc",
+  "code_sha256": "552593e69aa21f6a1bd1de623ac0c271a9619b18651c3b0bb4828b84661154ee",
   "predictive": {
     "accuracy": 0.6005102040816327,
     "macro_f1": 0.5700865825027513
@@ -20,8 +20,54 @@
     "n_joint_diagnostic_rows": 0,
     "n_targets_without_following_block": 0,
     "counts": {
+      "discovery_pairs_total": 190,
+      "discovery_pairs_complete_history": 190,
+      "discovery_pairs_defined_correlation": 190,
+      "discovery_redundant_targets": 0,
+      "discovery_targets_with_control": 0,
+      "discovery_targets_without_control": 0,
       "pairs_eligible": 190,
       "redundant_pairs": 0
+    },
+    "exploratory": {
+      "activation_by_rule_count": [
+        {
+          "n_rules": 5,
+          "n_observations": 9500,
+          "n_nonempty": 9500,
+          "n_normalized": 9500,
+          "mean_raw_activation": 0.6451414609989959,
+          "mean_max_raw_activation": 0.7561164494781839,
+          "mean_max_normalized_contribution": 0.23473049669698282,
+          "mean_normalized_concentration": 0.20368893421872794,
+          "uniform_contribution": 0.2
+        }
+      ],
+      "eligibility": {
+        "discovery_pairs_total": 190,
+        "discovery_pairs_complete_history": 190,
+        "discovery_pairs_defined_correlation": 190,
+        "discovery_pairs_pass_correlation": 0,
+        "discovery_pairs_pass_both": 0,
+        "discovery_redundant_targets": 0,
+        "discovery_targets_with_control": 0,
+        "discovery_targets_without_control": 0,
+        "full_block_matched_comparisons": 0,
+        "eligible_comparisons": 0,
+        "insufficient_joint_observations": 0,
+        "missing_survival_observations": 0,
+        "undefined_exclusion_observations": 0,
+        "matched_targets_without_following_block": 0,
+        "partial_block_comparisons": 0
+      },
+      "scope": "Exploratory; scored observations in complete blocks only; pre-learning actual rule count.",
+      "definitions": {
+        "mean_raw_activation": "Observation mean across existing rules, then mean across observations at this R.",
+        "mean_normalized_concentration": "Mean sum of squared normalized contributions; uniform baseline is 1/R.",
+        "counts": "Pairs are pair-block occurrences; targets and comparisons are target-block occurrences. Observation counts may repeat across comparisons.",
+        "missing": "Empty rule bases have no raw mean; zero total activation has no normalized summaries. Undefined means are null.",
+        "timing": "No future inputs or labels construct current activations or discovery selections. The final discovery block can lack a following evaluation block."
+      }
     },
     "aggregation": "equal_weight_mean_over_eligible_target_block_comparisons",
     "target_l1": null,
@@ -37,8 +83,8 @@
     "control_macro_f1_delta": null,
     "macro_f1_effect": null
   },
-  "model_seconds": 4.205778101051692,
-  "observer_diagnostic_seconds": 1.7431512994517107,
+  "model_seconds": 8.85541969971382,
+  "observer_diagnostic_seconds": 4.119275298085995,
   "pilot_parity_seconds": 0.0,
   "pilot_parity_passed": null,
   "reproducibility": {
@@ -58,27 +104,27 @@
       "vicdemand",
       "transfer"
     ],
-    "git_commit": "7375079f1e90debd46141299e0a36b983d7c1827",
+    "git_commit": "a3a818c87be2a97f6e2b40573bbea9fa5d074f8a",
     "code_files_sha256": {
       "ENF_UnimNeuron_Safe.py": "3b20101af54bbc345cbbb930d2eeacfdefc46c67e6129f4bf7b6d041930da16f",
-      "t19\\run_h2.py": "7025aa444a9a6122cae43af00345edf75311ebfd4b9f3d71d2eb12af0b62faa3",
-      "t19\\h2_redundancy.py": "ab55d50bfb6401dd8d98bce5b26042085ef619f89dbe6599a99b4e3275f57468",
-      "t19\\h2_analysis.py": "c5f0de1b94d19a548801b13837518f72c5229af05ea9676a6cb556c783a37d65",
-      "t19\\rule_logger.py": "5d439adcd6a964945eaf9c70a1cfd90f4c54f9009cdb6bf97b3cf4f455ded9a1"
+      "t19\\run_h2.py": "da98fb1c0ed7743d3b2bc7ba68dbdfafcb9eab819611bcf265105357a0d140f8",
+      "t19\\h2_redundancy.py": "be1ccf90528e72e784564ad6e7214b37793779cd8e20cd022f1f64dc07827aa6",
+      "t19\\h2_analysis.py": "d0789988f8f1a07547db34e484d84f340e84654682902403879ca10258c85422",
+      "t19\\rule_logger.py": "5f9d4c03fcf964f0dfdfc9620de55817632603759484af66560edbb93ac6ff95"
     },
-    "code_sha256": "db4544b75d6f49d322892aa7ce6953d2e7c0228b66f265de54f47aa8db3a0d98",
-    "config_sha256": "3db186ab1bd3a83fdf0f5205c42c498ead6d30c96119a2b53bb41c308819da81",
+    "code_sha256": "552593e69aa21f6a1bd1de623ac0c271a9619b18651c3b0bb4828b84661154ee",
+    "config_sha256": "a122558f623e013b7f660a52455cee925a3f3c4ed69b77b7f2fc572e811633dc",
     "stream_sha256": "016bc1176a22a73f46b4474c9fd4e8068b0a1172be6758a47d6295b206c36366",
-    "python": "3.11.4",
+    "python": "3.11.2",
     "package_versions": {
-      "numpy": "2.3.4",
+      "numpy": "2.2.6",
       "river": "0.27.0",
-      "scipy": "1.15.2",
+      "scipy": "1.17.1",
       "pandas": "2.3.3"
     },
     "configuration": {
-      "_comment": "Machine-readable form of t19/PROTOCOL.md (DRAFT). Section numbers refer to that file. Values marked proposed in PROTOCOL.md are still awaiting team sign-off. Freeze = commit this file and tag protocol-m6-freeze.",
-      "protocol_version": "draft-1",
+      "_comment": "Machine-readable form of t19/PROTOCOL.md (frozen 27 Nov 2026). Section numbers refer to that file. Frozen with tag protocol-m6-freeze; later changes are recorded in PROTOCOL.md section 13.",
+      "protocol_version": "m6-freeze",
       "model": {
         "class": "EvolvingNeuroFuzzyUnimSafe",
         "variants": {

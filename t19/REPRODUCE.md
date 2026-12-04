@@ -48,22 +48,30 @@ Elec2. The scorecard contains 36 runs in 12 groups. Published inputs and results
 | Area | Files |
 | --- | --- |
 | H1 and predictive results | [Per-run metrics](analysis/output/main/runs.csv), [survival](analysis/output/main/survival.md) |
-| H2 | [Main-run analysis](results_protocol/h2/main_simple/H2_RESULTS.md) |
+| H2 | [Reference-budget report with exclusion results and exploratory diagnostics](results_protocol/h2/main_simple/H2_RESULTS.md) |
 | H3 | [Activation by budget](analysis/output/h3/h3_dominance_by_budget.csv), [per-run activation](analysis/output/h3/h3_dominance_per_run.csv) |
 | H4 and final scorecard | [Paired budget comparisons](analysis/output/h4/budget_comparisons.csv), [scorecard](analysis/output/h4/scorecard.md), [indicator guide](analysis/output/h4/scorecard_indicators.md), [figure](analysis/output/h4/activity_by_budget.pdf) |
+
+The [integrated H2 replay archive](results_protocol/h2_merged_v1/README.md) contains
+32 matching main and budget runs plus the pilot. Use the reference-budget H2
+report for the planned exclusion analysis and the full 36-run tables above for
+the H4 assessment and scorecard. The archive documents its environment and the
+four unbounded runs for which it has no replay summary.
 
 ## Rerun the streams
 
 Run the pilot, the 12 main runs and the 24 additional FULL budget runs into a
 fresh output root. The sweep reuses the budget-five runs from the main phase.
-The H2 diagnostic runner produces its own comparisons on the same cap-five
-stream definitions.
+The shared runner now enables H2 by default. The commands below use `--no-h2`
+for the original protocol runs and run the standalone H2 analysis at the
+reference budget to produce the H2 report. Omit `--no-h2` when collecting the
+shared runner's additional H2 diagnostics.
 
 ```powershell
 $out = 't19/h4_outputs/m10-rerun'
-& $t19Python t19/run_protocol.py --phase pilot --output-dir "$out/runs"
-& $t19Python t19/run_protocol.py --phase main --output-dir "$out/runs"
-& $t19Python t19/run_protocol.py --phase sweep --output-dir "$out/runs"
+& $t19Python t19/run_protocol.py --phase pilot --no-h2 --output-dir "$out/runs"
+& $t19Python t19/run_protocol.py --phase main --no-h2 --output-dir "$out/runs"
+& $t19Python t19/run_protocol.py --phase sweep --no-h2 --output-dir "$out/runs"
 & $t19Python t19/analysis/summarise.py --results "$out/runs/main" --out "$out/h1"
 & $t19Python t19/run_h2.py --mode main --output-dir "$out/h2"
 & $t19Python t19/h3_exploratory.py --results "$out/runs/main" --out "$out/h3"
