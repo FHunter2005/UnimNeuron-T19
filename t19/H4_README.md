@@ -1,10 +1,9 @@
 # H4 budget analysis
 
-This is David's proposed analysis component for the T19 project. It consumes run
-summaries from the future runner; it does not train a model or implement the
-logger, H2 pair detection or H3. The input contract below still needs agreement
-with the runner and H2 owners. The original model, protocol and baseline results
-are unchanged.
+This component measures redundancy across the published rule-budget runs, applies
+the H4 decision rule and joins the predictive, structural and activation
+indicators into one scorecard. It uses the team's prequential runner, observer
+and H2 pair definition with the frozen settings.
 
 ## What the code does
 
@@ -15,10 +14,15 @@ are unchanged.
 - Exports normalized inputs, paired differences, comparisons, a report and plots.
 - Marks artificial fixtures in every CSV, the report, JSON and all plot titles.
 
-There are no experimental findings in this contribution. The demo constructs
-numbers to exercise the pipeline; it runs neither Agrawal nor UnimNeuron.
+The final tables are in `analysis/output/h4/`. The demo is a separate artificial
+example used to exercise the pipeline.
 
-## Proposed runner contract
+For Overleaf, use `scorecard.tex` via `\input{scorecard.tex}` in the IEEE
+template with `booktabs`. Use `activity_by_budget.pdf` for the figure and
+`paper_h4.md` for the results text and caption. `budget_comparisons.csv` and
+`paired_effects.csv` give the numerical basis for the H4 decision.
+
+## Input format
 
 Supply a UTF-8 CSV with one row per completed run, not one row per checkpoint.
 Column names and stream/variant names are case-sensitive. Extra columns are
@@ -40,14 +44,14 @@ allowed but not used. Rows may be in any order.
 | `n_redundancy_blocks` | Number of those blocks with an available redundancy share. Report missing measurements rather than silently encoding them as zero. |
 | `churn_per_1000` | 1,000 * (scored-period creations + removals) / `n_scored`. An immediate creation-and-discard contributes two events. Includes the final partial block; excludes warm-up. |
 
-For the block redundancy metric, agree the following operational details with
-the H2 owner before producing main results:
+The implementation applies the existing H2 pair definition to the H4 sweep:
 
 - Measure redundancy on the block used to identify pairs, using the existing
   correlation and class-distribution criteria in the config. H4 uses the pair
   measure; it does not require H2's exclusion/control experiment to succeed.
-- Specify the rule population and denominator when rules appear or disappear
-  within a block. Both must be consistent across seeds and budgets.
+- Selection uses the retained IDs and their class distributions at the end of
+  the block. The denominator is assessable pairs, with full finite activation
+  history, defined raw-activation Pearson correlation and both IDs still present.
 - The protocol assigns share zero to blocks with fewer than two rules. Those
   are measured zeros. When correlations are undefined with at least two rules,
   distinguish unavailable measurements from observed absence of redundancy.
@@ -83,11 +87,10 @@ round-off; this does not change the scientific margins. A performance decrease
 also falls below the gain margin: this is "no meaningful gain", not a claim of
 equivalence or a demonstrated plateau.
 
-**Protocol question for M6:** section 10 also names an H4 Wilcoxon test, whereas
+**Protocol reporting detail:** section 10 also names an H4 Wilcoxon test, whereas
 section 9 defines a practical criterion without its test endpoint, null or
 choice across multiple budget comparisons. This component implements section 9
-and produces no H4 p-values. Resolve the discrepancy with the team before
-freezing the protocol; neither the protocol nor its thresholds are changed here.
+and produces no H4 p-values. Report this distinction in the manuscript.
 
 ## Run the artificial demonstration
 
@@ -106,16 +109,23 @@ The output directory must be new or empty, and the demo generator does not
 overwrite an existing input file. To repeat, use different input/output names.
 Generated files under `t19/h4_outputs/` are ignored by Git.
 
-## Analyze experimental summaries later
+## Reproduce the final analysis
+
+Use the versions in the published sweep manifests for the replay (NumPy 2.2.6
+and River 0.27.0). The River version in the original `requirements-lock.txt`
+differs. Use separate output directories and add Matplotlib for figures.
 
 ```powershell
-python t19/analyze_h4.py --input t19/results_protocol/run_summaries.csv --output t19/h4_outputs/main
+python t19/measure_h4_redundancy.py --workers 4 --output t19/h4_outputs/replay
+python t19/analyze_h4.py --input t19/h4_outputs/replay/run_summaries.csv --output t19/h4_outputs/analysis
+python t19/analysis/build_scorecard.py --measurements t19/h4_outputs/replay/run_summaries.csv --output t19/h4_outputs/scorecard
 ```
 
-This command is for future integration: the upstream runner and its summary CSV
-do not exist as part of this component. The default config is resolved relative
-to the script, not the working directory. An alternative config can be supplied
-with `--config path/to/protocol_config.json`.
+The replay verifies the confusion matrix, Macro-F1, final rule count and churn
+summary against the corresponding published run. It writes one row per full
+block, the run summaries for H4, and the hashes of the replay source and reference
+files. The scorecard joins those measurements by stream, variant, seed and
+budget with the published structural and exploratory activation tables.
 
 Outputs:
 
@@ -145,13 +155,4 @@ The checks cover seed pairing, decision thresholds, missing runs, incomplete
 redundancy coverage, duplicate runs, config mismatches, fixture separation,
 Elec2 handling and the command-line report output.
 
-## Integration and contribution
-
-First agree this input contract with the runner/H2 owners. Then connect their
-actual summaries, inspect paired effects, and write the interpretation from
-executed experiments. Everyone should be able to explain the distinction
-between a budget cap, retained count, redundancy and churn.
-
-This component was prepared with AI assistance. David should review and
-understand the code before committing it under his identity. Creating this
-component does not claim that the other team members' modules are implemented.
+The code and presentation of the results were prepared with AI assistance.

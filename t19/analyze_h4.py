@@ -302,11 +302,11 @@ def write_report(output: Path, metadata: dict, comparisons: list[dict], assessme
         lines.append(f"- {row['stream']}: {prefix}: **{row['practical_assessment']}**.")
     lines += ["", "## Scope and unresolved protocol choices", "",
               "- Elec2 is a single chronological replay and is descriptive only.",
-              "- No H4 p-values are calculated: section 10 mentions Wilcoxon, but section 9 does not specify its H4 null, endpoint or comparison. The team must resolve this before freezing M6.",
+              "- No H4 p-values are calculated. The assessment uses section 9's practical rule. Section 10 mentions Wilcoxon without a specified H4 endpoint, null or choice of budget comparison.",
               "- This analyzer consumes upstream metrics; it does not establish logger parity, verify model learning or independently reconstruct the streams.",
-              "- Confirm the input contract and the treatment of undefined activation correlations with the H2/runner owners before producing main results.",
+              "- Redundancy in the project replay uses the H2 assessable-pair denominator. Blocks with fewer than two rules have share zero. Blocks with two or more rules and no assessable pairs are marked unavailable.",
               f"- Validated NO_W rows excluded from H4: {metadata['ignored_no_w_rows']}.",
-              "- The implementation uses the current config, which may still be a draft; it does not freeze or alter it.", ""]
+              ""]
     (output / "h4_report.md").write_text("\n".join(lines), encoding="utf-8")
 
 

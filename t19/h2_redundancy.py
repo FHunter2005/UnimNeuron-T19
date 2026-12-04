@@ -131,7 +131,7 @@ def binary_metrics(y, predictions):
     return {"accuracy": float(np.mean(y == predictions)), "macro_f1": float(np.mean(f1s))}
 
 
-def select_pairs(history, live_ids, class_probs, h2_config):
+def select_pairs(history, live_ids, class_probs, h2_config, *, match_controls=True):
     """Select using only a completed discovery block and its end state.
 
     Rules need finite activation shares throughout the discovery block and
@@ -169,11 +169,14 @@ def select_pairs(history, live_ids, class_probs, h2_config):
                                      and tv <= h2_config["max_class_distribution_tv_distance"])
                     row.update(correlation=correlation, tv_distance=tv,
                                redundant=redundant, status="eligible")
-                    if redundant:
+                    if redundant and match_controls:
                         partners[a].append((b, correlation, tv))
                         partners[b].append((a, correlation, tv))
         pairs.append(row)
+    # H4 uses this same pair definition without the H2 exclusion experiment.
     controls = []
+    if not match_controls:
+        return pairs, controls
     for target in sorted(rid for rid in live_ids if partners[rid]):
         partner = min(partners[target], key=lambda p: (-p[1], p[2], p[0]))[0]
         share = contributions[target]

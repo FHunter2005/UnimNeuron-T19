@@ -1,0 +1,9 @@
+stream,lower_budget,upper_budget,status,expected_seed_pairs,available_seed_pairs,complete_seed_pairs,mean_macro_f1_gain,seeds_below_margin,mean_redundancy_change,mean_lower_churn,mean_upper_churn,mean_churn_change_per_1000,redundancy_increased,churn_increased,practical_condition_met,data_kind
+agrawal,3,5,complete,5,5,5,-0.0016662658414549059,5,-0.006324786324786313,1974.7878787878788,1925.1111111111109,-49.676767676767895,False,False,False,experimental
+agrawal,5,10,complete,5,5,5,-0.0017938693993560851,5,-0.004159544159544162,1925.1111111111109,1748.6060606060607,-176.50505050505012,False,False,False,experimental
+agrawal,10,20,complete,5,5,5,-0.00977396283084836,5,-0.046923278533185654,1748.6060606060607,1143.7070707070707,-604.8989898989901,False,False,False,experimental
+agrawal,20,unbounded,complete,5,5,5,-0.006775346662355086,5,-0.009286614523028935,1143.7070707070707,6.121212121212121,-1137.5858585858587,False,False,False,experimental
+elec2,3,5,complete,1,1,1,0.09148743857667158,0,0.0,2000.0,2000.0,0.0,False,False,False,experimental
+elec2,5,10,complete,1,1,1,-0.0058075628635188,1,0.0,2000.0,915.7142857142857,-1084.2857142857142,False,False,False,experimental
+elec2,10,20,complete,1,1,1,0.009723467100209104,1,0.0017787383438352968,915.7142857142857,112.85714285714286,-802.8571428571428,False,False,False,experimental
+elec2,20,unbounded,complete,1,1,1,-0.010211442524454828,1,0.010432194950342444,112.85714285714286,3.877551020408163,-108.9795918367347,False,False,False,experimental

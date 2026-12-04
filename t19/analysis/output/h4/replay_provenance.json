@@ -1,0 +1,974 @@
+[
+  {
+    "run": {
+      "stream": "agrawal",
+      "seed": 7,
+      "variant": "FULL",
+      "budget": 5
+    },
+    "published_commit": "d89a355e253ee1312b9acf3245e7c14050192e54",
+    "versions": {
+      "numpy": "2.2.6",
+      "river": "0.27.0"
+    },
+    "python": "3.11.2",
+    "stream_sha256": "cd380190eadaf8762657551a8336d5a7509d7dd00acc5da5a091eb7316dcb35d",
+    "reference_sha256": {
+      "manifest.json": "76d802b35853bc06df0a3257df46932094642c2c13f2ac82f3323f9d846697a9",
+      "summary.json": "75673b79eccbe45502f67142d972bf84df71d7faa9148aee4fc4675b3ae9398c",
+      "churn_summary.json": "a8ea87214fd703d971690e6c8508dc4c74b8cc07fba222e34ab494e3b8bcfc71"
+    },
+    "source_sha256": {
+      "ENF_UnimNeuron_Safe.py": "3b20101af54bbc345cbbb930d2eeacfdefc46c67e6129f4bf7b6d041930da16f",
+      "t19/measure_h4_redundancy.py": "0906b7e3643e9fdb39f4954c31fbbdd056e4687887ce7bc8458af88b09db6d8b",
+      "t19/run_protocol.py": "251b9e9669067043a9b3c22856af081f010836e23ca1197f0f18d3ef9dbd363f",
+      "t19/rule_logger.py": "5f9d4c03fcf964f0dfdfc9620de55817632603759484af66560edbb93ac6ff95",
+      "t19/h2_redundancy.py": "e4b09942844309ba67b02c78f2448cb722aaecb1095e284cd1514984b8b41931"
+    }
+  },
+  {
+    "run": {
+      "stream": "agrawal",
+      "seed": 17,
+      "variant": "FULL",
+      "budget": 5
+    },
+    "published_commit": "d89a355e253ee1312b9acf3245e7c14050192e54",
+    "versions": {
+      "numpy": "2.2.6",
+      "river": "0.27.0"
+    },
+    "python": "3.11.2",
+    "stream_sha256": "137bf573b451b507a61a01632d14b4cf4818e61a938618c2c4cfd0c2e01450c3",
+    "reference_sha256": {
+      "manifest.json": "9846563bbb0c13ac3d30c83ab71a8ed74ce1ac277f856d0eb78f33406580bf97",
+      "summary.json": "e1d7ca14264ed6cf7012ade3b04195cf430b21a47547f4bff7821e59c39916bc",
+      "churn_summary.json": "f6450ee4de5ba48026e9ede2be37dcd2d4c24da999293a953f691fe56983e035"
+    },
+    "source_sha256": {
+      "ENF_UnimNeuron_Safe.py": "3b20101af54bbc345cbbb930d2eeacfdefc46c67e6129f4bf7b6d041930da16f",
+      "t19/measure_h4_redundancy.py": "0906b7e3643e9fdb39f4954c31fbbdd056e4687887ce7bc8458af88b09db6d8b",
+      "t19/run_protocol.py": "251b9e9669067043a9b3c22856af081f010836e23ca1197f0f18d3ef9dbd363f",
+      "t19/rule_logger.py": "5f9d4c03fcf964f0dfdfc9620de55817632603759484af66560edbb93ac6ff95",
+      "t19/h2_redundancy.py": "e4b09942844309ba67b02c78f2448cb722aaecb1095e284cd1514984b8b41931"
+    }
+  },
+  {
+    "run": {
+      "stream": "agrawal",
+      "seed": 27,
+      "variant": "FULL",
+      "budget": 5
+    },
+    "published_commit": "d89a355e253ee1312b9acf3245e7c14050192e54",
+    "versions": {
+      "numpy": "2.2.6",
+      "river": "0.27.0"
+    },
+    "python": "3.11.2",
+    "stream_sha256": "27831c4a47dcc6cd941fd0d10fc1ef4221975c40efca64f34a6e87d2c8839dbd",
+    "reference_sha256": {
+      "manifest.json": "929fcb4cf3937b1b9788913c5ac4f1de596582d4efa48d189e5ec2a3de3b001e",
+      "summary.json": "48640b3a73236c89decf0163b6afe6f0189ed9aadd9479c4207bf54b5732f0cd",
+      "churn_summary.json": "6aae09b8645218588fcaa2bcfb4e80b23fd6698c7a51024c39501258ac641c72"
+    },
+    "source_sha256": {
+      "ENF_UnimNeuron_Safe.py": "3b20101af54bbc345cbbb930d2eeacfdefc46c67e6129f4bf7b6d041930da16f",
+      "t19/measure_h4_redundancy.py": "0906b7e3643e9fdb39f4954c31fbbdd056e4687887ce7bc8458af88b09db6d8b",
+      "t19/run_protocol.py": "251b9e9669067043a9b3c22856af081f010836e23ca1197f0f18d3ef9dbd363f",
+      "t19/rule_logger.py": "5f9d4c03fcf964f0dfdfc9620de55817632603759484af66560edbb93ac6ff95",
+      "t19/h2_redundancy.py": "e4b09942844309ba67b02c78f2448cb722aaecb1095e284cd1514984b8b41931"
+    }
+  },
+  {
+    "run": {
+      "stream": "agrawal",
+      "seed": 37,
+      "variant": "FULL",
+      "budget": 5
+    },
+    "published_commit": "d89a355e253ee1312b9acf3245e7c14050192e54",
+    "versions": {
+      "numpy": "2.2.6",
+      "river": "0.27.0"
+    },
+    "python": "3.11.2",
+    "stream_sha256": "86de308ae71de88aa833f992316ebe05fd75b6d26178db8025e5c7610bccd01a",
+    "reference_sha256": {
+      "manifest.json": "64106982aa2c109c9594ec9fd10ec01c021d24f443fe4017aa357f884b9d9421",
+      "summary.json": "95462917561a2f3a1391dd2b9009c5eaeadfaa43001931e49bad6aa51ef51e96",
+      "churn_summary.json": "37abc18fec2319f458ebdd65fc38ecffca6fdd5e6eff86d0421556e3131d5804"
+    },
+    "source_sha256": {
+      "ENF_UnimNeuron_Safe.py": "3b20101af54bbc345cbbb930d2eeacfdefc46c67e6129f4bf7b6d041930da16f",
+      "t19/measure_h4_redundancy.py": "0906b7e3643e9fdb39f4954c31fbbdd056e4687887ce7bc8458af88b09db6d8b",
+      "t19/run_protocol.py": "251b9e9669067043a9b3c22856af081f010836e23ca1197f0f18d3ef9dbd363f",
+      "t19/rule_logger.py": "5f9d4c03fcf964f0dfdfc9620de55817632603759484af66560edbb93ac6ff95",
+      "t19/h2_redundancy.py": "e4b09942844309ba67b02c78f2448cb722aaecb1095e284cd1514984b8b41931"
+    }
+  },
+  {
+    "run": {
+      "stream": "agrawal",
+      "seed": 47,
+      "variant": "FULL",
+      "budget": 5
+    },
+    "published_commit": "d89a355e253ee1312b9acf3245e7c14050192e54",
+    "versions": {
+      "numpy": "2.2.6",
+      "river": "0.27.0"
+    },
+    "python": "3.11.2",
+    "stream_sha256": "153a37432bac17187899705e959278b01619e9197efd5ed9974b877bcc214cfd",
+    "reference_sha256": {
+      "manifest.json": "77417bbed0b9c403967ec30040f73d9afe528259b61f4acfe98b08c206dce117",
+      "summary.json": "2387c7739a15f2391ab3b680b0c4a408b49e4d4c03ee904da268b87fdf5a0ba6",
+      "churn_summary.json": "e4e9fd92c0c234b7436da0d4e865abfb4238f4b683d590b6f9dc2a0f995c0761"
+    },
+    "source_sha256": {
+      "ENF_UnimNeuron_Safe.py": "3b20101af54bbc345cbbb930d2eeacfdefc46c67e6129f4bf7b6d041930da16f",
+      "t19/measure_h4_redundancy.py": "0906b7e3643e9fdb39f4954c31fbbdd056e4687887ce7bc8458af88b09db6d8b",
+      "t19/run_protocol.py": "251b9e9669067043a9b3c22856af081f010836e23ca1197f0f18d3ef9dbd363f",
+      "t19/rule_logger.py": "5f9d4c03fcf964f0dfdfc9620de55817632603759484af66560edbb93ac6ff95",
+      "t19/h2_redundancy.py": "e4b09942844309ba67b02c78f2448cb722aaecb1095e284cd1514984b8b41931"
+    }
+  },
+  {
+    "run": {
+      "stream": "elec2",
+      "seed": null,
+      "variant": "FULL",
+      "budget": 5
+    },
+    "published_commit": "d89a355e253ee1312b9acf3245e7c14050192e54",
+    "versions": {
+      "numpy": "2.2.6",
+      "river": "0.27.0"
+    },
+    "python": "3.11.2",
+    "stream_sha256": "016bc1176a22a73f46b4474c9fd4e8068b0a1172be6758a47d6295b206c36366",
+    "reference_sha256": {
+      "manifest.json": "3d7d9c8af6a2d5b8b3c6a59d456b1bbfcf679db678e6c01884f13e16c666eb69",
+      "summary.json": "a6a87d6cde3fb9941d0ee1be3ffcdf5a9aa009750aa4c43e4dfdcd83c658d1d3",
+      "churn_summary.json": "7ae1bea55234e603eadbae93a60a2fce6e13a884aa9bf338baf05f1bfa1fcad3"
+    },
+    "source_sha256": {
+      "ENF_UnimNeuron_Safe.py": "3b20101af54bbc345cbbb930d2eeacfdefc46c67e6129f4bf7b6d041930da16f",
+      "t19/measure_h4_redundancy.py": "0906b7e3643e9fdb39f4954c31fbbdd056e4687887ce7bc8458af88b09db6d8b",
+      "t19/run_protocol.py": "251b9e9669067043a9b3c22856af081f010836e23ca1197f0f18d3ef9dbd363f",
+      "t19/rule_logger.py": "5f9d4c03fcf964f0dfdfc9620de55817632603759484af66560edbb93ac6ff95",
+      "t19/h2_redundancy.py": "e4b09942844309ba67b02c78f2448cb722aaecb1095e284cd1514984b8b41931"
+    }
+  },
+  {
+    "run": {
+      "stream": "agrawal",
+      "seed": 7,
+      "variant": "NO_W",
+      "budget": 5
+    },
+    "published_commit": "d89a355e253ee1312b9acf3245e7c14050192e54",
+    "versions": {
+      "numpy": "2.2.6",
+      "river": "0.27.0"
+    },
+    "python": "3.11.2",
+    "stream_sha256": "cd380190eadaf8762657551a8336d5a7509d7dd00acc5da5a091eb7316dcb35d",
+    "reference_sha256": {
+      "manifest.json": "e6268a92c6855a710c497dfe79911e61e92e12030d7b4de98cc1a8ea02c4ffd0",
+      "summary.json": "d43c7331a213d60d3cf8467b4a605764c62b0d9be14b707c65d753470e21a0be",
+      "churn_summary.json": "a8ea87214fd703d971690e6c8508dc4c74b8cc07fba222e34ab494e3b8bcfc71"
+    },
+    "source_sha256": {
+      "ENF_UnimNeuron_Safe.py": "3b20101af54bbc345cbbb930d2eeacfdefc46c67e6129f4bf7b6d041930da16f",
+      "t19/measure_h4_redundancy.py": "0906b7e3643e9fdb39f4954c31fbbdd056e4687887ce7bc8458af88b09db6d8b",
+      "t19/run_protocol.py": "251b9e9669067043a9b3c22856af081f010836e23ca1197f0f18d3ef9dbd363f",
+      "t19/rule_logger.py": "5f9d4c03fcf964f0dfdfc9620de55817632603759484af66560edbb93ac6ff95",
+      "t19/h2_redundancy.py": "e4b09942844309ba67b02c78f2448cb722aaecb1095e284cd1514984b8b41931"
+    }
+  },
+  {
+    "run": {
+      "stream": "agrawal",
+      "seed": 17,
+      "variant": "NO_W",
+      "budget": 5
+    },
+    "published_commit": "d89a355e253ee1312b9acf3245e7c14050192e54",
+    "versions": {
+      "numpy": "2.2.6",
+      "river": "0.27.0"
+    },
+    "python": "3.11.2",
+    "stream_sha256": "137bf573b451b507a61a01632d14b4cf4818e61a938618c2c4cfd0c2e01450c3",
+    "reference_sha256": {
+      "manifest.json": "d089018c77b50bc0cd5bdb867704c3537eeea585d3368ad09f7d1bc031c54028",
+      "summary.json": "1c4b765bd883f21d1d0479465128d5fd72fd4a29768138e3185901e004577d57",
+      "churn_summary.json": "f6450ee4de5ba48026e9ede2be37dcd2d4c24da999293a953f691fe56983e035"
+    },
+    "source_sha256": {
+      "ENF_UnimNeuron_Safe.py": "3b20101af54bbc345cbbb930d2eeacfdefc46c67e6129f4bf7b6d041930da16f",
+      "t19/measure_h4_redundancy.py": "0906b7e3643e9fdb39f4954c31fbbdd056e4687887ce7bc8458af88b09db6d8b",
+      "t19/run_protocol.py": "251b9e9669067043a9b3c22856af081f010836e23ca1197f0f18d3ef9dbd363f",
+      "t19/rule_logger.py": "5f9d4c03fcf964f0dfdfc9620de55817632603759484af66560edbb93ac6ff95",
+      "t19/h2_redundancy.py": "e4b09942844309ba67b02c78f2448cb722aaecb1095e284cd1514984b8b41931"
+    }
+  },
+  {
+    "run": {
+      "stream": "agrawal",
+      "seed": 27,
+      "variant": "NO_W",
+      "budget": 5
+    },
+    "published_commit": "d89a355e253ee1312b9acf3245e7c14050192e54",
+    "versions": {
+      "numpy": "2.2.6",
+      "river": "0.27.0"
+    },
+    "python": "3.11.2",
+    "stream_sha256": "27831c4a47dcc6cd941fd0d10fc1ef4221975c40efca64f34a6e87d2c8839dbd",
+    "reference_sha256": {
+      "manifest.json": "aa069e9b25cd5d96c69288894d6e24608ae3ff4a3d2d799512d911f2e992e348",
+      "summary.json": "dd29d83a5d2adf5efe23b8f20b5d6512c5a0f3220df78725d2a2f5b9103a51d7",
+      "churn_summary.json": "6aae09b8645218588fcaa2bcfb4e80b23fd6698c7a51024c39501258ac641c72"
+    },
+    "source_sha256": {
+      "ENF_UnimNeuron_Safe.py": "3b20101af54bbc345cbbb930d2eeacfdefc46c67e6129f4bf7b6d041930da16f",
+      "t19/measure_h4_redundancy.py": "0906b7e3643e9fdb39f4954c31fbbdd056e4687887ce7bc8458af88b09db6d8b",
+      "t19/run_protocol.py": "251b9e9669067043a9b3c22856af081f010836e23ca1197f0f18d3ef9dbd363f",
+      "t19/rule_logger.py": "5f9d4c03fcf964f0dfdfc9620de55817632603759484af66560edbb93ac6ff95",
+      "t19/h2_redundancy.py": "e4b09942844309ba67b02c78f2448cb722aaecb1095e284cd1514984b8b41931"
+    }
+  },
+  {
+    "run": {
+      "stream": "agrawal",
+      "seed": 37,
+      "variant": "NO_W",
+      "budget": 5
+    },
+    "published_commit": "d89a355e253ee1312b9acf3245e7c14050192e54",
+    "versions": {
+      "numpy": "2.2.6",
+      "river": "0.27.0"
+    },
+    "python": "3.11.2",
+    "stream_sha256": "86de308ae71de88aa833f992316ebe05fd75b6d26178db8025e5c7610bccd01a",
+    "reference_sha256": {
+      "manifest.json": "92c09061c921f22a3af81f56d4f05c38004c566f515f74926ed4e9808ab0df14",
+      "summary.json": "06a551d40efb6e324b9cedc138359fa2060163835713378fc1da320cab928d89",
+      "churn_summary.json": "37abc18fec2319f458ebdd65fc38ecffca6fdd5e6eff86d0421556e3131d5804"
+    },
+    "source_sha256": {
+      "ENF_UnimNeuron_Safe.py": "3b20101af54bbc345cbbb930d2eeacfdefc46c67e6129f4bf7b6d041930da16f",
+      "t19/measure_h4_redundancy.py": "0906b7e3643e9fdb39f4954c31fbbdd056e4687887ce7bc8458af88b09db6d8b",
+      "t19/run_protocol.py": "251b9e9669067043a9b3c22856af081f010836e23ca1197f0f18d3ef9dbd363f",
+      "t19/rule_logger.py": "5f9d4c03fcf964f0dfdfc9620de55817632603759484af66560edbb93ac6ff95",
+      "t19/h2_redundancy.py": "e4b09942844309ba67b02c78f2448cb722aaecb1095e284cd1514984b8b41931"
+    }
+  },
+  {
+    "run": {
+      "stream": "agrawal",
+      "seed": 47,
+      "variant": "NO_W",
+      "budget": 5
+    },
+    "published_commit": "d89a355e253ee1312b9acf3245e7c14050192e54",
+    "versions": {
+      "numpy": "2.2.6",
+      "river": "0.27.0"
+    },
+    "python": "3.11.2",
+    "stream_sha256": "153a37432bac17187899705e959278b01619e9197efd5ed9974b877bcc214cfd",
+    "reference_sha256": {
+      "manifest.json": "9d2f97a8ece21dbd1f22760980a1e49dd8c998152b47bf91dd9e7886111dd7d6",
+      "summary.json": "9872a61d8ed6aa0dc6f1e9ed3bd435aaeb097264e8cc74b324189143ae884f00",
+      "churn_summary.json": "e4e9fd92c0c234b7436da0d4e865abfb4238f4b683d590b6f9dc2a0f995c0761"
+    },
+    "source_sha256": {
+      "ENF_UnimNeuron_Safe.py": "3b20101af54bbc345cbbb930d2eeacfdefc46c67e6129f4bf7b6d041930da16f",
+      "t19/measure_h4_redundancy.py": "0906b7e3643e9fdb39f4954c31fbbdd056e4687887ce7bc8458af88b09db6d8b",
+      "t19/run_protocol.py": "251b9e9669067043a9b3c22856af081f010836e23ca1197f0f18d3ef9dbd363f",
+      "t19/rule_logger.py": "5f9d4c03fcf964f0dfdfc9620de55817632603759484af66560edbb93ac6ff95",
+      "t19/h2_redundancy.py": "e4b09942844309ba67b02c78f2448cb722aaecb1095e284cd1514984b8b41931"
+    }
+  },
+  {
+    "run": {
+      "stream": "elec2",
+      "seed": null,
+      "variant": "NO_W",
+      "budget": 5
+    },
+    "published_commit": "d89a355e253ee1312b9acf3245e7c14050192e54",
+    "versions": {
+      "numpy": "2.2.6",
+      "river": "0.27.0"
+    },
+    "python": "3.11.2",
+    "stream_sha256": "016bc1176a22a73f46b4474c9fd4e8068b0a1172be6758a47d6295b206c36366",
+    "reference_sha256": {
+      "manifest.json": "432f142251f729c561d7a6b254bb2a1440e738cb155b2cdfd9a19e6bd2a16ffc",
+      "summary.json": "9fe8c7dcb001cd32c3ef6d9ef09256d5c4326bb6fa07c28c8fb281b5543b9ba7",
+      "churn_summary.json": "7ae1bea55234e603eadbae93a60a2fce6e13a884aa9bf338baf05f1bfa1fcad3"
+    },
+    "source_sha256": {
+      "ENF_UnimNeuron_Safe.py": "3b20101af54bbc345cbbb930d2eeacfdefc46c67e6129f4bf7b6d041930da16f",
+      "t19/measure_h4_redundancy.py": "0906b7e3643e9fdb39f4954c31fbbdd056e4687887ce7bc8458af88b09db6d8b",
+      "t19/run_protocol.py": "251b9e9669067043a9b3c22856af081f010836e23ca1197f0f18d3ef9dbd363f",
+      "t19/rule_logger.py": "5f9d4c03fcf964f0dfdfc9620de55817632603759484af66560edbb93ac6ff95",
+      "t19/h2_redundancy.py": "e4b09942844309ba67b02c78f2448cb722aaecb1095e284cd1514984b8b41931"
+    }
+  },
+  {
+    "run": {
+      "stream": "agrawal",
+      "seed": 7,
+      "variant": "FULL",
+      "budget": 3
+    },
+    "published_commit": "6c187c984cd07f0e22be84d29d82f4fef870c28b",
+    "versions": {
+      "numpy": "2.2.6",
+      "river": "0.27.0"
+    },
+    "python": "3.11.2",
+    "stream_sha256": "cd380190eadaf8762657551a8336d5a7509d7dd00acc5da5a091eb7316dcb35d",
+    "reference_sha256": {
+      "manifest.json": "d3935137457a4472a994aadee1e75353e94ff978a36c624cd85d3bca2b916436",
+      "summary.json": "ba1e506096da15a04b1434f9e658b59b5eadc90ca03d15524375710a258575b0",
+      "churn_summary.json": "fb5683032be2527b5b6505230689b9f6b801346c3bbca81147dd6b81a7ebc6c6"
+    },
+    "source_sha256": {
+      "ENF_UnimNeuron_Safe.py": "3b20101af54bbc345cbbb930d2eeacfdefc46c67e6129f4bf7b6d041930da16f",
+      "t19/measure_h4_redundancy.py": "0906b7e3643e9fdb39f4954c31fbbdd056e4687887ce7bc8458af88b09db6d8b",
+      "t19/run_protocol.py": "251b9e9669067043a9b3c22856af081f010836e23ca1197f0f18d3ef9dbd363f",
+      "t19/rule_logger.py": "5f9d4c03fcf964f0dfdfc9620de55817632603759484af66560edbb93ac6ff95",
+      "t19/h2_redundancy.py": "e4b09942844309ba67b02c78f2448cb722aaecb1095e284cd1514984b8b41931"
+    }
+  },
+  {
+    "run": {
+      "stream": "agrawal",
+      "seed": 17,
+      "variant": "FULL",
+      "budget": 3
+    },
+    "published_commit": "6c187c984cd07f0e22be84d29d82f4fef870c28b",
+    "versions": {
+      "numpy": "2.2.6",
+      "river": "0.27.0"
+    },
+    "python": "3.11.2",
+    "stream_sha256": "137bf573b451b507a61a01632d14b4cf4818e61a938618c2c4cfd0c2e01450c3",
+    "reference_sha256": {
+      "manifest.json": "7b9c3c668d42ec84f2ff0716b626baf6755bce999fef546a74528ab78142af56",
+      "summary.json": "d274b768f8a7eb5032890d2c97f31b8422b1376f29c45e3a9ba66e806cf8f19f",
+      "churn_summary.json": "cde898ea403abf85c79d113d146e635c7b5fd11f1694541bf9f396c460d8ac95"
+    },
+    "source_sha256": {
+      "ENF_UnimNeuron_Safe.py": "3b20101af54bbc345cbbb930d2eeacfdefc46c67e6129f4bf7b6d041930da16f",
+      "t19/measure_h4_redundancy.py": "0906b7e3643e9fdb39f4954c31fbbdd056e4687887ce7bc8458af88b09db6d8b",
+      "t19/run_protocol.py": "251b9e9669067043a9b3c22856af081f010836e23ca1197f0f18d3ef9dbd363f",
+      "t19/rule_logger.py": "5f9d4c03fcf964f0dfdfc9620de55817632603759484af66560edbb93ac6ff95",
+      "t19/h2_redundancy.py": "e4b09942844309ba67b02c78f2448cb722aaecb1095e284cd1514984b8b41931"
+    }
+  },
+  {
+    "run": {
+      "stream": "agrawal",
+      "seed": 27,
+      "variant": "FULL",
+      "budget": 3
+    },
+    "published_commit": "6c187c984cd07f0e22be84d29d82f4fef870c28b",
+    "versions": {
+      "numpy": "2.2.6",
+      "river": "0.27.0"
+    },
+    "python": "3.11.2",
+    "stream_sha256": "27831c4a47dcc6cd941fd0d10fc1ef4221975c40efca64f34a6e87d2c8839dbd",
+    "reference_sha256": {
+      "manifest.json": "0c033c9db7867152db68d695d3915ca8e16228ce53e273893f78989df182be83",
+      "summary.json": "f59f5d8cf7491cc63bc9b2f22bf4e2bbdf8f17dca0e93c16d7af46d8cb859bd1",
+      "churn_summary.json": "e11539293a37f4668500f62ad02a0b9004c0de4210a434c7df2c9669793b199c"
+    },
+    "source_sha256": {
+      "ENF_UnimNeuron_Safe.py": "3b20101af54bbc345cbbb930d2eeacfdefc46c67e6129f4bf7b6d041930da16f",
+      "t19/measure_h4_redundancy.py": "0906b7e3643e9fdb39f4954c31fbbdd056e4687887ce7bc8458af88b09db6d8b",
+      "t19/run_protocol.py": "251b9e9669067043a9b3c22856af081f010836e23ca1197f0f18d3ef9dbd363f",
+      "t19/rule_logger.py": "5f9d4c03fcf964f0dfdfc9620de55817632603759484af66560edbb93ac6ff95",
+      "t19/h2_redundancy.py": "e4b09942844309ba67b02c78f2448cb722aaecb1095e284cd1514984b8b41931"
+    }
+  },
+  {
+    "run": {
+      "stream": "agrawal",
+      "seed": 37,
+      "variant": "FULL",
+      "budget": 3
+    },
+    "published_commit": "6c187c984cd07f0e22be84d29d82f4fef870c28b",
+    "versions": {
+      "numpy": "2.2.6",
+      "river": "0.27.0"
+    },
+    "python": "3.11.2",
+    "stream_sha256": "86de308ae71de88aa833f992316ebe05fd75b6d26178db8025e5c7610bccd01a",
+    "reference_sha256": {
+      "manifest.json": "040b33a1c227ac35c4c990635d52122c545c49c61a35a61e5b2d04bcf0b509a8",
+      "summary.json": "23e0d2f68a2a00a0133844092669c9c56870cb329a56f1ab3d1bbfc5ea01f3f8",
+      "churn_summary.json": "8cb2c7766591021339835043268b6a7c2d04c89a2ba75eaec724c36e708f7df8"
+    },
+    "source_sha256": {
+      "ENF_UnimNeuron_Safe.py": "3b20101af54bbc345cbbb930d2eeacfdefc46c67e6129f4bf7b6d041930da16f",
+      "t19/measure_h4_redundancy.py": "0906b7e3643e9fdb39f4954c31fbbdd056e4687887ce7bc8458af88b09db6d8b",
+      "t19/run_protocol.py": "251b9e9669067043a9b3c22856af081f010836e23ca1197f0f18d3ef9dbd363f",
+      "t19/rule_logger.py": "5f9d4c03fcf964f0dfdfc9620de55817632603759484af66560edbb93ac6ff95",
+      "t19/h2_redundancy.py": "e4b09942844309ba67b02c78f2448cb722aaecb1095e284cd1514984b8b41931"
+    }
+  },
+  {
+    "run": {
+      "stream": "agrawal",
+      "seed": 47,
+      "variant": "FULL",
+      "budget": 3
+    },
+    "published_commit": "6c187c984cd07f0e22be84d29d82f4fef870c28b",
+    "versions": {
+      "numpy": "2.2.6",
+      "river": "0.27.0"
+    },
+    "python": "3.11.2",
+    "stream_sha256": "153a37432bac17187899705e959278b01619e9197efd5ed9974b877bcc214cfd",
+    "reference_sha256": {
+      "manifest.json": "4feb88eb61b1cf503f870e9b36e90dc447457f4bf01a0d1a6cb1612ffbe61529",
+      "summary.json": "36ed2528f84c08c32b9815e5c0e15cca8a8d871d86915e18400026f77b69fb80",
+      "churn_summary.json": "26a39ad7f289fd80b5f9630fce0da1e59a51a6d8928de43c563fca9d20202e94"
+    },
+    "source_sha256": {
+      "ENF_UnimNeuron_Safe.py": "3b20101af54bbc345cbbb930d2eeacfdefc46c67e6129f4bf7b6d041930da16f",
+      "t19/measure_h4_redundancy.py": "0906b7e3643e9fdb39f4954c31fbbdd056e4687887ce7bc8458af88b09db6d8b",
+      "t19/run_protocol.py": "251b9e9669067043a9b3c22856af081f010836e23ca1197f0f18d3ef9dbd363f",
+      "t19/rule_logger.py": "5f9d4c03fcf964f0dfdfc9620de55817632603759484af66560edbb93ac6ff95",
+      "t19/h2_redundancy.py": "e4b09942844309ba67b02c78f2448cb722aaecb1095e284cd1514984b8b41931"
+    }
+  },
+  {
+    "run": {
+      "stream": "elec2",
+      "seed": null,
+      "variant": "FULL",
+      "budget": 3
+    },
+    "published_commit": "6c187c984cd07f0e22be84d29d82f4fef870c28b",
+    "versions": {
+      "numpy": "2.2.6",
+      "river": "0.27.0"
+    },
+    "python": "3.11.2",
+    "stream_sha256": "016bc1176a22a73f46b4474c9fd4e8068b0a1172be6758a47d6295b206c36366",
+    "reference_sha256": {
+      "manifest.json": "25654e459cc67e4a999ef7464e4cdbd4dcc6071b39b1f3b3b13d7c37cc061ba7",
+      "summary.json": "5c91705dd7b2a392d2d9ec044a70b6aab838f6dda3036e2dd75dfa28fa3d6f7a",
+      "churn_summary.json": "0676498686589556c911e1abee117bf9965d7895127b41367a580f8fb0260e23"
+    },
+    "source_sha256": {
+      "ENF_UnimNeuron_Safe.py": "3b20101af54bbc345cbbb930d2eeacfdefc46c67e6129f4bf7b6d041930da16f",
+      "t19/measure_h4_redundancy.py": "0906b7e3643e9fdb39f4954c31fbbdd056e4687887ce7bc8458af88b09db6d8b",
+      "t19/run_protocol.py": "251b9e9669067043a9b3c22856af081f010836e23ca1197f0f18d3ef9dbd363f",
+      "t19/rule_logger.py": "5f9d4c03fcf964f0dfdfc9620de55817632603759484af66560edbb93ac6ff95",
+      "t19/h2_redundancy.py": "e4b09942844309ba67b02c78f2448cb722aaecb1095e284cd1514984b8b41931"
+    }
+  },
+  {
+    "run": {
+      "stream": "agrawal",
+      "seed": 7,
+      "variant": "FULL",
+      "budget": 10
+    },
+    "published_commit": "6c187c984cd07f0e22be84d29d82f4fef870c28b",
+    "versions": {
+      "numpy": "2.2.6",
+      "river": "0.27.0"
+    },
+    "python": "3.11.2",
+    "stream_sha256": "cd380190eadaf8762657551a8336d5a7509d7dd00acc5da5a091eb7316dcb35d",
+    "reference_sha256": {
+      "manifest.json": "3bbf425aa3a8599d6d1ec741f2901678a180abb653db64a49e7c89cc8160f089",
+      "summary.json": "599b7680f1f8adc4d1f86320445644da6c8e72005e170ce939979858b0fac503",
+      "churn_summary.json": "e2c926a2780fd4ece982612a4919bd8d988ed910adce57ef03f404975e1f1803"
+    },
+    "source_sha256": {
+      "ENF_UnimNeuron_Safe.py": "3b20101af54bbc345cbbb930d2eeacfdefc46c67e6129f4bf7b6d041930da16f",
+      "t19/measure_h4_redundancy.py": "0906b7e3643e9fdb39f4954c31fbbdd056e4687887ce7bc8458af88b09db6d8b",
+      "t19/run_protocol.py": "251b9e9669067043a9b3c22856af081f010836e23ca1197f0f18d3ef9dbd363f",
+      "t19/rule_logger.py": "5f9d4c03fcf964f0dfdfc9620de55817632603759484af66560edbb93ac6ff95",
+      "t19/h2_redundancy.py": "e4b09942844309ba67b02c78f2448cb722aaecb1095e284cd1514984b8b41931"
+    }
+  },
+  {
+    "run": {
+      "stream": "agrawal",
+      "seed": 17,
+      "variant": "FULL",
+      "budget": 10
+    },
+    "published_commit": "6c187c984cd07f0e22be84d29d82f4fef870c28b",
+    "versions": {
+      "numpy": "2.2.6",
+      "river": "0.27.0"
+    },
+    "python": "3.11.2",
+    "stream_sha256": "137bf573b451b507a61a01632d14b4cf4818e61a938618c2c4cfd0c2e01450c3",
+    "reference_sha256": {
+      "manifest.json": "247cc6cb9343f5f0e5b6fb71e9a76a5a279df80afa5b1d0a03ee2108012e6274",
+      "summary.json": "362ed587fbe50d0dc232e5285dd08d960c398f1880be2d297cb0b9f5c376e9f3",
+      "churn_summary.json": "9f45dbbcff3831b4ab1bd7567301902de6b7738dfeeaa3ed352f2c187e9fb150"
+    },
+    "source_sha256": {
+      "ENF_UnimNeuron_Safe.py": "3b20101af54bbc345cbbb930d2eeacfdefc46c67e6129f4bf7b6d041930da16f",
+      "t19/measure_h4_redundancy.py": "0906b7e3643e9fdb39f4954c31fbbdd056e4687887ce7bc8458af88b09db6d8b",
+      "t19/run_protocol.py": "251b9e9669067043a9b3c22856af081f010836e23ca1197f0f18d3ef9dbd363f",
+      "t19/rule_logger.py": "5f9d4c03fcf964f0dfdfc9620de55817632603759484af66560edbb93ac6ff95",
+      "t19/h2_redundancy.py": "e4b09942844309ba67b02c78f2448cb722aaecb1095e284cd1514984b8b41931"
+    }
+  },
+  {
+    "run": {
+      "stream": "agrawal",
+      "seed": 27,
+      "variant": "FULL",
+      "budget": 10
+    },
+    "published_commit": "6c187c984cd07f0e22be84d29d82f4fef870c28b",
+    "versions": {
+      "numpy": "2.2.6",
+      "river": "0.27.0"
+    },
+    "python": "3.11.2",
+    "stream_sha256": "27831c4a47dcc6cd941fd0d10fc1ef4221975c40efca64f34a6e87d2c8839dbd",
+    "reference_sha256": {
+      "manifest.json": "acb23ee558bdc42963887ca1a63ab5a0f2540da932f1c2b8034358b0b7c78cc9",
+      "summary.json": "813c4d9b25113deb9a627affec81e36a8873b7f858a49859248d1c09faaa232b",
+      "churn_summary.json": "38fd9616f2a9c5be0cd556f8fba98bb95777dcee41b8178522b17f9c00042f14"
+    },
+    "source_sha256": {
+      "ENF_UnimNeuron_Safe.py": "3b20101af54bbc345cbbb930d2eeacfdefc46c67e6129f4bf7b6d041930da16f",
+      "t19/measure_h4_redundancy.py": "0906b7e3643e9fdb39f4954c31fbbdd056e4687887ce7bc8458af88b09db6d8b",
+      "t19/run_protocol.py": "251b9e9669067043a9b3c22856af081f010836e23ca1197f0f18d3ef9dbd363f",
+      "t19/rule_logger.py": "5f9d4c03fcf964f0dfdfc9620de55817632603759484af66560edbb93ac6ff95",
+      "t19/h2_redundancy.py": "e4b09942844309ba67b02c78f2448cb722aaecb1095e284cd1514984b8b41931"
+    }
+  },
+  {
+    "run": {
+      "stream": "agrawal",
+      "seed": 37,
+      "variant": "FULL",
+      "budget": 10
+    },
+    "published_commit": "6c187c984cd07f0e22be84d29d82f4fef870c28b",
+    "versions": {
+      "numpy": "2.2.6",
+      "river": "0.27.0"
+    },
+    "python": "3.11.2",
+    "stream_sha256": "86de308ae71de88aa833f992316ebe05fd75b6d26178db8025e5c7610bccd01a",
+    "reference_sha256": {
+      "manifest.json": "5c682b1408270a5b6b7e9e5d8f25f80de2ac885608a51d69fa23762bff506efa",
+      "summary.json": "0de55c517b5b0998a0c1c6e986474c2d08ff6164e31644482ec46c3b7eb63c51",
+      "churn_summary.json": "4ff38e5e0ac270036fd2aff77f89ee2597492d94d7662e43c40267706b344f49"
+    },
+    "source_sha256": {
+      "ENF_UnimNeuron_Safe.py": "3b20101af54bbc345cbbb930d2eeacfdefc46c67e6129f4bf7b6d041930da16f",
+      "t19/measure_h4_redundancy.py": "0906b7e3643e9fdb39f4954c31fbbdd056e4687887ce7bc8458af88b09db6d8b",
+      "t19/run_protocol.py": "251b9e9669067043a9b3c22856af081f010836e23ca1197f0f18d3ef9dbd363f",
+      "t19/rule_logger.py": "5f9d4c03fcf964f0dfdfc9620de55817632603759484af66560edbb93ac6ff95",
+      "t19/h2_redundancy.py": "e4b09942844309ba67b02c78f2448cb722aaecb1095e284cd1514984b8b41931"
+    }
+  },
+  {
+    "run": {
+      "stream": "agrawal",
+      "seed": 47,
+      "variant": "FULL",
+      "budget": 10
+    },
+    "published_commit": "6c187c984cd07f0e22be84d29d82f4fef870c28b",
+    "versions": {
+      "numpy": "2.2.6",
+      "river": "0.27.0"
+    },
+    "python": "3.11.2",
+    "stream_sha256": "153a37432bac17187899705e959278b01619e9197efd5ed9974b877bcc214cfd",
+    "reference_sha256": {
+      "manifest.json": "3315d9658c3dd8d641a17a682ef341c9e416f1bc2233b9980c9d7b4b8110f444",
+      "summary.json": "c3daf96817657aa114ab441c612bd6121dcad7ed0a38109c3b02907b1cdcdf8e",
+      "churn_summary.json": "86196e823e89f22c2982639b42c27202451f1fbbbf698f38eda62bc1ed701018"
+    },
+    "source_sha256": {
+      "ENF_UnimNeuron_Safe.py": "3b20101af54bbc345cbbb930d2eeacfdefc46c67e6129f4bf7b6d041930da16f",
+      "t19/measure_h4_redundancy.py": "0906b7e3643e9fdb39f4954c31fbbdd056e4687887ce7bc8458af88b09db6d8b",
+      "t19/run_protocol.py": "251b9e9669067043a9b3c22856af081f010836e23ca1197f0f18d3ef9dbd363f",
+      "t19/rule_logger.py": "5f9d4c03fcf964f0dfdfc9620de55817632603759484af66560edbb93ac6ff95",
+      "t19/h2_redundancy.py": "e4b09942844309ba67b02c78f2448cb722aaecb1095e284cd1514984b8b41931"
+    }
+  },
+  {
+    "run": {
+      "stream": "elec2",
+      "seed": null,
+      "variant": "FULL",
+      "budget": 10
+    },
+    "published_commit": "6c187c984cd07f0e22be84d29d82f4fef870c28b",
+    "versions": {
+      "numpy": "2.2.6",
+      "river": "0.27.0"
+    },
+    "python": "3.11.2",
+    "stream_sha256": "016bc1176a22a73f46b4474c9fd4e8068b0a1172be6758a47d6295b206c36366",
+    "reference_sha256": {
+      "manifest.json": "bb9c73c9f62b3a8d57dc2a525db2795f5ea44b05c05f6622a807097f1dc81478",
+      "summary.json": "d5ce1946410ef77fe780d0ebf2a48f16df107d3e45841f817aa7ba93cb4416b9",
+      "churn_summary.json": "487a6d183325ee400600d87e94b0ce09509f21f89bd17f923b7400bdbef3573a"
+    },
+    "source_sha256": {
+      "ENF_UnimNeuron_Safe.py": "3b20101af54bbc345cbbb930d2eeacfdefc46c67e6129f4bf7b6d041930da16f",
+      "t19/measure_h4_redundancy.py": "0906b7e3643e9fdb39f4954c31fbbdd056e4687887ce7bc8458af88b09db6d8b",
+      "t19/run_protocol.py": "251b9e9669067043a9b3c22856af081f010836e23ca1197f0f18d3ef9dbd363f",
+      "t19/rule_logger.py": "5f9d4c03fcf964f0dfdfc9620de55817632603759484af66560edbb93ac6ff95",
+      "t19/h2_redundancy.py": "e4b09942844309ba67b02c78f2448cb722aaecb1095e284cd1514984b8b41931"
+    }
+  },
+  {
+    "run": {
+      "stream": "agrawal",
+      "seed": 7,
+      "variant": "FULL",
+      "budget": 20
+    },
+    "published_commit": "6c187c984cd07f0e22be84d29d82f4fef870c28b",
+    "versions": {
+      "numpy": "2.2.6",
+      "river": "0.27.0"
+    },
+    "python": "3.11.2",
+    "stream_sha256": "cd380190eadaf8762657551a8336d5a7509d7dd00acc5da5a091eb7316dcb35d",
+    "reference_sha256": {
+      "manifest.json": "a85d31fbcafe4fabc0235e74ed10d6c1b691edb8ff06d9a9a22f4e7bd91cc9c6",
+      "summary.json": "207080621d8cabd40c20fdd3f314bf6783a108a3b03b7eddd27c004ba28de9ae",
+      "churn_summary.json": "e3e5bb82eee1bdbe444fad38adf6f27f379f4f18354bda883087e85507975bd2"
+    },
+    "source_sha256": {
+      "ENF_UnimNeuron_Safe.py": "3b20101af54bbc345cbbb930d2eeacfdefc46c67e6129f4bf7b6d041930da16f",
+      "t19/measure_h4_redundancy.py": "0906b7e3643e9fdb39f4954c31fbbdd056e4687887ce7bc8458af88b09db6d8b",
+      "t19/run_protocol.py": "251b9e9669067043a9b3c22856af081f010836e23ca1197f0f18d3ef9dbd363f",
+      "t19/rule_logger.py": "5f9d4c03fcf964f0dfdfc9620de55817632603759484af66560edbb93ac6ff95",
+      "t19/h2_redundancy.py": "e4b09942844309ba67b02c78f2448cb722aaecb1095e284cd1514984b8b41931"
+    }
+  },
+  {
+    "run": {
+      "stream": "agrawal",
+      "seed": 17,
+      "variant": "FULL",
+      "budget": 20
+    },
+    "published_commit": "6c187c984cd07f0e22be84d29d82f4fef870c28b",
+    "versions": {
+      "numpy": "2.2.6",
+      "river": "0.27.0"
+    },
+    "python": "3.11.2",
+    "stream_sha256": "137bf573b451b507a61a01632d14b4cf4818e61a938618c2c4cfd0c2e01450c3",
+    "reference_sha256": {
+      "manifest.json": "aed567375c82766adc1cbc6ec4acf952e1cda2eb69d78de0c0c85b4d9243e451",
+      "summary.json": "673983db2bd653958688dfeefde34f875cef713f63190149c016ff7e2016efad",
+      "churn_summary.json": "edb58087c415a8a5adf165d91fd0a7588e76d7a0be5efbc32d0f007430d3bba6"
+    },
+    "source_sha256": {
+      "ENF_UnimNeuron_Safe.py": "3b20101af54bbc345cbbb930d2eeacfdefc46c67e6129f4bf7b6d041930da16f",
+      "t19/measure_h4_redundancy.py": "0906b7e3643e9fdb39f4954c31fbbdd056e4687887ce7bc8458af88b09db6d8b",
+      "t19/run_protocol.py": "251b9e9669067043a9b3c22856af081f010836e23ca1197f0f18d3ef9dbd363f",
+      "t19/rule_logger.py": "5f9d4c03fcf964f0dfdfc9620de55817632603759484af66560edbb93ac6ff95",
+      "t19/h2_redundancy.py": "e4b09942844309ba67b02c78f2448cb722aaecb1095e284cd1514984b8b41931"
+    }
+  },
+  {
+    "run": {
+      "stream": "agrawal",
+      "seed": 27,
+      "variant": "FULL",
+      "budget": 20
+    },
+    "published_commit": "6c187c984cd07f0e22be84d29d82f4fef870c28b",
+    "versions": {
+      "numpy": "2.2.6",
+      "river": "0.27.0"
+    },
+    "python": "3.11.2",
+    "stream_sha256": "27831c4a47dcc6cd941fd0d10fc1ef4221975c40efca64f34a6e87d2c8839dbd",
+    "reference_sha256": {
+      "manifest.json": "622b472e19aed2dd7a00dcaa07a38c236dfdb3a673b6130b2e07e0eb407bc18d",
+      "summary.json": "37013832204a37a81cff585d46f87a1c9c7e5d4b42b036f71f2448f67d324f6a",
+      "churn_summary.json": "7947d23687a480cf235fa3199ed63ee974e6a4f570d0538ef924652d23c5d237"
+    },
+    "source_sha256": {
+      "ENF_UnimNeuron_Safe.py": "3b20101af54bbc345cbbb930d2eeacfdefc46c67e6129f4bf7b6d041930da16f",
+      "t19/measure_h4_redundancy.py": "0906b7e3643e9fdb39f4954c31fbbdd056e4687887ce7bc8458af88b09db6d8b",
+      "t19/run_protocol.py": "251b9e9669067043a9b3c22856af081f010836e23ca1197f0f18d3ef9dbd363f",
+      "t19/rule_logger.py": "5f9d4c03fcf964f0dfdfc9620de55817632603759484af66560edbb93ac6ff95",
+      "t19/h2_redundancy.py": "e4b09942844309ba67b02c78f2448cb722aaecb1095e284cd1514984b8b41931"
+    }
+  },
+  {
+    "run": {
+      "stream": "agrawal",
+      "seed": 37,
+      "variant": "FULL",
+      "budget": 20
+    },
+    "published_commit": "6c187c984cd07f0e22be84d29d82f4fef870c28b",
+    "versions": {
+      "numpy": "2.2.6",
+      "river": "0.27.0"
+    },
+    "python": "3.11.2",
+    "stream_sha256": "86de308ae71de88aa833f992316ebe05fd75b6d26178db8025e5c7610bccd01a",
+    "reference_sha256": {
+      "manifest.json": "e7ce9e6f8e21ae549c305a0e9a4c44489eff13014da5dc354ffee5e9bd9fc4b2",
+      "summary.json": "7c6a0cef208479304d38c0b1aa206ef073bba29dd341500997952abedeb19318",
+      "churn_summary.json": "6b5558347418ab0169e17b4253951d679b62c95fc087d1e0f3d07010d1314c3a"
+    },
+    "source_sha256": {
+      "ENF_UnimNeuron_Safe.py": "3b20101af54bbc345cbbb930d2eeacfdefc46c67e6129f4bf7b6d041930da16f",
+      "t19/measure_h4_redundancy.py": "0906b7e3643e9fdb39f4954c31fbbdd056e4687887ce7bc8458af88b09db6d8b",
+      "t19/run_protocol.py": "251b9e9669067043a9b3c22856af081f010836e23ca1197f0f18d3ef9dbd363f",
+      "t19/rule_logger.py": "5f9d4c03fcf964f0dfdfc9620de55817632603759484af66560edbb93ac6ff95",
+      "t19/h2_redundancy.py": "e4b09942844309ba67b02c78f2448cb722aaecb1095e284cd1514984b8b41931"
+    }
+  },
+  {
+    "run": {
+      "stream": "agrawal",
+      "seed": 47,
+      "variant": "FULL",
+      "budget": 20
+    },
+    "published_commit": "6c187c984cd07f0e22be84d29d82f4fef870c28b",
+    "versions": {
+      "numpy": "2.2.6",
+      "river": "0.27.0"
+    },
+    "python": "3.11.2",
+    "stream_sha256": "153a37432bac17187899705e959278b01619e9197efd5ed9974b877bcc214cfd",
+    "reference_sha256": {
+      "manifest.json": "c18a0141b668698442edb02cca21ae5c3c8f05aa39c36cb981efb336f2633eba",
+      "summary.json": "4b78f6440c63d50b7b1919db2ca833fa8223ec09ddb6daa11c3a7b34c577b8c4",
+      "churn_summary.json": "93fdbaca346c6ee0e01b6b4ed0e17324d6b9ca396c8b5ff6281b7a39ad442eb9"
+    },
+    "source_sha256": {
+      "ENF_UnimNeuron_Safe.py": "3b20101af54bbc345cbbb930d2eeacfdefc46c67e6129f4bf7b6d041930da16f",
+      "t19/measure_h4_redundancy.py": "0906b7e3643e9fdb39f4954c31fbbdd056e4687887ce7bc8458af88b09db6d8b",
+      "t19/run_protocol.py": "251b9e9669067043a9b3c22856af081f010836e23ca1197f0f18d3ef9dbd363f",
+      "t19/rule_logger.py": "5f9d4c03fcf964f0dfdfc9620de55817632603759484af66560edbb93ac6ff95",
+      "t19/h2_redundancy.py": "e4b09942844309ba67b02c78f2448cb722aaecb1095e284cd1514984b8b41931"
+    }
+  },
+  {
+    "run": {
+      "stream": "elec2",
+      "seed": null,
+      "variant": "FULL",
+      "budget": 20
+    },
+    "published_commit": "6c187c984cd07f0e22be84d29d82f4fef870c28b",
+    "versions": {
+      "numpy": "2.2.6",
+      "river": "0.27.0"
+    },
+    "python": "3.11.2",
+    "stream_sha256": "016bc1176a22a73f46b4474c9fd4e8068b0a1172be6758a47d6295b206c36366",
+    "reference_sha256": {
+      "manifest.json": "3c4a2375a358a6e83187a784f0b0ac6199f6c871b79ad8a2d635103bd4122b1e",
+      "summary.json": "51e94422c20c99eeede87c66ff6eefa941b0c3d8187a6f5e1c936721dc8a2add",
+      "churn_summary.json": "957afee6e0c5e4b08b445c2d1f20cbd0d29e5d826f7bf84641a774bcf4924a36"
+    },
+    "source_sha256": {
+      "ENF_UnimNeuron_Safe.py": "3b20101af54bbc345cbbb930d2eeacfdefc46c67e6129f4bf7b6d041930da16f",
+      "t19/measure_h4_redundancy.py": "0906b7e3643e9fdb39f4954c31fbbdd056e4687887ce7bc8458af88b09db6d8b",
+      "t19/run_protocol.py": "251b9e9669067043a9b3c22856af081f010836e23ca1197f0f18d3ef9dbd363f",
+      "t19/rule_logger.py": "5f9d4c03fcf964f0dfdfc9620de55817632603759484af66560edbb93ac6ff95",
+      "t19/h2_redundancy.py": "e4b09942844309ba67b02c78f2448cb722aaecb1095e284cd1514984b8b41931"
+    }
+  },
+  {
+    "run": {
+      "stream": "agrawal",
+      "seed": 7,
+      "variant": "FULL",
+      "budget": null
+    },
+    "published_commit": "6c187c984cd07f0e22be84d29d82f4fef870c28b",
+    "versions": {
+      "numpy": "2.2.6",
+      "river": "0.27.0"
+    },
+    "python": "3.11.2",
+    "stream_sha256": "cd380190eadaf8762657551a8336d5a7509d7dd00acc5da5a091eb7316dcb35d",
+    "reference_sha256": {
+      "manifest.json": "74601e689bbe72401387461d207319c4b05a0f1af3274ff5a793edfb2899cc7e",
+      "summary.json": "bf48133492b6db3c55739bd73b22b50242206187328e705751d7ce6db76f6715",
+      "churn_summary.json": "2063597ed6f1e96ba7019b37e234b3062ee05415bd5ca155b373968caf794c20"
+    },
+    "source_sha256": {
+      "ENF_UnimNeuron_Safe.py": "3b20101af54bbc345cbbb930d2eeacfdefc46c67e6129f4bf7b6d041930da16f",
+      "t19/measure_h4_redundancy.py": "0906b7e3643e9fdb39f4954c31fbbdd056e4687887ce7bc8458af88b09db6d8b",
+      "t19/run_protocol.py": "251b9e9669067043a9b3c22856af081f010836e23ca1197f0f18d3ef9dbd363f",
+      "t19/rule_logger.py": "5f9d4c03fcf964f0dfdfc9620de55817632603759484af66560edbb93ac6ff95",
+      "t19/h2_redundancy.py": "e4b09942844309ba67b02c78f2448cb722aaecb1095e284cd1514984b8b41931"
+    }
+  },
+  {
+    "run": {
+      "stream": "agrawal",
+      "seed": 17,
+      "variant": "FULL",
+      "budget": null
+    },
+    "published_commit": "6c187c984cd07f0e22be84d29d82f4fef870c28b",
+    "versions": {
+      "numpy": "2.2.6",
+      "river": "0.27.0"
+    },
+    "python": "3.11.2",
+    "stream_sha256": "137bf573b451b507a61a01632d14b4cf4818e61a938618c2c4cfd0c2e01450c3",
+    "reference_sha256": {
+      "manifest.json": "952c752e81751e73caba09fb6f401e380422bfde7209fc4226d67b4c37b80786",
+      "summary.json": "3335b05e126d51f2aa8e085599f3bab3703c57dfa449782b852c7c142df40310",
+      "churn_summary.json": "4481f16ed0d825b1e2f89105ca4ea37d36a5ad928bffd04ed3ee10f9a8f39a4e"
+    },
+    "source_sha256": {
+      "ENF_UnimNeuron_Safe.py": "3b20101af54bbc345cbbb930d2eeacfdefc46c67e6129f4bf7b6d041930da16f",
+      "t19/measure_h4_redundancy.py": "0906b7e3643e9fdb39f4954c31fbbdd056e4687887ce7bc8458af88b09db6d8b",
+      "t19/run_protocol.py": "251b9e9669067043a9b3c22856af081f010836e23ca1197f0f18d3ef9dbd363f",
+      "t19/rule_logger.py": "5f9d4c03fcf964f0dfdfc9620de55817632603759484af66560edbb93ac6ff95",
+      "t19/h2_redundancy.py": "e4b09942844309ba67b02c78f2448cb722aaecb1095e284cd1514984b8b41931"
+    }
+  },
+  {
+    "run": {
+      "stream": "agrawal",
+      "seed": 27,
+      "variant": "FULL",
+      "budget": null
+    },
+    "published_commit": "6c187c984cd07f0e22be84d29d82f4fef870c28b",
+    "versions": {
+      "numpy": "2.2.6",
+      "river": "0.27.0"
+    },
+    "python": "3.11.2",
+    "stream_sha256": "27831c4a47dcc6cd941fd0d10fc1ef4221975c40efca64f34a6e87d2c8839dbd",
+    "reference_sha256": {
+      "manifest.json": "14cf8cc548e976e7b354a06b1f6298bf7b5a33cf97a503d27fd3d264ebf43c3a",
+      "summary.json": "aaec30b832288cdfa7f512420882134bc5422220ccb913dbb5a5ece8df6cdce3",
+      "churn_summary.json": "b97c6396ebc1575ec65440861c599b0de3a7e69ce719b46e030ecfbd1c1c69f2"
+    },
+    "source_sha256": {
+      "ENF_UnimNeuron_Safe.py": "3b20101af54bbc345cbbb930d2eeacfdefc46c67e6129f4bf7b6d041930da16f",
+      "t19/measure_h4_redundancy.py": "0906b7e3643e9fdb39f4954c31fbbdd056e4687887ce7bc8458af88b09db6d8b",
+      "t19/run_protocol.py": "251b9e9669067043a9b3c22856af081f010836e23ca1197f0f18d3ef9dbd363f",
+      "t19/rule_logger.py": "5f9d4c03fcf964f0dfdfc9620de55817632603759484af66560edbb93ac6ff95",
+      "t19/h2_redundancy.py": "e4b09942844309ba67b02c78f2448cb722aaecb1095e284cd1514984b8b41931"
+    }
+  },
+  {
+    "run": {
+      "stream": "agrawal",
+      "seed": 37,
+      "variant": "FULL",
+      "budget": null
+    },
+    "published_commit": "6c187c984cd07f0e22be84d29d82f4fef870c28b",
+    "versions": {
+      "numpy": "2.2.6",
+      "river": "0.27.0"
+    },
+    "python": "3.11.2",
+    "stream_sha256": "86de308ae71de88aa833f992316ebe05fd75b6d26178db8025e5c7610bccd01a",
+    "reference_sha256": {
+      "manifest.json": "f1dc3b05e4593863e2186d97e0e0c9f420b7f7d00104b1edec4ca16476a95745",
+      "summary.json": "e1f96aa80eb7d05ee85dc95003c094fd5cb5ca2ccd0c935100373055d95c8383",
+      "churn_summary.json": "c0fea8ba89063ec89fcacd13043726319ff15890f77095c19f1ac68e45ef1ff2"
+    },
+    "source_sha256": {
+      "ENF_UnimNeuron_Safe.py": "3b20101af54bbc345cbbb930d2eeacfdefc46c67e6129f4bf7b6d041930da16f",
+      "t19/measure_h4_redundancy.py": "0906b7e3643e9fdb39f4954c31fbbdd056e4687887ce7bc8458af88b09db6d8b",
+      "t19/run_protocol.py": "251b9e9669067043a9b3c22856af081f010836e23ca1197f0f18d3ef9dbd363f",
+      "t19/rule_logger.py": "5f9d4c03fcf964f0dfdfc9620de55817632603759484af66560edbb93ac6ff95",
+      "t19/h2_redundancy.py": "e4b09942844309ba67b02c78f2448cb722aaecb1095e284cd1514984b8b41931"
+    }
+  },
+  {
+    "run": {
+      "stream": "agrawal",
+      "seed": 47,
+      "variant": "FULL",
+      "budget": null
+    },
+    "published_commit": "6c187c984cd07f0e22be84d29d82f4fef870c28b",
+    "versions": {
+      "numpy": "2.2.6",
+      "river": "0.27.0"
+    },
+    "python": "3.11.2",
+    "stream_sha256": "153a37432bac17187899705e959278b01619e9197efd5ed9974b877bcc214cfd",
+    "reference_sha256": {
+      "manifest.json": "eb3983845a316c2d6fe45b7d32ff857351af759850622d9df59baed233424954",
+      "summary.json": "b8bd34496161783cc9305ff4aba74d8abf16c7a36dbfea5c6c90cfa39215c9e1",
+      "churn_summary.json": "57753af45f895d0437a6f229ca182d47dbf83f22928f8ee4bb8f10be3a1b7247"
+    },
+    "source_sha256": {
+      "ENF_UnimNeuron_Safe.py": "3b20101af54bbc345cbbb930d2eeacfdefc46c67e6129f4bf7b6d041930da16f",
+      "t19/measure_h4_redundancy.py": "0906b7e3643e9fdb39f4954c31fbbdd056e4687887ce7bc8458af88b09db6d8b",
+      "t19/run_protocol.py": "251b9e9669067043a9b3c22856af081f010836e23ca1197f0f18d3ef9dbd363f",
+      "t19/rule_logger.py": "5f9d4c03fcf964f0dfdfc9620de55817632603759484af66560edbb93ac6ff95",
+      "t19/h2_redundancy.py": "e4b09942844309ba67b02c78f2448cb722aaecb1095e284cd1514984b8b41931"
+    }
+  },
+  {
+    "run": {
+      "stream": "elec2",
+      "seed": null,
+      "variant": "FULL",
+      "budget": null
+    },
+    "published_commit": "6c187c984cd07f0e22be84d29d82f4fef870c28b",
+    "versions": {
+      "numpy": "2.2.6",
+      "river": "0.27.0"
+    },
+    "python": "3.11.2",
+    "stream_sha256": "016bc1176a22a73f46b4474c9fd4e8068b0a1172be6758a47d6295b206c36366",
+    "reference_sha256": {
+      "manifest.json": "314fed5d6bca96ab2d9d065736bfc76944afaa892bfac27e2620c4deeca797a1",
+      "summary.json": "830212cd86ef923970f9703133d40770ad03e99b2f640e32e181c166e835a570",
+      "churn_summary.json": "9fe5f55517f2930491623a67df966bd43db98d095679d80a02054db40f7fe23f"
+    },
+    "source_sha256": {
+      "ENF_UnimNeuron_Safe.py": "3b20101af54bbc345cbbb930d2eeacfdefc46c67e6129f4bf7b6d041930da16f",
+      "t19/measure_h4_redundancy.py": "0906b7e3643e9fdb39f4954c31fbbdd056e4687887ce7bc8458af88b09db6d8b",
+      "t19/run_protocol.py": "251b9e9669067043a9b3c22856af081f010836e23ca1197f0f18d3ef9dbd363f",
+      "t19/rule_logger.py": "5f9d4c03fcf964f0dfdfc9620de55817632603759484af66560edbb93ac6ff95",
+      "t19/h2_redundancy.py": "e4b09942844309ba67b02c78f2448cb722aaecb1095e284cd1514984b8b41931"
+    }
+  }
+]
