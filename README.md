@@ -19,9 +19,10 @@ the [T19 dependency versions](t19/requirements-reproduction.txt). The
 ### T19 AI-use statement
 
 ChatGPT and Codex supported methodological discussions, implementation,
-debugging, reproducibility checks and drafting. Claude and Gemini provided
-feedback on project materials. The group is responsible for the submitted
-code, results, references and interpretation.
+debugging, reproducibility checks and drafting. Claude assisted with the H3
+recorder, exploratory analysis and plotting code, and reviewed project
+materials. Gemini provided feedback on project materials. The group is
+responsible for the submitted code, results, references and interpretation.
 
 The original UnimNeuron instructions follow below.
 
