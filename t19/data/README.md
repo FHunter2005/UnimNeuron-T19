@@ -3,7 +3,8 @@
 The main experiments use the streams supplied by
 [River 0.27.0](https://github.com/online-ml/river/tree/0.27.0/river/datasets).
 The [frozen configuration](../protocol_config.json) specifies their lengths,
-seeds, order and preprocessing.
+seeds, order and preprocessing. The [reproduction guide](../REPRODUCE.md)
+shows how to rerun both streams with the shared runner.
 
 ## Elec2
 

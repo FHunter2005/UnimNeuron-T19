@@ -212,3 +212,4 @@ __marimo__/
 
 t19/results_protocol/smoke/
 t19/results_protocol/**/*.csv
+t19/h2_redundancy/output/**/*.csv
