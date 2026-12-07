@@ -36,10 +36,17 @@ stayed fixed across the Agrawal transition.
 
 \input{reference_rule_profiles}
 
-The median top-to-uniform ratio was 1.029 for Elec2 FULL and 1.183 for
-\texttt{NO\_W}. In this replay, the FULL rules all used a common weight of
-$1/8$ on every feature. Consequently, the raw activations are a positive affine
-transformation of those in \texttt{NO\_W}, with a common offset toward $e$.
-This offset pulls the normalized shares toward uniform. The direction was
-seed-dependent in Agrawal. Both variants were close to uniform for seeds 17,
-27 and 37, while FULL showed larger top-to-uniform ratios for seeds 7 and 47.
+The FULL rules retained in Elec2 and in Agrawal seeds 17, 27 and 37 were
+created before the first relevance-weight update. They kept the same initial
+weight $1/d$ on each of the $d$ features ($1/8$ in Elec2 and $1/9$ in Agrawal).
+With matched rule centers and widths, their raw activations satisfy
+$A_{\mathrm{FULL}} = e + (A_{\mathrm{NO\_W}}-e)/d$. The common offset pulls
+normalized shares toward uniform. The median top-to-uniform ratio was 1.029
+for Elec2 FULL and 1.183 for \texttt{NO\_W}. Both variants were close to
+uniform for Agrawal seeds 17, 27 and 37.
+
+In Agrawal seeds 7 and 47, retained FULL rules included feature-specific
+weights and had larger top-to-uniform ratios than \texttt{NO\_W}. Four of the
+six paired comparisons therefore assess the effect of replacing common initial
+weights with ones. Evidence about learned feature relevance at the five-rule
+limit comes from two Agrawal seeds.

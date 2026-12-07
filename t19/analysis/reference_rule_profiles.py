@@ -31,7 +31,7 @@ def load_checkpoints(path, warmup, n_observations, block_size, budget):
     initial = checkpoints[expected[0]]
     if len(initial) != budget or any(state.keys() != initial.keys() for state in checkpoints.values()):
         raise ValueError(f"The reference profiles require stable retained rule IDs in {path}")
-    return initial, list(checkpoints.values()), expected[-1]
+    return initial, [checkpoints[t] for t in expected], expected[-1]
 
 
 def changed_counts(initial, checkpoints, field):
