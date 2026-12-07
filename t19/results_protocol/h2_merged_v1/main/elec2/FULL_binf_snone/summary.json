@@ -1,0 +1,562 @@
+{
+  "stream": "elec2",
+  "seed": null,
+  "variant": "FULL",
+  "budget": null,
+  "n_observations": 10000,
+  "n_scored": 9800,
+  "final": {
+    "acc_cum": 0.6,
+    "f1_cum": 0.5728195829039586,
+    "acc_recent": 0.544,
+    "f1_recent": 0.5373376623376623,
+    "n_rules": 61
+  },
+  "confusion_cum": [
+    [
+      4176,
+      1390
+    ],
+    [
+      2530,
+      1704
+    ]
+  ],
+  "timing_s": {
+    "model_predict": 14.596760901302332,
+    "model_learn": 14.612781397881918,
+    "observer": 0.3110121010977309,
+    "diagnostics": 318.60011360089993,
+    "wall": 348.763214400009
+  },
+  "diagnostics": [
+    "H3Recorder",
+    "H2Recorder"
+  ],
+  "h2": {
+    "status": "ok",
+    "n_scored": 9800,
+    "n_full_blocks": 19,
+    "n_eligible_comparisons": 215,
+    "n_joint_diagnostic_rows": 107500,
+    "n_targets_without_following_block": 0,
+    "counts": {
+      "discovery_pairs_total": 21875,
+      "discovery_pairs_complete_history": 20298,
+      "discovery_pairs_defined_correlation": 20298,
+      "discovery_pairs_pass_correlation": 220,
+      "discovery_pairs_pass_both": 216,
+      "discovery_redundant_targets": 235,
+      "discovery_targets_with_control": 235,
+      "discovery_targets_without_control": 0,
+      "pairs_eligible": 20298,
+      "pairs_insufficient_history": 1577,
+      "redundant_pairs": 216,
+      "eligible": 215,
+      "partial_evaluation_block": 20
+    },
+    "exploratory": {
+      "activation_by_rule_count": [
+        {
+          "n_rules": 23,
+          "n_observations": 89,
+          "n_nonempty": 89,
+          "n_normalized": 89,
+          "mean_raw_activation": 0.5463823157823999,
+          "mean_max_raw_activation": 0.9806088650651843,
+          "mean_max_normalized_contribution": 0.07803945278116774,
+          "mean_normalized_concentration": 0.045498618526108425,
+          "uniform_contribution": 0.043478260869565216
+        },
+        {
+          "n_rules": 24,
+          "n_observations": 16,
+          "n_nonempty": 16,
+          "n_normalized": 16,
+          "mean_raw_activation": 0.5478254236105928,
+          "mean_max_raw_activation": 0.9457731158185179,
+          "mean_max_normalized_contribution": 0.07187814822240778,
+          "mean_normalized_concentration": 0.042823961049091426,
+          "uniform_contribution": 0.041666666666666664
+        },
+        {
+          "n_rules": 25,
+          "n_observations": 18,
+          "n_nonempty": 18,
+          "n_normalized": 18,
+          "mean_raw_activation": 0.5509485671318833,
+          "mean_max_raw_activation": 0.9289602490067987,
+          "mean_max_normalized_contribution": 0.06739048621211106,
+          "mean_normalized_concentration": 0.04104282831027444,
+          "uniform_contribution": 0.04
+        },
+        {
+          "n_rules": 26,
+          "n_observations": 48,
+          "n_nonempty": 48,
+          "n_normalized": 48,
+          "mean_raw_activation": 0.5585152139887803,
+          "mean_max_raw_activation": 0.9738643844545498,
+          "mean_max_normalized_contribution": 0.06706218228254256,
+          "mean_normalized_concentration": 0.039812233676521654,
+          "uniform_contribution": 0.038461538461538464
+        },
+        {
+          "n_rules": 27,
+          "n_observations": 48,
+          "n_nonempty": 48,
+          "n_normalized": 48,
+          "mean_raw_activation": 0.5682307087148577,
+          "mean_max_raw_activation": 0.9779536193572339,
+          "mean_max_normalized_contribution": 0.06375001681676981,
+          "mean_normalized_concentration": 0.03855099238358347,
+          "uniform_contribution": 0.037037037037037035
+        },
+        {
+          "n_rules": 28,
+          "n_observations": 26,
+          "n_nonempty": 26,
+          "n_normalized": 26,
+          "mean_raw_activation": 0.5784341444209974,
+          "mean_max_raw_activation": 0.9913366198224923,
+          "mean_max_normalized_contribution": 0.061222419219943876,
+          "mean_normalized_concentration": 0.037614777013962174,
+          "uniform_contribution": 0.03571428571428571
+        },
+        {
+          "n_rules": 29,
+          "n_observations": 11,
+          "n_nonempty": 11,
+          "n_normalized": 11,
+          "mean_raw_activation": 0.6146422784544157,
+          "mean_max_raw_activation": 0.9875354942647031,
+          "mean_max_normalized_contribution": 0.05541929341977834,
+          "mean_normalized_concentration": 0.036775614328191354,
+          "uniform_contribution": 0.034482758620689655
+        },
+        {
+          "n_rules": 30,
+          "n_observations": 1,
+          "n_nonempty": 1,
+          "n_normalized": 1,
+          "mean_raw_activation": 0.6196459318185926,
+          "mean_max_raw_activation": 1.0,
+          "mean_max_normalized_contribution": 0.053794161506884534,
+          "mean_normalized_concentration": 0.035845278188055205,
+          "uniform_contribution": 0.03333333333333333
+        },
+        {
+          "n_rules": 31,
+          "n_observations": 1,
+          "n_nonempty": 1,
+          "n_normalized": 1,
+          "mean_raw_activation": 0.6318792908776282,
+          "mean_max_raw_activation": 1.0,
+          "mean_max_normalized_contribution": 0.051050991829982656,
+          "mean_normalized_concentration": 0.034886525378840995,
+          "uniform_contribution": 0.03225806451612903
+        },
+        {
+          "n_rules": 32,
+          "n_observations": 182,
+          "n_nonempty": 182,
+          "n_normalized": 182,
+          "mean_raw_activation": 0.6046080492588327,
+          "mean_max_raw_activation": 0.9890098727364093,
+          "mean_max_normalized_contribution": 0.05120786323090708,
+          "mean_normalized_concentration": 0.033197391036835514,
+          "uniform_contribution": 0.03125
+        },
+        {
+          "n_rules": 33,
+          "n_observations": 24,
+          "n_nonempty": 24,
+          "n_normalized": 24,
+          "mean_raw_activation": 0.6114205669949817,
+          "mean_max_raw_activation": 0.9907714125607798,
+          "mean_max_normalized_contribution": 0.04911107891791716,
+          "mean_normalized_concentration": 0.031963416059097007,
+          "uniform_contribution": 0.030303030303030304
+        },
+        {
+          "n_rules": 34,
+          "n_observations": 85,
+          "n_nonempty": 85,
+          "n_normalized": 85,
+          "mean_raw_activation": 0.6168640458833206,
+          "mean_max_raw_activation": 0.9904994536550799,
+          "mean_max_normalized_contribution": 0.047263172718559385,
+          "mean_normalized_concentration": 0.03109272411801457,
+          "uniform_contribution": 0.029411764705882353
+        },
+        {
+          "n_rules": 35,
+          "n_observations": 389,
+          "n_nonempty": 389,
+          "n_normalized": 389,
+          "mean_raw_activation": 0.6146153796852901,
+          "mean_max_raw_activation": 0.9923085071703387,
+          "mean_max_normalized_contribution": 0.0461965119094973,
+          "mean_normalized_concentration": 0.03023060395917448,
+          "uniform_contribution": 0.02857142857142857
+        },
+        {
+          "n_rules": 36,
+          "n_observations": 316,
+          "n_nonempty": 316,
+          "n_normalized": 316,
+          "mean_raw_activation": 0.6107568555665156,
+          "mean_max_raw_activation": 0.9904912445642419,
+          "mean_max_normalized_contribution": 0.04508548655049851,
+          "mean_normalized_concentration": 0.029321807598537166,
+          "uniform_contribution": 0.027777777777777776
+        },
+        {
+          "n_rules": 37,
+          "n_observations": 682,
+          "n_nonempty": 682,
+          "n_normalized": 682,
+          "mean_raw_activation": 0.6188722488162702,
+          "mean_max_raw_activation": 0.9925564448403528,
+          "mean_max_normalized_contribution": 0.04340718657394593,
+          "mean_normalized_concentration": 0.028611713000218267,
+          "uniform_contribution": 0.02702702702702703
+        },
+        {
+          "n_rules": 38,
+          "n_observations": 1,
+          "n_nonempty": 1,
+          "n_normalized": 1,
+          "mean_raw_activation": 0.6765581231580535,
+          "mean_max_raw_activation": 1.0,
+          "mean_max_normalized_contribution": 0.03889656863603494,
+          "mean_normalized_concentration": 0.02839462203600507,
+          "uniform_contribution": 0.02631578947368421
+        },
+        {
+          "n_rules": 39,
+          "n_observations": 3,
+          "n_nonempty": 3,
+          "n_normalized": 3,
+          "mean_raw_activation": 0.6948565590372898,
+          "mean_max_raw_activation": 0.9992981265508015,
+          "mean_max_normalized_contribution": 0.03688756099958331,
+          "mean_normalized_concentration": 0.02777990603871366,
+          "uniform_contribution": 0.02564102564102564
+        },
+        {
+          "n_rules": 40,
+          "n_observations": 336,
+          "n_nonempty": 336,
+          "n_normalized": 336,
+          "mean_raw_activation": 0.6416238358859495,
+          "mean_max_raw_activation": 0.9949863366251004,
+          "mean_max_normalized_contribution": 0.03884964874233348,
+          "mean_normalized_concentration": 0.026650344896617988,
+          "uniform_contribution": 0.025
+        },
+        {
+          "n_rules": 41,
+          "n_observations": 1,
+          "n_nonempty": 1,
+          "n_normalized": 1,
+          "mean_raw_activation": 0.7041563583294129,
+          "mean_max_raw_activation": 1.0,
+          "mean_max_normalized_contribution": 0.03463753982184305,
+          "mean_normalized_concentration": 0.02643992364808999,
+          "uniform_contribution": 0.024390243902439025
+        },
+        {
+          "n_rules": 42,
+          "n_observations": 336,
+          "n_nonempty": 336,
+          "n_normalized": 336,
+          "mean_raw_activation": 0.6549945204872548,
+          "mean_max_raw_activation": 0.9957312480279652,
+          "mean_max_normalized_contribution": 0.03628765231297577,
+          "mean_normalized_concentration": 0.025433698562195923,
+          "uniform_contribution": 0.023809523809523808
+        },
+        {
+          "n_rules": 43,
+          "n_observations": 1,
+          "n_nonempty": 1,
+          "n_normalized": 1,
+          "mean_raw_activation": 0.7323949203863821,
+          "mean_max_raw_activation": 1.0,
+          "mean_max_normalized_contribution": 0.03175310656335456,
+          "mean_normalized_concentration": 0.025203927997857943,
+          "uniform_contribution": 0.023255813953488372
+        },
+        {
+          "n_rules": 44,
+          "n_observations": 2014,
+          "n_nonempty": 2014,
+          "n_normalized": 2014,
+          "mean_raw_activation": 0.6556241215513584,
+          "mean_max_raw_activation": 0.9965703395676545,
+          "mean_max_normalized_contribution": 0.0346478595117202,
+          "mean_normalized_concentration": 0.02423472983963978,
+          "uniform_contribution": 0.022727272727272728
+        },
+        {
+          "n_rules": 45,
+          "n_observations": 1,
+          "n_nonempty": 1,
+          "n_normalized": 1,
+          "mean_raw_activation": 0.7427136355275181,
+          "mean_max_raw_activation": 1.0,
+          "mean_max_normalized_contribution": 0.02992031000809446,
+          "mean_normalized_concentration": 0.024034151442179588,
+          "uniform_contribution": 0.022222222222222223
+        },
+        {
+          "n_rules": 46,
+          "n_observations": 1001,
+          "n_nonempty": 1001,
+          "n_normalized": 1001,
+          "mean_raw_activation": 0.6610456084487747,
+          "mean_max_raw_activation": 0.996394289663051,
+          "mean_max_normalized_contribution": 0.03289568257308332,
+          "mean_normalized_concentration": 0.023169199399616626,
+          "uniform_contribution": 0.021739130434782608
+        },
+        {
+          "n_rules": 47,
+          "n_observations": 1,
+          "n_nonempty": 1,
+          "n_normalized": 1,
+          "mean_raw_activation": 0.7418764124698966,
+          "mean_max_raw_activation": 0.9994018028110271,
+          "mean_max_normalized_contribution": 0.02866227822788247,
+          "mean_normalized_concentration": 0.022962903343747284,
+          "uniform_contribution": 0.02127659574468085
+        },
+        {
+          "n_rules": 48,
+          "n_observations": 1,
+          "n_nonempty": 1,
+          "n_normalized": 1,
+          "mean_raw_activation": 0.7591422920093142,
+          "mean_max_raw_activation": 0.999939600984999,
+          "mean_max_normalized_contribution": 0.02744159459932344,
+          "mean_normalized_concentration": 0.02248171941314128,
+          "uniform_contribution": 0.020833333333333332
+        },
+        {
+          "n_rules": 49,
+          "n_observations": 1,
+          "n_nonempty": 1,
+          "n_normalized": 1,
+          "mean_raw_activation": 0.7660013666215362,
+          "mean_max_raw_activation": 1.0,
+          "mean_max_normalized_contribution": 0.026642463257365613,
+          "mean_normalized_concentration": 0.022018355932730636,
+          "uniform_contribution": 0.02040816326530612
+        },
+        {
+          "n_rules": 50,
+          "n_observations": 1,
+          "n_nonempty": 1,
+          "n_normalized": 1,
+          "mean_raw_activation": 0.7749033764290494,
+          "mean_max_raw_activation": 1.0,
+          "mean_max_normalized_contribution": 0.025809669448293097,
+          "mean_normalized_concentration": 0.021563476394636006,
+          "uniform_contribution": 0.02
+        },
+        {
+          "n_rules": 51,
+          "n_observations": 335,
+          "n_nonempty": 335,
+          "n_normalized": 335,
+          "mean_raw_activation": 0.6902565830705517,
+          "mean_max_raw_activation": 0.9987192235733494,
+          "mean_max_normalized_contribution": 0.02855280556188818,
+          "mean_normalized_concentration": 0.020962635931699877,
+          "uniform_contribution": 0.0196078431372549
+        },
+        {
+          "n_rules": 52,
+          "n_observations": 2,
+          "n_nonempty": 2,
+          "n_normalized": 2,
+          "mean_raw_activation": 0.7847522931025909,
+          "mean_max_raw_activation": 0.999982571115454,
+          "mean_max_normalized_contribution": 0.02450654551230334,
+          "mean_normalized_concentration": 0.02066148567905232,
+          "uniform_contribution": 0.019230769230769232
+        },
+        {
+          "n_rules": 53,
+          "n_observations": 1005,
+          "n_nonempty": 1005,
+          "n_normalized": 1005,
+          "mean_raw_activation": 0.6914750976534327,
+          "mean_max_raw_activation": 0.9986275837852442,
+          "mean_max_normalized_contribution": 0.027448114534727844,
+          "mean_normalized_concentration": 0.020126911741474216,
+          "uniform_contribution": 0.018867924528301886
+        },
+        {
+          "n_rules": 54,
+          "n_observations": 673,
+          "n_nonempty": 673,
+          "n_normalized": 673,
+          "mean_raw_activation": 0.6858918194351576,
+          "mean_max_raw_activation": 0.9984914743477873,
+          "mean_max_normalized_contribution": 0.027189532575414378,
+          "mean_normalized_concentration": 0.019716947357873462,
+          "uniform_contribution": 0.018518518518518517
+        },
+        {
+          "n_rules": 55,
+          "n_observations": 1,
+          "n_nonempty": 1,
+          "n_normalized": 1,
+          "mean_raw_activation": 0.7887284177123856,
+          "mean_max_raw_activation": 0.9999960220449902,
+          "mean_max_normalized_contribution": 0.023051972576438266,
+          "mean_normalized_concentration": 0.019466802726359374,
+          "uniform_contribution": 0.01818181818181818
+        },
+        {
+          "n_rules": 56,
+          "n_observations": 1,
+          "n_nonempty": 1,
+          "n_normalized": 1,
+          "mean_raw_activation": 0.7923769350604796,
+          "mean_max_raw_activation": 1.0,
+          "mean_max_normalized_contribution": 0.022536171949250238,
+          "mean_normalized_concentration": 0.01909891898959948,
+          "uniform_contribution": 0.017857142857142856
+        },
+        {
+          "n_rules": 57,
+          "n_observations": 1,
+          "n_nonempty": 1,
+          "n_normalized": 1,
+          "mean_raw_activation": 0.8014517852732416,
+          "mean_max_raw_activation": 1.0,
+          "mean_max_normalized_contribution": 0.021890099905562656,
+          "mean_normalized_concentration": 0.018738428839126818,
+          "uniform_contribution": 0.017543859649122806
+        },
+        {
+          "n_rules": 58,
+          "n_observations": 669,
+          "n_nonempty": 669,
+          "n_normalized": 669,
+          "mean_raw_activation": 0.6984466399790978,
+          "mean_max_raw_activation": 0.9983899360403544,
+          "mean_max_normalized_contribution": 0.024848104598812037,
+          "mean_normalized_concentration": 0.018323040158811147,
+          "uniform_contribution": 0.017241379310344827
+        },
+        {
+          "n_rules": 59,
+          "n_observations": 1009,
+          "n_nonempty": 1009,
+          "n_normalized": 1009,
+          "mean_raw_activation": 0.6913989117617394,
+          "mean_max_raw_activation": 0.9976452567634712,
+          "mean_max_normalized_contribution": 0.024641667524035397,
+          "mean_normalized_concentration": 0.01798064931070392,
+          "uniform_contribution": 0.01694915254237288
+        },
+        {
+          "n_rules": 60,
+          "n_observations": 1,
+          "n_nonempty": 1,
+          "n_normalized": 1,
+          "mean_raw_activation": 0.8124869946042624,
+          "mean_max_raw_activation": 1.0,
+          "mean_max_normalized_contribution": 0.020513148859428194,
+          "mean_normalized_concentration": 0.01776911680792147,
+          "uniform_contribution": 0.016666666666666666
+        },
+        {
+          "n_rules": 61,
+          "n_observations": 169,
+          "n_nonempty": 169,
+          "n_normalized": 169,
+          "mean_raw_activation": 0.6926226547315592,
+          "mean_max_raw_activation": 0.9984002160643105,
+          "mean_max_normalized_contribution": 0.023843829995234784,
+          "mean_normalized_concentration": 0.017412374085933307,
+          "uniform_contribution": 0.01639344262295082
+        }
+      ],
+      "eligibility": {
+        "discovery_pairs_total": 21875,
+        "discovery_pairs_complete_history": 20298,
+        "discovery_pairs_defined_correlation": 20298,
+        "discovery_pairs_pass_correlation": 220,
+        "discovery_pairs_pass_both": 216,
+        "discovery_redundant_targets": 235,
+        "discovery_targets_with_control": 235,
+        "discovery_targets_without_control": 0,
+        "full_block_matched_comparisons": 215,
+        "eligible_comparisons": 215,
+        "insufficient_joint_observations": 0,
+        "missing_survival_observations": 0,
+        "undefined_exclusion_observations": 0,
+        "matched_targets_without_following_block": 0,
+        "partial_block_comparisons": 20
+      },
+      "scope": "Exploratory; scored observations in complete blocks only; pre-learning actual rule count.",
+      "definitions": {
+        "mean_raw_activation": "Observation mean across existing rules, then mean across observations at this R.",
+        "mean_normalized_concentration": "Mean sum of squared normalized contributions; uniform baseline is 1/R.",
+        "counts": "Pairs are pair-block occurrences; targets and comparisons are target-block occurrences. Observation counts may repeat across comparisons.",
+        "missing": "Empty rule bases have no raw mean; zero total activation has no normalized summaries. Undefined means are null.",
+        "timing": "No future inputs or labels construct current activations or discovery selections. The final discovery block can lack a following evaluation block."
+      }
+    },
+    "aggregation": "equal_weight_mean_over_eligible_target_block_comparisons",
+    "target_l1": 0.0026511188164643337,
+    "control_l1": 0.003972564232159233,
+    "l1_effect": -0.0013214454156949007,
+    "target_disagreement": 0.005125581395348838,
+    "control_disagreement": 0.005116279069767442,
+    "disagreement_effect": 9.302325581395293e-06,
+    "target_accuracy_delta": -0.00015813953488372004,
+    "control_accuracy_delta": 0.0005023255813953493,
+    "accuracy_effect": -0.0006604651162790693,
+    "target_macro_f1_delta": 0.000852989752246639,
+    "control_macro_f1_delta": 7.139382422679169e-05,
+    "macro_f1_effect": 0.0007815959280198473
+  },
+  "clipping": {
+    "share_values_clipped": 0.17881377551020408,
+    "share_by_feature": {
+      "date": 0.9959183673469387,
+      "day": 0.2857142857142857,
+      "period": 0.0,
+      "nswprice": 0.01693877551020408,
+      "nswdemand": 0.13193877551020408,
+      "vicprice": 0.0,
+      "vicdemand": 0.0,
+      "transfer": 0.0
+    },
+    "zero_range_features": [
+      "vicprice",
+      "vicdemand",
+      "transfer"
+    ]
+  },
+  "label_check": null,
+  "survival": {
+    "n_rules_created": 61,
+    "n_rules_created_scored": 38,
+    "n_discarded_scored": 0,
+    "n_ever_retained": 61,
+    "n_ever_retained_born_scored": 38,
+    "n_censored": 61,
+    "km_median_lifetime_retained": null,
+    "mean_lifetime_removed_retained": null,
+    "checkpoint_survival_mean": 1.0,
+    "checkpoint_survival_min": 1.0,
+    "n_checkpoints": 20
+  }
+}
