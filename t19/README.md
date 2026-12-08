@@ -97,3 +97,14 @@ python -m unittest discover -s t19 -t . -p "test_*.py" -v
 Tests live alongside [common](common/tests/), [H1](h1_hidden_activity/tests/),
 [H2](h2_redundancy/tests/), [H3](h3_purity_reliability/tests/),
 [H4](h4_budget_tradeoff/tests/) and [scorecard](scorecard/tests/) code.
+
+## Paper figures
+
+[`paper/make_figures.py`](paper/make_figures.py) rebuilds the three paper figures
+in [paper/figures/](paper/figures/) from the published scorecard tables and the
+seed-17 prediction log in [paper/data/](paper/data/). The colour rule shared by the
+paper and the slides is in [paper/COLOURS.md](paper/COLOURS.md).
+
+```powershell
+python t19/paper/make_figures.py
+```

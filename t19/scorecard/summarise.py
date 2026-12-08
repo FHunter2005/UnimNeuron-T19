@@ -403,7 +403,7 @@ def km_figure(runs, cfg, path_base: str) -> None:
 
 # Ordinal blue ramp (dataviz reference palette steps 250/400/500/600/700, validated
 # light-mode --ordinal): light = small budget, dark = large budget.
-BUDGET_COLOURS = ["#84b9f3", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"]
+BUDGET_COLOURS = ["#8fd3c7", "#4fb8a6", "#009683", "#00705f", "#004a3f"]  # teal ramp, budget 3 (light) to unbounded (dark); paper colour rule
 
 
 def budget_figure(runs, cfg, path_base: str, window: int = 500) -> None:
