@@ -1,0 +1,5 @@
+# Keep the CRLF bytes on which the recorded SHA-256 hashes were computed
+t19/protocol_config.json text eol=crlf
+t19/h4_budget_tradeoff/output/run_summaries.csv text eol=crlf
+t19/scorecard/output/runs.csv text eol=crlf
+t19/h3_purity_reliability/output/h3_dominance_per_run.csv text eol=crlf
