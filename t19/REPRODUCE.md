@@ -55,8 +55,9 @@ Elec2. The scorecard contains 36 runs in 12 groups. Published inputs and results
 | Reference-budget profiles | [Rule changes and activation dominance](scorecard/output/reference_profiles/reference_rule_profiles.csv), [feature weights](scorecard/output/reference_profiles/reference_feature_weights.csv), [LaTeX table](scorecard/output/reference_profiles/reference_rule_profiles.tex) |
 
 The [integrated H2 replay archive](results_protocol/h2_merged_v1/README.md) contains
-all 36 main and budget runs plus the pilot. The archive records the two replay
-environments. Use the reference-budget H2 report for the planned exclusion
+all 36 main and budget runs plus the pilot. All 37 replays were re-run on 10 Dec 2026
+in the main-run environment (Python 3.11.4, NumPy 2.2.6, River 0.27.0, SciPy 1.17.1);
+the archive README lists the environments of the earlier replays. Use the reference-budget H2 report for the planned exclusion
 analysis and the 36-run tables above for the H4 assessment and scorecard.
 
 ## Rerun the streams

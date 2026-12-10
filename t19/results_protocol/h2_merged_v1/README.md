@@ -12,7 +12,8 @@ These are the versions of the main runs. The replays were first published in d89
 (32 runs and the pilot: Python 3.12.14, NumPy 2.5.2, River 0.26.1, SciPy 1.18.1,
 checkout a0dfde7) and 40adf54 (four unbounded FULL runs: Python 3.11.4, NumPy 2.3.4,
 River 0.27.0, SciPy 1.15.2, checkout 8a4029e). Re-running them in the main-run
-environment gave identical summaries, H2 effects and churn; only the manifests changed.
+environment gave identical results, H2 effects and churn; only the manifests and the
+run times in each `summary.json` changed.
 
 See the [full scorecard](../../scorecard/output/scorecard.md) and the
 [planned five-rule exclusion analysis](../../h2_redundancy/output/main_simple/H2_RESULTS.md).
