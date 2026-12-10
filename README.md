@@ -18,11 +18,10 @@ For the T19 report, start with the [project index](t19/README.md) and the
 
 ### T19 AI-use statement
 
-ChatGPT and Codex supported methodological discussions, implementation,
-debugging, reproducibility checks and drafting. Claude assisted with the H3
-recorder, exploratory analysis and plotting code, and reviewed project
-materials. Gemini provided feedback on project materials. The group is
-responsible for the submitted code, results, references and interpretation.
+Generative AI tools were used to support methodological discussion, code
+implementation and debugging, reproducibility checks, and the drafting and
+review of this paper. All outputs were reviewed by the group, which is
+responsible for the submitted work.
 
 The original UnimNeuron instructions follow below.
 
