@@ -17,4 +17,4 @@ Agrawal and Elec2 are separated by panel or marker shape (Agrawal filled circle,
 
 Teal and purple pass the colour-vision-deficiency and normal-vision separation checks and have at least 3:1 contrast on white.
 
-Regenerate the paper figures with `python t19/paper/make_figures.py`.
+Regenerate the four paper figures with `python t19/paper/make_figures.py`.

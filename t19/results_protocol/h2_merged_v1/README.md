@@ -6,9 +6,13 @@ retained rule counts and churn summaries under [main/](../main/).
 
 | Runs | Checkout recorded in manifests | Python | NumPy | River | SciPy |
 | --- | --- | --- | --- | --- | --- |
-| Original 32 plus the pilot, published in d898172 | a0dfde7 | 3.12.14 | 2.5.2 | 0.26.1 | 1.18.1 |
-| Four unbounded FULL runs, added in 40adf54 | 8a4029e | 3.11.4 | 2.3.4 | 0.27.0 | 1.15.2 |
+| All 36 plus the pilot, re-run on 10 Dec 2026 | c7b6fec | 3.11.4 | 2.2.6 | 0.27.0 | 1.17.1 |
 
-The four later replays cover Agrawal seeds 27, 37 and 47 and the Elec2 stream.
+These are the versions of the main runs. The replays were first published in d898172
+(32 runs and the pilot: Python 3.12.14, NumPy 2.5.2, River 0.26.1, SciPy 1.18.1,
+checkout a0dfde7) and 40adf54 (four unbounded FULL runs: Python 3.11.4, NumPy 2.3.4,
+River 0.27.0, SciPy 1.15.2, checkout 8a4029e). Re-running them in the main-run
+environment gave identical summaries, H2 effects and churn; only the manifests changed.
+
 See the [full scorecard](../../scorecard/output/scorecard.md) and the
 [planned five-rule exclusion analysis](../../h2_redundancy/output/main_simple/H2_RESULTS.md).

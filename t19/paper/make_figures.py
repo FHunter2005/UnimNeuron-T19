@@ -2,8 +2,10 @@
 
 Usage (from the repository root, in the T19 environment with matplotlib):
     python t19/paper/make_figures.py
-Writes recent_majority_agrawal.pdf, budget_tradeoff.pdf and activation_ceiling.pdf
-to t19/paper/figures/. The colour rule is documented in t19/paper/COLOURS.md.
+Writes the four paper figures to t19/paper/figures/ (overwriting them; use --out for
+another folder): recent_majority_agrawal.pdf (Fig. 1), h1_timeline.pdf (Fig. 2),
+activation_ceiling.pdf (Fig. 3) and budget_tradeoff.pdf (Fig. 4).
+The colour rule is documented in t19/paper/COLOURS.md.
 
 Inputs (all already in the repository):
     t19/scorecard/output/scorecard_per_run.csv           (36 runs: Fig. budget, Fig. activation)
@@ -12,7 +14,11 @@ Inputs (all already in the repository):
         copied from the H2 replay t19/h4_outputs/m10-variant-check/FULL/predictions.csv,
         which Git ignores. The replay reproduces the published run exactly:
         accuracy 0.5441, Macro-F1 0.4494.)
-Only reads files; changes nothing in the repository.
+    t19/paper/data/h1_timeline_accuracy.csv             (Fig. 2: accuracy over the last 500
+        observations, mean over seeds, every 10th scored step, and the majority-class rate
+        of the same window. Built from the raw metrics.csv of the 30 FULL runs, which Git
+        ignores, with --export-timeline RUNS_MAIN_DIR.)
+    t19/results_protocol/main/*/FULL_*/churn_summary.json (Fig. 2: churn per block)
 """
 import argparse
 from pathlib import Path
@@ -45,7 +51,11 @@ plt.rcParams.update({
     "savefig.bbox": "tight", "savefig.pad_inches": 0.02,
 })
 BUDGETS = ["3", "5", "10", "20", "unbounded"]
-BLABELS = ["3", "5", "10", "20", "none"]
+BLABELS = ["3", "5", "10", "20", "unbounded"]
+# Budget ramp (COLOURS.md): light = small budget, dark = unbounded.
+BUDGET_COLOURS = dict(zip(BUDGETS, ["#8fd3c7", "#4fb8a6", "#009683", "#00705f", "#004a3f"]))
+CHANGE = (2000, 3000)  # Agrawal concept change (PROTOCOL.md section 2)
+CHANGE_LABEL = "concept change"
 
 
 def load_runs(t19):
@@ -72,14 +82,14 @@ def fig_recent_majority(t19, out):
     fig, axes = plt.subplots(2, 1, figsize=(COL_W, 2.55), sharex=True,
                              gridspec_kw={"hspace": 0.34})
     for ax in axes:
-        ax.axvspan(2000, 3000, color="#f0f0f0", zorder=0, lw=0)
+        ax.axvspan(*CHANGE, color="#f0f0f0", zorder=0, lw=0)
     a = axes[0]
     a.plot(t, maj, color=NEUTRAL, ls="--", lw=1.2, label="majority rate, last 500 labels")
     a.plot(t, acc, color=BLUE, label="model accuracy")
     a.set_ylim(0.3, 0.8)
     a.set_ylabel("Accuracy\n(last 500)")
     a.legend(loc="lower right", ncol=2, handlelength=1.8, columnspacing=1.0)
-    a.text(2500, 0.79, "drift", ha="center", va="top", fontsize=7, color=INK2)
+    a.text(CHANGE[1] + 150, 0.79, CHANGE_LABEL, ha="left", va="top", fontsize=7, color=INK2)
     panel_label(a, "(a)")
 
     b = axes[1]
@@ -128,20 +138,20 @@ def fig_budget(t19, out):
         base = g.retained_creation_per_1000 + g.retained_removal_per_1000
         b.bar(x, disc, width=0.62, color=NEUTRAL, lw=0, label="create-and-discard")
         b.bar(x, base, bottom=disc, width=0.62, color=ORANGE, lw=0,
-              label="changes to retained rules")
-        b.set_ylim(0, 2100)
+              label="changes to retained rules (value printed)")
+        for k in range(len(BUDGETS)):
+            v = base.iloc[k]
+            if v > 0:  # renewal is tiny next to the discards: print its value on the bar
+                b.text(x[k], disc.iloc[k] + v + 40, f"{v:.1f}", ha="center", va="bottom",
+                       fontsize=6.5, color=ORANGE, fontweight="bold")
+        b.set_ylim(0, 2300)
         b.set_ylabel("Churn per\n1,000 obs." if j == 0 else "")
         b.set_xticks(x)
-        b.set_xticklabels(BLABELS)
+        b.set_xticklabels(BLABELS, rotation=30, ha="right", rotation_mode="anchor")
         b.set_xlabel("Rule budget")
         b.grid(axis="x", visible=False)
-        if stream == "elec2":
-            v = base.loc["20"]
-            b.annotate("changes to\nretained rules", xy=(3, disc.loc["20"] + v),
-                       xytext=(2.6, 900), fontsize=6.5, color=INK2,
-                       arrowprops=dict(arrowstyle="-", color=INK2, lw=0.6))
     h, l = axes[1, 0].get_legend_handles_labels()
-    fig.legend(h, l, loc="lower center", ncol=2, bbox_to_anchor=(0.5, -0.11))
+    fig.legend(h, l, loc="lower center", ncol=2, bbox_to_anchor=(0.5, -0.2))
     fig.savefig(out / "budget_tradeoff.pdf")
     plt.close(fig)
 
@@ -174,8 +184,90 @@ def fig_activation(t19, out):
     ax.set_ylabel("Largest normalized\nactivation in run")
     ax.set_ylim(0, 0.6)
     ax.set_xlim(-0.5, 4.5)
-    ax.legend(loc="upper right", bbox_to_anchor=(1.0, 0.8))
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, columnspacing=1.6)
     fig.savefig(out / "activation_ceiling.pdf")
+    plt.close(fig)
+
+
+# ---------------------------------------------------------------- timeline ---
+def export_timeline(runs_main, out_csv, window=500, every=10):
+    """Write paper/data/h1_timeline_accuracy.csv from the raw FULL runs (metrics.csv).
+
+    runs_main is a protocol output folder with <stream>/FULL_b<budget>_s<seed>/metrics.csv,
+    e.g. a full rerun made with t19/common/run_protocol.py (see REPRODUCE.md).
+    """
+    rows = []
+    for stream in ("agrawal", "elec2"):
+        maj = None
+        for bud in BUDGETS:
+            key = "inf" if bud == "unbounded" else bud
+            files = sorted(Path(runs_main, stream).glob(f"FULL_b{key}_s*/metrics.csv"))
+            if not files:
+                raise SystemExit(f"no metrics.csv for {stream} budget {bud} under {runs_main}")
+            ms = [pd.read_csv(f) for f in files]
+            t = ms[0].t.values
+            acc = np.mean([m.acc_recent.values for m in ms], axis=0)
+            if maj is None:  # labels do not depend on the budget
+                shares = [m.y.rolling(window, min_periods=1).mean().values for m in ms]
+                maj = np.mean([np.maximum(s, 1 - s) for s in shares], axis=0)
+            full = t >= t[0] + window - 1
+            keep = full & ((t - (t[0] + window - 1)) % every == 0)
+            for ti, a, mj in zip(t[keep], acc[keep], maj[keep]):
+                rows.append(dict(stream=stream, budget=bud, t=int(ti), n_runs=len(ms),
+                                 acc_recent_mean=round(float(a), 6), majority_recent=round(float(mj), 6)))
+    pd.DataFrame(rows).to_csv(out_csv, index=False)
+    print("wrote", out_csv, len(rows), "rows")
+
+
+def fig_h1_timeline(t19, out):
+    """Fig. 2: accuracy over the last 500 observations and churn per block, by budget."""
+    acc = pd.read_csv(t19 / "paper/data/h1_timeline_accuracy.csv", dtype={"budget": str})
+    fig, axes = plt.subplots(2, 2, figsize=(2 * COL_W, 3.3), sharex="col",
+                             gridspec_kw={"hspace": 0.18, "wspace": 0.16})
+    for j, (stream, title) in enumerate([("agrawal", "Agrawal (mean over 5 seeds)"), ("elec2", "Elec2 (1 run)")]):
+        a, c = axes[0, j], axes[1, j]
+        d = acc[acc.stream == stream]
+        ref = d[d.budget == BUDGETS[0]]
+        a.plot(ref.t, ref.majority_recent, color=NEUTRAL, ls="--", lw=1.2, label="majority-class rate", zorder=1)
+        for bud in BUDGETS:
+            g = d[d.budget == bud]
+            a.plot(g.t, g.acc_recent_mean, color=BUDGET_COLOURS[bud], lw=1.1, zorder=2,
+                   label=bud if bud == "unbounded" else f"budget {bud}")
+            key = "inf" if bud == "unbounded" else bud
+            blocks = []
+            for f in sorted((t19 / "results_protocol/main" / stream).glob(f"FULL_b{key}_s*/churn_summary.json")):
+                bl = [b for b in pd.read_json(f, typ="series")["blocks"] if not b["partial"]]
+                blocks.append(bl)
+            k = min(len(b) for b in blocks)
+            xb = [blocks[0][i]["t_start"] + blocks[0][i]["n_obs"] - 1 for i in range(k)]
+            yb = np.mean([[b[i]["churn_per_1000"] for i in range(k)] for b in blocks], axis=0)
+            c.plot(xb, yb, color=BUDGET_COLOURS[bud], lw=1.1, marker="o", ms=2.2)
+        a.set_title(title, color=INK)
+        a.set_ylim(0.4, 0.8)
+        c.set_yscale("symlog", linthresh=10)
+        c.set_ylim(0, 3000)
+        c.set_yticks([0, 10, 100, 1000])
+        c.set_yticklabels(["0", "10", "100", "1,000"])
+        c.set_xlabel("Stream position $t$")
+        n = 20000 if stream == "agrawal" else 10000
+        c.set_xlim(0, n)
+        ticks = np.arange(0, n + 1, 5000 if stream == "agrawal" else 2500)
+        c.set_xticks(ticks)
+        c.set_xticklabels(["0" if v == 0 else f"{v / 1000:g}k" for v in ticks])
+        if stream == "agrawal":
+            for ax in (a, c):
+                ax.axvspan(*CHANGE, color="#f0f0f0", zorder=0, lw=0)
+            a.text(CHANGE[1] + 150, 0.79, CHANGE_LABEL, ha="left", va="top", fontsize=7, color=INK2)
+        if j == 0:
+            a.set_ylabel("Accuracy\n(last 500)")
+            c.set_ylabel("Churn per 1,000\n(blocks of 500)")
+    for ax in axes[:, 0]:
+        ax.yaxis.set_label_coords(-0.09, 0.5)
+    h, l = axes[0, 0].get_legend_handles_labels()
+    order = list(range(1, len(h))) + [0]
+    fig.legend([h[i] for i in order], [l[i] for i in order], loc="upper center", ncol=6,
+               bbox_to_anchor=(0.5, 1.04), handlelength=1.8, columnspacing=1.2)
+    fig.savefig(out / "h1_timeline.pdf")
     plt.close(fig)
 
 
@@ -184,9 +276,15 @@ if __name__ == "__main__":
     here = Path(__file__).resolve().parent
     ap.add_argument("--t19", type=Path, default=here.parent, help="t19 folder of the repository")
     ap.add_argument("--out", type=Path, default=here / "figures", help="output folder")
+    ap.add_argument("--export-timeline", type=Path, metavar="RUNS_MAIN_DIR",
+                    help="rebuild paper/data/h1_timeline_accuracy.csv from raw runs, then exit")
     a = ap.parse_args()
+    if a.export_timeline:
+        export_timeline(a.export_timeline, a.t19 / "paper/data/h1_timeline_accuracy.csv")
+        raise SystemExit
     a.out.mkdir(parents=True, exist_ok=True)
     fig_recent_majority(a.t19, a.out)
+    fig_h1_timeline(a.t19, a.out)
     fig_budget(a.t19, a.out)
     fig_activation(a.t19, a.out)
     print("figures written to", a.out)

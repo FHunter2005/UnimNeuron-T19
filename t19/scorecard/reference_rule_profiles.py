@@ -73,9 +73,9 @@ def render_table(out, summaries, seed_groups):
     rows = {(r["stream"], r["seed"], r["variant"]): r for r in summaries}
     lines = [r"\begin{table}[t]", r"\centering", r"\footnotesize",
              r"\caption{Retained-rule profiles at the five-rule limit. The top-to-uniform ratio is a run median. "
-             r"State counts are the number of rules that changed at any complete checkpoint relative to warm-up in FULL.}",
-             r"\label{tab:t19-reference-profiles}", r"\begin{tabular}{lrrrr}", r"\hline",
-             r"Stream/seed & FULL & \texttt{NO\_W} & Centers & Hist. \\", r"\hline"]
+             r"State counts are the number of rules that changed at any complete checkpoint relative to warm-up in \texttt{FULL}.}",
+             r"\label{tab:t19-reference-profiles}", r"\begin{tabular}{lrrrr}", r"\toprule",
+             r"Stream/seed & \texttt{FULL} & \texttt{NO\_W} & Centres & Hist. \\", r"\midrule"]
     for stream, seeds in seed_groups:
         for seed in seeds:
             full = rows[stream, seed, "FULL"]
@@ -83,7 +83,7 @@ def render_table(out, summaries, seed_groups):
             name = "Elec2" if stream == "elec2" else f"Agrawal {seed}"
             lines.append(f'{name} & {full["top_to_uniform"]:.3f} & {no_w["top_to_uniform"]:.3f} & '
                          f'{full["centers_changed"]} & {full["histograms_changed"]} ' + r"\\")
-    lines += [r"\hline", r"\end{tabular}", r"\end{table}"]
+    lines += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
     (out / "reference_rule_profiles.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 

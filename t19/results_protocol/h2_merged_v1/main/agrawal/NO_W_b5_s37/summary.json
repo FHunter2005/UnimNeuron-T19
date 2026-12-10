@@ -23,11 +23,11 @@
     ]
   ],
   "timing_s": {
-    "model_predict": 3.453969201000291,
-    "model_learn": 4.949928401343641,
-    "observer": 0.48294130158319604,
-    "diagnostics": 10.244913699760218,
-    "wall": 20.04030189999321
+    "model_predict": 7.013439100175674,
+    "model_learn": 9.470656999954372,
+    "observer": 0.8831210998505412,
+    "diagnostics": 20.558739999971294,
+    "wall": 39.829225899999074
   },
   "diagnostics": [
     "H3Recorder",

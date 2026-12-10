@@ -102,11 +102,11 @@ def group_rows(rows):
 
 
 HEADERS = ("Stream", "Variant", "Limit", "Macro-F1", "Final rules", "Churn", "Immediate discards",
-           "Retained removals", "Survival", "Redundancy (%)", "Top/uniform")
+           "Retained removals", "Survival", "Redundancy (%)", "Top to uniform")
 NOTE = ("Agrawal uses five seeds and Elec2 is one descriptive replay. Macro-F1 is mean and sample SD "
         "where applicable. Churn, immediate discards and retained removals are per 1,000 scored observations. "
         "An immediate discard counts once in the discard column and twice in churn. Survival is mean checkpoint "
-        "survival. Redundancy is the mean block share of assessable pairs flagged as redundant. Top/uniform is "
+        "survival. Redundancy is the mean block share of assessable pairs flagged as redundant. Top to uniform is "
         "the median of run-level medians of the top activation divided by the uniform reference.")
 
 INDICATOR_GUIDE = """# Reading the T19 structural scorecard
@@ -132,7 +132,7 @@ when both values stay on their original sides of the respective thresholds.
 | Retained removals | Evictions and merge removals per 1,000 observations | Identifies rules lost from the retained set. The logger links an eviction to the new rule that replaced it. | H1 |
 | Survival | Mean fraction of rules present at a checkpoint that are still present at the next | Shows whether the same rule IDs persist. Survival can be high while the rule base grows. | H1 |
 | Redundancy (%) | Mean block share of assessable pairs flagged by activation correlation and class-histogram similarity | Estimates potential overlap among rules. The H2 exclusion test separately measures whether the overlap corresponds to a smaller predictive contribution. | H2, H4 |
-| Top/uniform | Top normalized activation divided by the equal-share reference for the same number of rules, summarised by medians | Shows how concentrated the activations are relative to the rule count. A ratio near one indicates nearly equal activations. | Exploratory H3 |
+| Top to uniform | Top normalized activation divided by the equal-share reference for the same number of rules, summarised by medians | Shows how concentrated the activations are relative to the rule count. A ratio near one indicates nearly equal activations. | Exploratory H3 |
 | Strong-event count and maximum top activation | Number of recorded strong events and largest top normalized activation. Available in the CSV. | Shows how often the fixed strong-activation criterion yields observations for H3. Eligibility also depends on the counts in each correctness group. | H3 |
 | Accuracy | Share of correct predictions. Available in the CSV. | Quantifies predictive performance for comparison with the majority-class reference. | Predictive context |
 | Macro-F1 | Mean of the two class F1 scores | Gives both classes equal weight when comparing predictive performance across budgets. | H4 |
@@ -150,7 +150,7 @@ def display_cells(row):
     n_rules = row["retained_rules_final"]
     share = row["redundant_pair_share"]
     return ["Agrawal" if row["stream"] == "agrawal" else "Elec2", row["variant"],
-            "∞" if row["max_rules"] == "unbounded" else row["max_rules"],
+            row["max_rules"],
             f1, f"{n_rules:.1f}" if n_rules % 1 else f"{n_rules:.0f}",
             fmt("churn_per_1000", 1), fmt("immediate_discard_per_1000", 1),
             fmt("retained_removal_per_1000", 1), fmt("checkpoint_survival", 3),
@@ -169,7 +169,9 @@ def render_tables(output, groups):
     def tex_cell(value):
         if "±" in value:
             return "$" + value.replace(" ± ", r" \pm ") + "$"
-        return value.replace("_", r"\_").replace("∞", r"$\infty$")
+        if value in ("FULL", "NO_W"):
+            return r"\texttt{" + value.replace("_", r"\_") + "}"
+        return value.replace("_", r"\_")
 
     heads = ("Stream", "Variant", "Limit", "Macro-F1", r"\shortstack{Final\\rules}", "Churn",
              r"\shortstack{Immediate\\discards}", r"\shortstack{Retained\\removals}", "Survival",

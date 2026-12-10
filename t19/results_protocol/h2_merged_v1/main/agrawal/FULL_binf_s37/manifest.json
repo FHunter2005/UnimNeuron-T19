@@ -1,15 +1,15 @@
 {
-  "created_utc": "2026-12-07T13:02:36+00:00",
+  "created_utc": "2026-12-10T22:02:53+00:00",
   "protocol_version": "m6-freeze",
   "config_sha256": "1b65aeb95920854df1df7637715cde53286f982c1ac5c5ace71b03a45f2b5ef7",
-  "git_commit": "8a4029e0f5035ffd90f2e6ea3eb3d0cb022f37b5",
+  "git_commit": "c7b6fec3ccbc21210af13683c077745ad7db64ac",
   "git_tags_at_head": null,
   "python": "3.11.4",
   "platform": "Windows-10-10.0.26300-SP0",
   "packages": {
-    "numpy": "2.3.4",
+    "numpy": "2.2.6",
     "river": "0.27.0",
-    "scipy": "1.15.2"
+    "scipy": "1.17.1"
   },
   "run": {
     "stream": "agrawal",

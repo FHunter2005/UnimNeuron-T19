@@ -100,14 +100,13 @@ Tests live alongside [common](common/tests/), [H1](h1_hidden_activity/tests/),
 
 ## Paper figures
 
-[`paper/make_figures.py`](paper/make_figures.py) rebuilds three of the paper figures
-(Figs. 1, 3 and 4) in [paper/figures/](paper/figures/) from the published scorecard
-tables and the seed-17 prediction log in [paper/data/](paper/data/).
-Fig. 2, [`paper/figures/h1_timeline.pdf`](paper/figures/h1_timeline.pdf), is the
-budget timeline drawn by `budget_figure` in [the summariser](scorecard/summarise.py)
-with the teal budget ramp. It needs the raw run CSVs, so regenerate it with the
-`summarise.py` command in the [reproduction guide](REPRODUCE.md) after rerunning the
-streams; it is written there as `budgets_timeline.pdf`. The colour rule shared by the
+[`paper/make_figures.py`](paper/make_figures.py) rebuilds all four paper figures
+in [paper/figures/](paper/figures/) from the published scorecard tables, the churn
+summaries of the main runs and the small tables in [paper/data/](paper/data/).
+Fig. 2 also needs `paper/data/h1_timeline_accuracy.csv`, the windowed accuracy of the
+30 FULL runs. That table comes from the raw `metrics.csv` files, which Git ignores;
+after rerunning the streams, rebuild it with
+`python t19/paper/make_figures.py --export-timeline <runs>/main`. The colour rule shared by the
 paper and the slides is in [paper/COLOURS.md](paper/COLOURS.md).
 
 ```powershell
